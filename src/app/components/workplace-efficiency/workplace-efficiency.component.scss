@@ -1,0 +1,102 @@
+@import '../../../mixins.scss';
+
+.main-container {
+  .header-container {
+    padding: 80px 10%;
+    .header-details {
+      width: 100%;
+      @include flexStyle(center, center, column);
+      gap: 20px;
+      .assesment-btn {
+        @include flexStyle(center, center, row);
+        max-width: 270px;
+        border: 2px solid #929DAB;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #6A737D;
+        padding: 12px 24px;
+        gap: 8px;
+        cursor: pointer;
+      }
+      
+      .header-text {
+        font-size: clamp(32px, calc(0.291rem + 3.102vw), 70px);
+        font-weight: 700;
+        @include flexStyle(center, center, column);
+        span:first-child {
+          color: #181F33;
+        }
+        span:last-child {
+          color: #0937B2;
+        }
+      }
+      
+      .header-sub-txt {
+        max-width: 900px;
+        font-size: 16px;
+        font-weight: 200;
+        color: #6A737D;
+        text-align: center;
+      }
+      
+      .user-assessment-btn {
+        border-radius: 50px;
+        background-color: #0937B2;
+        color: #fff;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        @include flexStyle(center, center, row);
+        gap: 8px;
+      }
+      
+      .assesment-btn-div {
+        width: clamp(350px, calc(4.571px + 88.571vw), 1280px);
+        height: clamp(200px, calc(32.857px + 42.857vw), 650px);
+        @include flexStyle(center, center, row);
+        background: url('../../../assets/bg-screen.svg') no-repeat center center;
+        background-size: cover;
+        border-radius: 20px;
+        .assesment-img-btn {
+          @include flexStyle(center, center, row);
+          width: 270px;
+          height: 56px;
+          border-radius: 50px;
+          border: 8px solid #C3D1FF;
+          background-color: #fff;
+        }
+      }
+    }
+  }
+  
+  .client-review {
+    padding: 0px clamp(20px, calc(1.143rem + 5.714vw), 80px);
+    text-align: center;
+    @include flexStyle(center, center, column);
+    gap: 24px;
+    .client-review-header {
+      font-size: clamp(18px, calc(0.291rem + 3.102vw), 32px);
+      font-weight: 600;
+      color: #181F33;
+    }
+    
+    .client-img {
+      width: 100%;
+      img {
+        margin: 0px 4px;
+        width: clamp(64px, calc(33.718px + 8.075vw), 150px);
+        height: auto;
+        
+        @media (min-width: 768px) {
+          margin: 0px 50px;
+        }
+        
+        @media (min-width: 1024px) {
+          margin: 0px 80px;
+        }
+      }
+    }
+  }
+}
