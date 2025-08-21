@@ -9,18 +9,64 @@
       gap: 20px;
       .assesment-btn {
         @include flexStyle(center, center, row);
-        max-width: 270px;
-        border: 2px solid #929DAB;
-        border-radius: 50px;
-        font-size: 16px;
+        cursor: pointer;
+        border-radius: var(--border-radius-old-2-xl, 20px);
+        border: 1px solid var(--Neutral-N400, #B6BCCD);
+        background: var(--Neutral-N0, #FFF);
+        box-shadow: 
+          0 0 1px 0 rgba(44, 58, 114, 0.05),
+          0 2px 6px 0 rgba(44, 58, 114, 0.05),
+          0 10px 18px 0 rgba(58, 76, 146, 0.10);
+      
+        width: 270px;
+        height: 42px; // fixed responsive height
+        font-size: 14px;
         font-weight: 500;
         color: #6A737D;
-        padding: 12px 24px;
-        gap: 8px;
+        padding: 0 16px; // padding adjusted so height stays from clamp
+        gap: 6px;
         cursor: pointer;
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+      
+        img {
+          transition: transform 0.3s ease;
+          width: clamp(18px, 3vw, 28px);
+          height: auto;
+        }
+      
+        &:hover {
+          background: #f9fafd; // light neutral tint
+          box-shadow: 
+            0 4px 8px rgba(44, 58, 114, 0.08),
+            0 8px 16px rgba(58, 76, 146, 0.12);
+      
+          img {
+            transform: scale(1.1) rotate(5deg); // icon animates only
+          }
+        }
+      
+        &:active {
+          box-shadow: 
+            0 2px 6px rgba(44, 58, 114, 0.06),
+            0 6px 12px rgba(58, 76, 146, 0.1);
+        }
+      
+        @media (min-width: 768px) {
+          font-size: 15px;
+          padding: 0 20px;
+          gap: 7px;
+        }
+      
+        @media (min-width: 1024px) {
+          font-size: 16px;
+          padding: 0 24px;
+          gap: 8px;
+        }
       }
       
+      
       .header-text {
+        cursor: default;
         font-size: clamp(32px, calc(0.291rem + 3.102vw), 70px);
         font-weight: 700;
         @include flexStyle(center, center, column);
@@ -29,10 +75,12 @@
         }
         span:last-child {
           color: #0937B2;
+          text-shadow: 0 0 4px currentColor;
         }
       }
       
       .header-sub-txt {
+        cursor: default;
         max-width: 900px;
         font-size: 16px;
         font-weight: 200;
@@ -42,31 +90,129 @@
       
       .user-assessment-btn {
         border-radius: 50px;
-        background-color: #0937B2;
+        background: linear-gradient(135deg, #0937B2, #2563eb); // gradient blue
         color: #fff;
-        padding: 12px 24px;
-        font-size: 16px;
+        padding: 8px 16px;
+        font-size: 14px;
         font-weight: 500;
         cursor: pointer;
         @include flexStyle(center, center, row);
-        gap: 8px;
+        gap: 6px;
+        box-shadow: 0 4px 8px rgba(9, 55, 178, 0.3);
+        transition: all 0.3s ease;
+      
+        img {
+          width: 16px;
+          height: 16px;
+          transition: transform 0.3s ease;
+        }
+      
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 14px rgba(9, 55, 178, 0.4);
+      
+          img {
+            transform: translateX(5px); // arrow slides right
+          }
+        }
+      
+        &:active {
+          transform: scale(0.97);
+          box-shadow: 0 3px 8px rgba(9, 55, 178, 0.25);
+        }
+      
+        @media (min-width: 768px) {
+          padding: 10px 20px;
+          font-size: 15px;
+          gap: 7px;
+      
+          img {
+            width: 18px;
+            height: 18px;
+          }
+        }
+      
+        @media (min-width: 1024px) {
+          padding: 12px 24px;
+          font-size: 16px;
+          gap: 8px;
+      
+          img {
+            width: 20px;
+            height: 20px;
+          }
+        }
       }
+      
       
       .assesment-btn-div {
         width: clamp(350px, calc(4.571px + 88.571vw), 1280px);
         height: clamp(200px, calc(32.857px + 42.857vw), 650px);
-        @include flexStyle(center, center, row);
+        @include flexStyle(flex-end, flex-end, row);
         background: url('../../../assets/bg-screen.svg') no-repeat center center;
         background-size: cover;
-        border-radius: 20px;
+        border-radius: 24px;
+        filter: drop-shadow(0 0 0.75rem #4DC7E5);
         .assesment-img-btn {
           @include flexStyle(center, center, row);
-          width: 270px;
-          height: 56px;
+          width: clamp(120px, 20vw, 280px);
+          height: clamp(18px, 5vw, 56px);
           border-radius: 50px;
-          border: 8px solid #C3D1FF;
+          font-size: clamp(8px, 1.6vw, 20px);
+          cursor: pointer;
+          font-weight: 600;
+          border: 4px solid #C3D1FF;
           background-color: #fff;
+          color: #0937B2;
+          margin: 15px 20px;
+          transition: all 0.3s ease;
+        
+          // Hover effect
+          &:hover {
+            background-color: #f5f8ff; // light blue tint
+            box-shadow: 0 6px 14px rgba(9, 55, 178, 0.15);
+            transform: translateY(-2px);
+          }
+        
+          // Active (pressed)
+          &:active {
+            transform: scale(0.97);
+            box-shadow: 0 3px 8px rgba(9, 55, 178, 0.1);
+          }
+        
+          // Subtle gradient border animation on hover
+          &:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            padding: 2px;
+            background: linear-gradient(135deg, #C3D1FF, #93b3ff);
+            -webkit-mask: 
+              linear-gradient(#fff 0 0) content-box, 
+              linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+          }
+        
+          &:hover:before {
+            opacity: 1;
+          }
+        
+          @media (min-width: 768px) {
+            border-width: 6px;
+            margin: 25px 35px;
+          }
+        
+          @media (min-width: 1024px) {
+            border-width: 8px;
+            margin: 40px 50px;
+          }
         }
+        
+        
       }
     }
   }
@@ -76,6 +222,7 @@
     text-align: center;
     @include flexStyle(center, center, column);
     gap: 24px;
+    cursor: default;
     .client-review-header {
       font-size: clamp(18px, calc(0.291rem + 3.102vw), 32px);
       font-weight: 600;
@@ -98,5 +245,121 @@
         }
       }
     }
+  }
+
+  .footer-container {
+    width: 100%;
+    @include flexStyle(center, center, row);
+    .footer-data{
+      border-radius: 16px;
+      @include flexStyle(center, center, column);
+      gap: 18px;
+      background: url('../../../assets/footer_bg.svg') no-repeat center center;
+      background-size: cover;
+      width: clamp(345px, calc(15.775px + 87.793vw), 1280px);
+      height: clamp(310px, calc(302.958px + 1.878vw), 330px);
+
+      .footer-content{
+        @include flexStyle(flex-start, center, column);
+        min-width: 264px;
+        color: #fff;
+        text-align: center;
+        gap: 16px;
+        .footer-header-text{
+          font-size: clamp(22px, calc(0.291rem + 3.102vw), 40px);
+          font-weight: 600;
+          width: 100%;
+        }
+        .footer-sub-text{
+          font-size: clamp(16px, calc(0.291rem + 3.102vw), 18px);
+          font-weight: 400;
+          width: 100%;
+        }
+        @media (min-width: 1024px) {
+          text-align: left;
+        }
+      }
+      .footer-btn {
+        border: 12px solid rgba(255, 255, 255, 0.20);
+        border-radius: 98px;
+        display: inline-block;
+        transition: box-shadow 0.3s ease;
+        position: relative;
+      
+        .footer-btn-context {
+          @include flexStyle(center, center, row);
+          gap: 8px;
+          cursor: pointer;
+          background-color: #fff;
+          border-radius: 48px;
+          padding: 12px 18px;
+          font-size: 14px;
+          font-weight: 500;
+          color: #0937B2;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden; // required for ripple
+      
+          img {
+            transition: transform 0.3s ease;
+            width: clamp(18px, 3vw, 28px);
+            height: auto;
+          }
+      
+          // Ripple effect
+          &::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            background: rgba(9, 55, 178, 0.2);
+            transform: scale(0);
+            opacity: 0;
+            pointer-events: none;
+          }
+      
+          &:active::after {
+            transform: scale(12); // expands ripple
+            opacity: 1;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+          }
+      
+          &:hover {
+            background-color: #f9fafd;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(9, 55, 178, 0.15);
+      
+            img {
+              transform: scale(1.1);
+            }
+          }
+      
+          &:active {
+            transform: scale(0.97);
+            box-shadow: 0 3px 8px rgba(9, 55, 178, 0.1);
+          }
+        }
+      
+        &:hover {
+          box-shadow: 0 0 18px rgba(9, 55, 178, 0.25);
+        }
+      
+        @media (min-width: 768px) {
+          .footer-btn-context {
+            font-size: 20px;
+            padding: 14px 24px;
+            gap: 10px;
+          }
+        }
+      }
+      
+      @media (min-width: 1024px) {
+        @include flexStyle(center, space-between, row);
+        gap: 90px;
+        padding: 0px 90px;
+      }
+    }
+
   }
 }
