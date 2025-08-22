@@ -27,9 +27,38 @@
         <div class="client-review-header">
             <span>Leading Enterprises Trust Us</span>
         </div>
-        <div class="client-img">
-            @for (clientName of clientNames; track clientName) {
-                <img src="assets/clientImg/{{clientName}}.svg" alt="{{clientName}}" />
+        <div class="marquee">
+            <div class="marquee-inner">
+              <div class="client-img">
+                @for (clientName of clientNames; track clientName) {
+                  <img src="assets/clientImg/{{clientName}}.svg" alt="{{clientName}}" />
+                }
+              </div>
+              <!-- Duplicate for smooth infinite scroll -->
+              <div class="client-img">
+                @for (clientName of clientNames; track clientName) {
+                  <img src="assets/clientImg/{{clientName}}.svg" alt="{{clientName}}" />
+                }
+              </div>
+            </div>
+          </div>
+          
+    </div>
+    <div class="wis-insight-containers">
+        <div class="wis-insights-details">
+            @for (insight of insightsData; track insight.id) {
+                <div class="insight-container">
+                    <div class="header-icon">
+                        <img src="{{insight.headerIcon}}" alt="{{insight.title}}"/>
+                    </div>
+                    <div class="insight-title">
+                        <img src="{{insight.titleIcon}}" alt="{{insight.title}}"/>
+                        <span>{{insight.title}}</span>
+                    </div>
+                    <div class="insight-description">
+                        <span>{{insight.description}}</span>
+                    </div>
+                </div>
             }
         </div>
     </div>
@@ -44,6 +73,8 @@
                 </div>
             </div>
             <div class="footer-btn">
+                <div class="footer-btn-large-ripple"></div>
+                <div class="footer-btn-ripple"></div>
                 <div class="footer-btn-context">
                     <img src="assets/footer_btn_ai.svg" alt="Start Assesment Button"/>
                     <span>Start Your Assessment</span>

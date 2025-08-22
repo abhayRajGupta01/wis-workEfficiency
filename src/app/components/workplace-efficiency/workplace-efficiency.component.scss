@@ -75,7 +75,7 @@
         }
         span:last-child {
           color: #0937B2;
-          text-shadow: 0 0 4px currentColor;
+          text-shadow: 0 0 2px currentColor;
         }
       }
       
@@ -218,7 +218,7 @@
   }
   
   .client-review {
-    padding: 0px clamp(20px, calc(1.143rem + 5.714vw), 80px);
+    padding: 0px 20px;
     text-align: center;
     @include flexStyle(center, center, column);
     gap: 24px;
@@ -229,27 +229,178 @@
       color: #181F33;
     }
     
-    .client-img {
+    .marquee {
+      overflow: hidden;
       width: 100%;
-      img {
-        margin: 0px 4px;
-        width: clamp(64px, calc(33.718px + 8.075vw), 150px);
-        height: auto;
-        
-        @media (min-width: 768px) {
-          margin: 0px 50px;
-        }
-        
-        @media (min-width: 1024px) {
-          margin: 0px 80px;
+      position: relative;
+    
+      .marquee-inner {
+        display: flex;
+        width: max-content;
+        animation: marquee 30s linear infinite;
+      }
+    
+      .client-img {
+        display: flex;
+        align-items: center;
+    
+        img {
+          margin: 0px 16px;
+          width: clamp(64px, calc(33.718px + 8.075vw), 150px);
+          height: auto;
+    
+          @media (min-width: 768px) {
+            margin: 0px 50px;
+          }
+    
+          @media (min-width: 1024px) {
+            margin: 0px 64px;
+          }
         }
       }
+    }
+    
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (min-width: 768px) {
+      padding: 0px 80px;
+    }
+    
+  }
+
+  .wis-insight-containers {
+    padding: 48px 0px;
+    @include flexStyle(center, center, column);
+    gap: 40px;
+    cursor: default;
+
+    .wis-insights-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      justify-items: center;
+      width: 100%;
+      gap: 20px;
+      max-width: 1200px;
+
+      .insight-container {
+        @include flexStyle(flex-start, center, column);
+        gap: 12px;
+        padding: 16px;
+        border-radius: 16px;
+        background: #fff;
+        width: 330px;
+        box-shadow: 
+          0 0 1px 0 rgba(44, 58, 114, 0.05),
+          0 2px 6px 0 rgba(44, 58, 114, 0.05),
+          0 10px 18px 0 rgba(58, 76, 146, 0.10);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(182, 188, 205, 0.1);
+
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 
+            0 4px 8px rgba(44, 58, 114, 0.08),
+            0 12px 24px rgba(58, 76, 146, 0.15);
+        }
+
+        .header-icon {
+          @include flexStyle(center, center, row);
+          width: 100%;
+          img {
+            width: 100%;
+            height: 144px;
+            object-fit: cover;
+            border-radius: 16px;
+          }
+        }
+
+        .insight-title {
+          @include flexStyle(center, flex-start, row);
+          gap: 16px;
+          width: 100%;
+
+          img {
+            margin-bottom: 2px;;
+          }
+
+
+          span {
+            font-size: 22px;
+            font-weight: 500;
+            color: #181F33;
+          }
+        }
+
+        .insight-description {
+          width: 278px;
+          padding-right: 24px;
+          span {
+            font-size: 18px;
+            font-weight: 400;
+            color: #433E3F;
+            line-height: 1.5;
+          }
+        }
+      }
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0px;
+        .insight-container {
+          width: 210px;
+          .insight-title, .insight-description{
+            width: 100%;
+            span {
+              font-size: 16px;
+            }
+          }
+        }
+        .insight-container:nth-child(2) {
+          margin-bottom: 56px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        max-width: 1200px; /* or whatever width you want */
+        margin: 0 auto;    /* centers the grid block */
+        .insight-container {
+          width: 330px;
+          .insight-title{
+            width: 100%;
+            span {
+              font-size: 22px;
+            }
+          }
+          .insight-description{
+            width: 278px;
+            span {
+              font-size: 18px;
+            }
+          }
+        }
+      }
+    }
+
+    @media (min-width: 1024px) {
+      gap: 60px;
+      background: url('../../../assets/doodleLine.svg') no-repeat center center;
+      background-size: cover;
     }
   }
 
   .footer-container {
     width: 100%;
     @include flexStyle(center, center, row);
+    padding-top: 80px;
     .footer-data{
       border-radius: 16px;
       @include flexStyle(center, center, column);
@@ -285,8 +436,28 @@
         display: inline-block;
         transition: box-shadow 0.3s ease;
         position: relative;
-      
+        @media (min-width: 1024px) {
+          .footer-btn-large-ripple{
+            position: absolute;
+            margin: -62px;
+            z-index: 0;
+            border-radius: 100%;
+            width: 184px;
+            height: 184px;
+            background-color: rgba(255, 255, 255, 0.20);
+          }
+          .footer-btn-ripple{
+            position: absolute;
+            margin: -38px;
+            z-index: 1;
+            border-radius: 100%;
+            width: 136px;
+            height: 136px;
+            background-color: rgba(255, 255, 255, 0.20);
+          }
+        }
         .footer-btn-context {
+          z-index: 2;
           @include flexStyle(center, center, row);
           gap: 8px;
           cursor: pointer;
