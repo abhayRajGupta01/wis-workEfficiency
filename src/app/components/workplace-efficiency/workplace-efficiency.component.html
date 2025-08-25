@@ -1,6 +1,6 @@
  <div class="main-container">
     <div class="header-container">
-        <div class="header-details">
+        <div class="header-details" appScrollAnimate>
             <div class="assesment-btn">
                 <img src="assets/ai-btn.svg" alt="assessment-btn"/>
                 <span>Free Workplace Assessment</span>
@@ -47,7 +47,7 @@
     <div class="wis-insight-containers">
         <div class="wis-insights-details">
             @for (insight of insightsData; track insight.id) {
-                <div class="insight-container">
+                <div class="insight-container" appScrollAnimate>
                     <div class="header-icon">
                         <img src="{{insight.headerIcon}}" alt="{{insight.title}}"/>
                     </div>
@@ -62,7 +62,7 @@
             }
         </div>
     </div>
-    <div class="footer-container">
+    <div class="footer-container" appScrollAnimate>
         <div class="footer-data">
             <div class="footer-content">
                 <div class="footer-header-text">

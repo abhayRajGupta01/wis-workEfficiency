@@ -1,5 +1,19 @@
 @import '../../../mixins.scss';
 
+/* Initial hidden state */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
 .main-container {
   .header-container {
     padding: 80px 10%;
@@ -19,14 +33,18 @@
           0 10px 18px 0 rgba(58, 76, 146, 0.10);
       
         width: 270px;
-        height: 42px; // fixed responsive height
+        height: 42px;
         font-size: 14px;
         font-weight: 500;
         color: #6A737D;
-        padding: 0 16px; // padding adjusted so height stays from clamp
+        padding: 0 16px;
         gap: 6px;
-        cursor: pointer;
+        position: relative;
+        overflow: hidden;
         transition: background 0.3s ease, box-shadow 0.3s ease;
+      
+        /* ⭐ Entrance + Alive feel */
+        animation: btnBounceIn 0.9s ease-out, btnPulse 4.5s infinite ease-in-out;
       
         img {
           transition: transform 0.3s ease;
@@ -34,18 +52,39 @@
           height: auto;
         }
       
+        /* ✅ Shine sweep */
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -150%;
+          width: 35%;
+          height: 100%;
+          background: linear-gradient(
+            120deg,
+            transparent,
+            rgba(255, 255, 255, 0.35),
+            transparent
+          );
+          transform: skewX(-25deg);
+          animation: shineSweep 3s infinite;
+          animation-delay: 2s; // slower, elegant
+        }
+      
         &:hover {
-          background: #f9fafd; // light neutral tint
+          background: #f9fafd;
           box-shadow: 
             0 4px 8px rgba(44, 58, 114, 0.08),
             0 8px 16px rgba(58, 76, 146, 0.12);
+          transform: translateY(-2px);
       
           img {
-            transform: scale(1.1) rotate(5deg); // icon animates only
+            transform: scale(1.1) rotate(5deg);
           }
         }
       
         &:active {
+          transform: scale(0.97);
           box-shadow: 
             0 2px 6px rgba(44, 58, 114, 0.06),
             0 6px 12px rgba(58, 76, 146, 0.1);
@@ -63,6 +102,27 @@
           gap: 8px;
         }
       }
+      
+      /* 🔹 Animations */
+      @keyframes btnBounceIn {
+        0%   { transform: scale(0.8); opacity: 0; }
+        60%  { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); }
+      }
+      
+      @keyframes btnPulse {
+        0%, 100% { box-shadow: 
+          0 0 1px 0 rgba(44, 58, 114, 0.05),
+          0 2px 6px 0 rgba(44, 58, 114, 0.08),
+          0 10px 18px 0 rgba(58, 76, 146, 0.12);
+        }
+        50%      { box-shadow: 
+          0 0 1px 0 rgba(44, 58, 114, 0.05),
+          0 4px 10px 0 rgba(44, 58, 114, 0.12),
+          0 14px 22px 0 rgba(58, 76, 146, 0.18);
+        }
+      }
+      
       
       
       .header-text {
@@ -153,6 +213,7 @@
         background-size: cover;
         border-radius: 24px;
         filter: drop-shadow(0 0 0.75rem #4DC7E5);
+        animation: float 5s ease-in-out infinite;
         .assesment-img-btn {
           @include flexStyle(center, center, row);
           width: clamp(120px, 20vw, 280px);
@@ -166,21 +227,27 @@
           color: #0937B2;
           margin: 15px 20px;
           transition: all 0.3s ease;
-        
+          position: relative; // for shine effect
+          overflow: hidden; // ✅ keeps shine inside the button
+      
+          /* 🎯 Alive animations */
+          animation: pulseEffect 2s infinite ease-in-out,
+                     tiltEffect 4s infinite ease-in-out;
+      
           // Hover effect
           &:hover {
-            background-color: #f5f8ff; // light blue tint
+            background-color: #f5f8ff;
             box-shadow: 0 6px 14px rgba(9, 55, 178, 0.15);
             transform: translateY(-2px);
           }
-        
+      
           // Active (pressed)
           &:active {
             transform: scale(0.97);
             box-shadow: 0 3px 8px rgba(9, 55, 178, 0.1);
           }
-        
-          // Subtle gradient border animation on hover
+      
+          // Gradient border shimmer on hover
           &:before {
             content: "";
             position: absolute;
@@ -196,16 +263,35 @@
             opacity: 0;
             transition: opacity 0.3s ease;
           }
-        
+      
           &:hover:before {
             opacity: 1;
           }
-        
+      
+          /* Shine sweep effect */
+          &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 40%;  // ✅ narrower streak
+            height: 100%;
+            background: linear-gradient(
+              120deg,
+              transparent,
+              rgba(255, 255, 255, 0.4),
+              transparent
+            );
+            transform: skewX(-25deg); // ✅ sharper angle
+            animation: shineSweep 3s infinite;
+            animation-delay: 1s;
+          }
+      
           @media (min-width: 768px) {
             border-width: 6px;
             margin: 25px 35px;
           }
-        
+      
           @media (min-width: 1024px) {
             border-width: 8px;
             margin: 40px 50px;
@@ -274,6 +360,7 @@
     }
     
   }
+
 
   .wis-insight-containers {
     padding: 48px 0px;
@@ -534,3 +621,124 @@
 
   }
 }
+
+/* Animations + Effects */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseRipple {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  70% { transform: scale(1.3); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes shineSweep {
+  0%   { left: -150%; }
+  50%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+@keyframes pulseEffect {
+  0%, 100% { transform: scale(1); }
+  35%      { transform: scale(1.03); }
+  55%      { transform: scale(1.06); }
+  80%      { transform: scale(1.02); }
+}
+
+@keyframes tiltEffect {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(1deg); }
+  60%      { transform: rotate(-1.2deg); }
+  85%      { transform: rotate(0.5deg); }
+}
+
+
+/* Header animations */
+.header-container {
+  .header-details {
+    animation: fadeUp 0.8s ease forwards;
+    
+    .header-text span {
+      animation: fadeUp 1.2s ease forwards;
+    }
+    .user-assessment-btn {
+      position: relative;
+      overflow: hidden;
+      background-size: 200% auto;
+      background-image: linear-gradient(135deg, #0937B2, #2563eb, #0937B2);
+      animation: shimmer 4s linear infinite;
+    }
+  }
+}
+
+/* Floating hero BG */
+.assesment-btn-div {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Client marquee logos */
+.client-review .client-img img {
+  transition: transform 0.4s ease, filter 0.3s ease;
+  filter: grayscale(40%) brightness(0.9);
+  
+  &:hover {
+    transform: scale(1.1);
+    filter: grayscale(0%) brightness(1);
+  }
+}
+
+/* Insights hover border glow */
+.insight-container {
+  position: relative;
+  overflow: hidden;
+  
+  &:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, #2563eb, #93b3ff);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: destination-out;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  &:hover:before {
+    opacity: 1;
+  }
+}
+
+/* Footer ripples animation */
+.footer-btn-large-ripple,
+.footer-btn-ripple {
+  animation: pulseRipple 3s infinite;
+}
+
+.footer-btn-ripple {
+  animation-delay: 1.5s;
+}
+
+
+
+

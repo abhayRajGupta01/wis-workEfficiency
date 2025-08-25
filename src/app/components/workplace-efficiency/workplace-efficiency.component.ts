@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-workplace-efficiency',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
   templateUrl: './workplace-efficiency.component.html',
   styleUrl: './workplace-efficiency.component.scss'
 })
