@@ -1,7 +1,12 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { ScrollAnimateDirective } from '../../directive/directives/scroll-animate.directive';
 
 @Component({
   selector: 'app-workplace-efficiency',
+  standalone: true,
+  imports: [CommonModule, ScrollAnimateDirective],
   templateUrl: './workplace-efficiency.component.html',
   styleUrl: './workplace-efficiency.component.scss'
 })
@@ -34,13 +39,10 @@ export class WorkplaceEfficiencyComponent {
     }
   ]
 
-  startAssessment() {
-    console.log('Starting assessment with email:', this.email);
-    // Add your assessment logic here
-  }
+  constructor(private router: Router) {}
 
-  getScoreNow() {
-    console.log('Getting score now');
-    // Add your score logic here
+  openEfficiencyAssessment() {
+    console.log('Opening efficiency assessment');
+    this.router.navigate(['/assessment']);
   }
 } 

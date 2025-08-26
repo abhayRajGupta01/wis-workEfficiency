@@ -1,7 +1,8 @@
 import { Directive, ElementRef, Renderer2, AfterViewInit } from '@angular/core';
 
 @Directive({
-  selector: '[appScrollAnimate]'
+  selector: '[appScrollAnimate]',
+  standalone: true
 })
 export class ScrollAnimateDirective implements AfterViewInit {
 

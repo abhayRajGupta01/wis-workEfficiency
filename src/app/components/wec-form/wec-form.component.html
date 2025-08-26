@@ -1,0 +1,74 @@
+<section class="wec-form-container">
+  <div class="banner">
+    <span>Workplace Efficiency Calculator</span>
+  </div>
+  <div class="form-container">
+    @if (!isMobile) {
+      <div class="form-router">
+        <div class="home-icon" (click)="goBack()">
+          <img src="assets/home.svg" alt="home">
+        </div>
+        <div class="child-arrow">
+          <img src="assets/chevron-right.svg" alt="right-arrow">
+        </div>
+        <div class="from-title">
+          <span>Efficiency Score Calculator</span>
+        </div>
+      </div>
+    }
+    <div class="form-header-content">
+      <div class="form-header">
+        <div class="form-header-title">
+          <span>Workplace Data</span>
+        </div>
+        <div class="form-header-description">
+          <span>Understanding your workspace metrics and utilization</span>
+        </div>
+      </div>
+      @if (!isMobile) {
+        <div class="header-count-progress">
+          <div class="header-count">
+            <div class="header-count-text">
+              <span class="green-color">{{ count }}</span>
+              <span class="grey-color"> of {{ totalCount }} questions completed</span>
+            </div>
+            <img src="assets/check_circle.svg" alt="check-circle">
+          </div>
+          <div class="header-progress-bar">
+            @for (dot of getProgressArray(); track $index) {
+              <div class="progress-dot" [class]="$index < count ? 'active-dot' : 'inactive-dot'"></div>
+            }
+          </div>
+        </div> 
+      }
+    </div>
+    <div class="form-content">
+      <div class="tab-selection">
+        @for (tab of tabList; track tab.id) {
+          <div class="tab-selection-item" (click)="selectTab(tab.id)" [class]="{'selectedTab': activeTab === tab.id, 'unselectedTab': activeTab !== tab.id}">
+            <img [src]="activeTab === tab.id ? tab.selectedAsset : tab.unselectedAsset" alt="tab-asset">
+            <span>{{ tab.title }}</span>
+          </div>
+        }
+      </div>
+      <div class="form-content-body">
+      </div>
+    </div>
+  </div>
+  @if (isMobile) {
+      <div class="mobile-count-progress">
+        <div class="mobile-count">
+          <div class="mobile-count-text">
+              <span class="green-color">{{ count }}</span>
+              <span class="grey-color"> of {{ totalCount }} questions completed</span>
+          </div>
+          <img src="assets/check_circle.svg" alt="check-circle">
+        </div>
+        <div class="mobile-progress-bar">
+          @for (dot of getProgressArray(); track $index) {
+            <div class="progress-dot" [class]="$index < count ? 'active-dot' : 'inactive-dot'"></div>
+          }
+        </div>
+      </div> 
+  }
+</section>
