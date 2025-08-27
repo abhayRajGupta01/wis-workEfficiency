@@ -31,7 +31,35 @@ background-color: #ffffff;
       @include flexStyle(center, flex-start, row);
       gap: 16px;
       .home-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
         cursor: pointer;
+        transition: all 0.3s ease;
+        
+        img {
+          width: 24px;
+          height: 24px;
+          transition: transform 0.3s ease;
+        }
+    
+        &:hover {
+          background: rgba(9, 55, 178, 0.1);
+          box-shadow: 0 4px 10px rgba(9, 55, 178, 0.2);
+          transform: translateY(-2px);
+    
+          img {
+            transform: scale(1.1) rotate(-5deg);
+          }
+        }
+    
+        &:active {
+          transform: scale(0.9);
+          background: rgba(9, 55, 178, 0.15);
+        }
       }
 
       .child-arrow {
@@ -287,5 +315,73 @@ background-color: #ffffff;
         }
       }
     }
+  }
+}
+
+.wec-form-container {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+
+  .banner {
+    background: linear-gradient(90deg, #0937B2, #2a57e8);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+
+    span {
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+  }
+
+  .form-container {
+    animation: fadeUp 0.5s ease-in-out;
+  }
+
+  // Tab hover effect
+  .tab-selection-item {
+    transition: all 0.3s ease;
+    border-radius: 8px;
+
+    &:hover {
+      background: rgba(9, 55, 178, 0.05);
+      transform: translateX(4px);
+    }
+  }
+
+  // Active Tab subtle glow
+  .selectedTab {
+    background: linear-gradient(90deg, #0937B2, #2a57e8);
+    box-shadow: 0 4px 12px rgba(9, 55, 178, 0.25);
+    transition: all 0.3s ease;
+  }
+
+  // Progress dots pulse
+  .active-dot {
+    background-color: #087112;
+    box-shadow: 0 0 0 4px rgba(8, 113, 18, 0.2);
+    animation: pulseDot 1.5s infinite;
+  }
+}
+
+// ✨ Animations
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(8, 113, 18, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(8, 113, 18, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(8, 113, 18, 0);
   }
 }
