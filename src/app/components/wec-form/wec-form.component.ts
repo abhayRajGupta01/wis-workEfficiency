@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,13 +7,19 @@ import { Router } from '@angular/router';
   templateUrl: './wec-form.component.html',
   styleUrl: './wec-form.component.scss'
 })
-export class WecFormComponent {
+export class WecFormComponent implements AfterViewInit, OnDestroy {
+
+  @ViewChild('scrollContainer') scrollContainer!: ElementRef;
+  @ViewChild('tabContainer') tabContainer!: ElementRef;
 
   isMobile = false;
 
   activeTab = 1;
   count = 4;
   totalCount = 13;
+  
+  private isScrollingProgrammatically = false;
+  private intersectionObserver!: IntersectionObserver;
 
   tabList = [
     {
@@ -40,14 +46,293 @@ export class WecFormComponent {
       selectedAsset: 'assets/wec-form/sustainability-accessibility.svg',
       unselectedAsset: 'assets/wec-form/sustainability-accessibility-unselected.svg'
     }
+  ];
+
+  questions = [
+    {
+      id: 1,
+      question: "What's your total office space?",
+      description: "Help us understand the scale of your workplace",
+      required: true
+    },
+    {
+      id: 2,
+      question: "What's your total office space?",
+      description: "",
+      required: true
+    },
+    {
+      id: 3,
+      question: "How does your workspace setup typically function over the course of a week?",
+      description: "",
+      required: true
+    },
+    {
+      id: 4,
+      question: "How many meeting rooms do you have?",
+      description: "Tell us about your collaboration spaces",
+      required: true
+    },
+    {
+      id: 5,
+      question: "How do you see your company's employee growth projection by the next financial year?",
+      description: "Understanding your expected workforce changes",
+      required: true
+    },
+    {
+      id: 6,
+      question: "How do employees navigate in-office days for collaboration?",
+      description: "Understanding workplace collaboration patterns",
+      required: true
+    },
+    {
+      id: 7,
+      question: "How do employees navigate in-office days for collaboration?",
+      description: "Understanding workplace collaboration patterns",
+      required: true
+    },
+    {
+      id: 8,
+      question: "How does leadership balance mandating policies and giving teams flexibility to act locally?",
+      description: "Understanding communication methods for policy updates",
+      required: true
+    },
+    {
+      id: 9,
+      question: "How effectively does your workplace technology support your short, mid, and long-term planning?",
+      description: "Understanding how technology supports your strategic planning",
+      required: true
+    },
+    {
+      id: 10,
+      question: "Which all digital platforms does your organization use to keep teams connected and manage your workspace?",
+      description: "Understanding communication tools and platforms used",
+      required: true
+    },
+    {
+      id: 11,
+      question: "How do you currently track workplace resource utilization? ",    
+      description: "Understanding your data collection methods",
+      required: true
+    },
+    {
+      id: 12,
+      question: "We know energy management can be challenging—what methods do you currently use to monitor and control consumption in your workspace?",
+      description: "Understanding energy efficiency practices",
+      required: true
+    },
+    {
+      id: 13,
+      question: "How does design accommodate diverse needs?",
+      description: "Understanding space optimization and cost management strategies",
+      required: true
+    }
   ]
   
   constructor(private router: Router) {
     this.isMobile = window.innerWidth < 768;
   }
 
+  ngAfterViewInit() {
+    this.setupIntersectionObserver();
+  }
+
+  ngOnDestroy() {
+    if (this.intersectionObserver) {
+      this.intersectionObserver.disconnect();
+    }
+  }
+
+  private setupIntersectionObserver() {
+    if (this.scrollContainer) {
+      console.log('Setting up intersection observer on container:', this.scrollContainer.nativeElement);
+      
+      // Create intersection observer with the container as root
+      this.intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          this.handleIntersectionChanges(entries);
+        },
+        {
+          root: this.scrollContainer.nativeElement,
+          rootMargin: '0px 0px -90% 0px', // Only trigger when element is in top 10% of container
+          threshold: 0.1
+        }
+      );
+      
+      // Observe all question elements
+      const questions = this.scrollContainer.nativeElement.querySelectorAll('.form-question');
+      questions.forEach((question: Element) => {
+        this.intersectionObserver.observe(question);
+      });
+      
+      console.log('Intersection observer set up for', questions.length, 'questions');
+    } else {
+      console.error('Scroll container not found!');
+    }
+  }
+
+  private handleIntersectionChanges(entries: IntersectionObserverEntry[]) {
+    if (this.isScrollingProgrammatically) return;
+    
+    // Check all visible questions, not just the ones in entries
+    this.updateActiveTabBasedOnVisibleQuestions();
+  }
+
+  private updateActiveTabBasedOnVisibleQuestions() {
+    const container = this.scrollContainer.nativeElement;
+    const containerRect = container.getBoundingClientRect();
+    const containerTop = containerRect.top;
+    const questions = container.querySelectorAll('.form-question');
+    
+    let closestQuestion = null;
+    let closestDistance = Infinity;
+    let currentQuestionId = 1;
+    
+    // Check all questions to find which one is closest to the top
+    for (let i = 0; i < questions.length; i++) {
+      const question = questions[i];
+      const questionRect = question.getBoundingClientRect();
+      const questionTop = questionRect.top;
+      const questionBottom = questionRect.bottom;
+      
+      // Check if question is visible in the container
+      const isVisible = questionBottom > containerTop && questionTop < containerRect.bottom;
+      
+      if (isVisible) {
+        const distanceFromTop = Math.abs(questionTop - containerTop);
+        
+        // Prioritize questions that are at or near the top
+        if (questionTop >= containerTop - 50 && distanceFromTop < closestDistance) {
+          closestDistance = distanceFromTop;
+          closestQuestion = question;
+          currentQuestionId = i + 1;
+        }
+        // If no question is above the container top, take the first visible one
+        else if (closestQuestion === null && questionTop >= containerTop) {
+          closestQuestion = question;
+          currentQuestionId = i + 1;
+          closestDistance = distanceFromTop;
+        }
+      }
+    }
+    
+    // If still no question found (edge case), find the last question above the container
+    if (!closestQuestion) {
+      for (let i = questions.length - 1; i >= 0; i--) {
+        const question = questions[i];
+        const questionRect = question.getBoundingClientRect();
+        const questionBottom = questionRect.bottom;
+        
+        if (questionBottom <= containerTop + 100) {
+          currentQuestionId = i + 1;
+          break;
+        }
+      }
+    }
+    
+    console.log('Current question detected:', currentQuestionId, 'distance from top:', closestDistance);
+    
+    // Map question ID to tab ID based on the ranges
+    let newActiveTab = 1;
+    if (currentQuestionId >= 1 && currentQuestionId <= 5) {
+      newActiveTab = 1; // Workplace Data
+    } else if (currentQuestionId >= 6 && currentQuestionId <= 8) {
+      newActiveTab = 2; // Workplace Policy
+    } else if (currentQuestionId >= 9 && currentQuestionId <= 11) {
+      newActiveTab = 3; // Workplace Technology
+    } else if (currentQuestionId >= 12 && currentQuestionId <= 13) {
+      newActiveTab = 4; // Sustainability & Accessibility
+    }
+    
+    console.log('Mapping question', currentQuestionId, 'to tab', newActiveTab);
+    
+    if (this.activeTab !== newActiveTab) {
+      console.log('Changing active tab from', this.activeTab, 'to', newActiveTab);
+      this.activeTab = newActiveTab;
+      
+      // Scroll tab into view on mobile
+      if (this.isMobile) {
+        this.scrollTabIntoView(newActiveTab);
+      }
+    }
+  }
+
+
+
   selectTab(tabId: number) {
     this.activeTab = tabId;
+    this.scrollToTabQuestions(tabId);
+    
+    // Also scroll tab into view on mobile when manually selected
+    if (this.isMobile) {
+      this.scrollTabIntoView(tabId);
+    }
+  }
+
+  private scrollTabIntoView(tabId: number) {
+    if (!this.tabContainer || !this.isMobile) return;
+    
+    const tabContainer = this.tabContainer.nativeElement;
+    const tabItems = tabContainer.querySelectorAll('.tab-selection-item');
+    
+    if (tabItems.length >= tabId) {
+      const targetTab = tabItems[tabId - 1] as HTMLElement;
+      if (targetTab) {
+        // Calculate the position to scroll to
+        const containerRect = tabContainer.getBoundingClientRect();
+        const targetRect = targetTab.getBoundingClientRect();
+        const scrollLeft = tabContainer.scrollLeft;
+        
+        // Calculate the position of the target tab relative to container
+        const targetPosition = targetRect.left - containerRect.left + scrollLeft;
+        const containerWidth = containerRect.width;
+        const targetWidth = targetRect.width;
+        
+        // Center the tab in the container
+        const scrollToPosition = targetPosition - (containerWidth / 2) + (targetWidth / 2);
+        
+        tabContainer.scrollTo({
+          left: scrollToPosition,
+          behavior: 'smooth'
+        });
+        
+        console.log('Scrolling tab', tabId, 'into view on mobile');
+      }
+    }
+  }
+
+  private scrollToTabQuestions(tabId: number) {
+    if (!this.scrollContainer) return;
+    
+    // Temporarily disable scroll detection
+    this.isScrollingProgrammatically = true;
+    
+    // Map tab ID to the first question of that tab
+    let targetQuestionId = 1;
+    switch (tabId) {
+      case 1: targetQuestionId = 1; break; // Workplace Data
+      case 2: targetQuestionId = 6; break; // Workplace Policy
+      case 3: targetQuestionId = 9; break; // Workplace Technology
+      case 4: targetQuestionId = 12; break; // Sustainability & Accessibility
+    }
+    
+    const container = this.scrollContainer.nativeElement;
+    const questions = container.querySelectorAll('.form-question');
+    
+    if (questions.length >= targetQuestionId) {
+      const targetQuestion = questions[targetQuestionId - 1];
+      if (targetQuestion) {
+        targetQuestion.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+      }
+    }
+    
+    // Re-enable scroll detection after animation completes
+    setTimeout(() => {
+      this.isScrollingProgrammatically = false;
+    }, 1000);
   }
   
   goBack() {

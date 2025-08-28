@@ -43,7 +43,7 @@
       }
     </div>
     <div class="form-content">
-      <div class="tab-selection">
+      <div class="tab-selection" #tabContainer>
         @for (tab of tabList; track tab.id) {
           <div class="tab-selection-item" (click)="selectTab(tab.id)" [class]="{'selectedTab': activeTab === tab.id, 'unselectedTab': activeTab !== tab.id}">
             <img [src]="activeTab === tab.id ? tab.selectedAsset : tab.unselectedAsset" alt="tab-asset">
@@ -51,7 +51,24 @@
           </div>
         }
       </div>
-      <div class="form-content-body">
+      <div class="form-content-body" #scrollContainer>
+        <div class="form-workplace-data">
+          @for (question of questions; track question.id) {
+            <div class="form-question">
+              <div class="form-question-title">
+                <div class="question-no">
+                  <span>{{ question.id }}</span>
+                </div>
+                <div class="question-text">
+                  <span class="question-text-title">{{ question.question }}</span>
+                  @if (question?.description) {
+                    <span class="question-text-description">{{ question.description }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
       </div>
     </div>
   </div>

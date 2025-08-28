@@ -2,7 +2,8 @@
 
 
 .wec-form-container {
-background-color: #ffffff;
+  background-color: #ffffff;
+  height: 100vh;
   .banner {
     position: fixed;
     top: 0;
@@ -11,6 +12,7 @@ background-color: #ffffff;
     padding: 8px 0;
     text-align: center;
     z-index: 1000;
+    cursor: default;
     
     span {
       color: white;
@@ -80,6 +82,7 @@ background-color: #ffffff;
     .form-header-content {
       @include flexStyle(space-between, center, row);
       width: 100%;
+      cursor: default;
       .form-header {
         @include flexStyle(flex-start, center, column);
         gap: 8px;
@@ -147,19 +150,19 @@ background-color: #ffffff;
     }
       .form-content {
         width: 100%;
-        min-height: 586px;
+        min-height: calc(100vh - 300px);
         margin-bottom: 40px;
         box-shadow: rgba(50, 50, 93, 0.15) 0px 30px 60px -12px inset,
         rgba(0, 0, 0, 0.2) 0px 18px 36px -18px inset;
         border-radius: 16px;
         padding: 32px;
+        gap: 48px;
         box-sizing: border-box;
         @include flexStyle(flex-start, flex-start, row);
         overflow: hidden;
 
       .tab-selection {
         @include flexStyle(flex-start, flex-start, column);
-        width: 100%;
         max-width: 100%;
         overflow: visible;
         
@@ -193,6 +196,70 @@ background-color: #ffffff;
           color: #AAA;
         }
       }
+      .form-content-body {
+        overflow-y: auto;
+        max-height: calc(100vh - 400px);
+        -webkit-overflow-scrolling: touch;
+        scrollbar-color: #c1c1c1 #f1f1f1;
+        
+        &::-webkit-scrollbar {
+          width: 6px;
+          background: transparent;
+        }
+        
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+          border-radius: 10px;
+          margin: 0 4px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+          background: #c1c1c1;
+          border-radius: 10px;
+          border: 1px solid #f1f1f1;
+        }
+        
+        &::-webkit-scrollbar-thumb:hover {
+          background: #a1a1a1;
+        }
+        
+        .form-workplace-data {
+          @include flexStyle(flex-start, flex-start, column);
+          gap: 40px;
+          .form-question {
+            .form-question-title {
+              @include flexStyle(center, flex-start, row);
+              gap: 16px;
+              cursor: default;
+              .question-no {
+                @include flexStyle();
+                border-radius: 50%;
+                border: 6px solid #D9E3FD;
+                background-color: #B2C6FB;
+                min-width: clamp(24px, calc(20.571px + 1.071vw), 36px);
+                min-height: clamp(24px, calc(20.571px + 1.071vw), 36px);
+                color: #1C1F25;
+                font-size: clamp(0.75rem, calc(0.679rem + 0.357vw), 1.00rem);
+                font-weight: 600;
+              }
+              .question-text {
+                @include flexStyle(flex-start, flex-start, column);
+                gap: 12px;
+                .question-text-title {
+                  color: #181F33;
+                  font-weight: 500;
+                  font-size: clamp(1.00rem, calc(0.929rem + 0.357vw), 1.25rem);
+                }
+                .question-text-description {
+                  color: #4B5162;
+                  font-weight: 400;
+                  font-size: clamp(0.88rem, calc(0.839rem + 0.179vw), 1.00rem);
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -204,8 +271,12 @@ background-color: #ffffff;
       
       .form-content {
         padding: 0px;
-        min-height: 300px;
+        margin-bottom: 16px;
+        max-height: calc(100vh - 255px);
+        min-height: calc(100vh - 255px);
         box-shadow: none;
+        gap: 28px;
+        @include flexStyle(flex-start, flex-start, column);
         .tab-selection {
           box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 4px 0px inset;
           display: flex;
@@ -213,7 +284,8 @@ background-color: #ffffff;
           overflow-x: auto;
           overflow-y: hidden;
           width: 100%;
-          padding: 10px 0 10px;
+          border-radius: 16px;
+          padding: 10px 0 24px;
           font-size: 12px;
           -webkit-overflow-scrolling: touch;
           scrollbar-color: #c1c1c1 #f1f1f1;
@@ -255,6 +327,50 @@ background-color: #ffffff;
             img {
               width: 16px;
               height: 16px;
+            }
+          }
+        }
+        .form-content-body {
+           overflow-y: scroll;
+           min-height: calc(100vh - 360px);
+           max-height: calc(100vh - 360px);
+           -webkit-overflow-scrolling: touch;
+           scrollbar-color: #c1c1c1 #f1f1f1;
+           
+           &::-webkit-scrollbar {
+             width: 6px;
+             background: transparent;
+           }
+          
+          &::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+            margin: 0 4px;
+          }
+          
+          &::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+            border: 1px solid #f1f1f1;
+          }
+          
+          &::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+          }
+          .form-workplace-data {
+            .form-question {
+              .form-question-title {
+                .question-no {
+                  border: 6px solid #D9E3FD;
+                }
+                .question-text {
+                  gap: 8px;
+                  .question-text-title {
+                  }
+                  .question-text-description {
+                  }
+                }
+              }
             }
           }
         }
