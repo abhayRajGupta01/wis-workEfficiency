@@ -32,7 +32,12 @@ export class WecFormComponent implements AfterViewInit, OnDestroy {
       id: 2,
       title: 'Workplace Policy',
       selectedAsset: 'assets/wec-form/workplace-policy.svg',
-      unselectedAsset: 'assets/wec-form/workplace-policy-unselected.svg'
+      unselectedAsset: 'assets/wec-form/workplace-policy-unselected.svg',
+      children: [
+        {
+          
+        }
+      ]
     },
     {
       id: 3,

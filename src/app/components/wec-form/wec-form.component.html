@@ -66,6 +66,69 @@
                   }
                 </div>
               </div>
+              @switch (question.id) {
+                @case (1) {
+                 <div class="question-one">
+                    <div class="one-input-option">
+                      <label>No. of desks your organization have?</label>
+                      <input type="text" placeholder="e.g., 100">
+                    </div>
+                    <div class="one-input-option">
+                      <label>How many employees work at your organization?</label>
+                      <input type="text" placeholder="e.g., 150">
+                    </div>
+                 </div>
+                }
+                @case (2) {
+                 <div class="question-two">
+                  <div class="box-container">
+                    <div class="box-header">
+                      <img src="assets/fixed_desk.svg" alt="box">
+                    </div>
+                    <div class="box-text">
+                      <span class="box-text-title">Fixed Desk</span>
+                      <span class="box-text-description">Most employees use their assigned desks throughout the week</span>
+                    </div>
+                    <div class="box-content">
+                      <ul type="disc">
+                        <li>Personal Storage</li>
+                        <li>Consistent setup</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="box-container">
+                    <div class="box-header">
+                      <img src="assets/hybrid_approach.svg" alt="box">
+                    </div>
+                    <div class="box-text">
+                      <span class="box-text-title">Hybrid Approach</span>
+                      <span class="box-text-description">We follow a hybrid approach with shared desks on certain days</span>
+                    </div>
+                    <div class="box-content">
+                      <ul type="disc">
+                        <li>Flexible scheduling</li>
+                        <li>Reduced office days</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="box-container">
+                    <div class="box-header">
+                      <img src="assets/hot_desking.svg" alt="box">
+                    </div>
+                    <div class="box-text">
+                      <span class="box-text-title">Hot Desking</span>
+                      <span class="box-text-description">It's a fully flexible hot-desking setup all week</span>
+                    </div>
+                    <div class="box-content">
+                      <ul type="disc">
+                        <li>Maximum flexibility</li>
+                        <li>Space optimization</li>
+                      </ul>
+                    </div>
+                  </div>
+                 </div>
+                }
+              }
             </div>
           }
         </div>
