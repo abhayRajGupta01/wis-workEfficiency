@@ -151,10 +151,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   this.calculateFill();
 }
 
-private calculateFill() {
-  // Map range -50 → 100 to 0 → 100%
-  this.fillPercent = ((this.growthPercentage + 50) / 150) * 100;
-}
+  private calculateFill() {
+    // Map range -50 → 100 to 0 → 100%
+    this.fillPercent = ((this.growthPercentage + 50) / 150) * 100;
+  }
 
   ngAfterViewInit() {
     this.setupIntersectionObserver();
