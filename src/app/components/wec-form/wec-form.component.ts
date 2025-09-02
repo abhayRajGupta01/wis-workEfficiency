@@ -1,13 +1,15 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-wec-form',
   standalone: true,
+  imports: [FormsModule],
   templateUrl: './wec-form.component.html',
   styleUrl: './wec-form.component.scss'
 })
-export class WecFormComponent implements AfterViewInit, OnDestroy {
+export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   @ViewChild('scrollContainer') scrollContainer!: ElementRef;
   @ViewChild('tabContainer') tabContainer!: ElementRef;
@@ -35,7 +37,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy {
       unselectedAsset: 'assets/wec-form/workplace-policy-unselected.svg',
       children: [
         {
-          
+
         }
       ]
     },
@@ -132,11 +134,27 @@ export class WecFormComponent implements AfterViewInit, OnDestroy {
       description: "Understanding space optimization and cost management strategies",
       required: true
     }
-  ]
+  ];
+  growthPercentage: number = 0;
+  fillPercent: number = 0; // default (0% at middle, between -50 and 100)
+  
   
   constructor(private router: Router) {
     this.isMobile = window.innerWidth < 768;
   }
+  
+  ngOnInit(): void {
+    this.calculateFill();
+  }
+
+  updateSliderFill(event: Event) {
+  this.calculateFill();
+}
+
+private calculateFill() {
+  // Map range -50 → 100 to 0 → 100%
+  this.fillPercent = ((this.growthPercentage + 50) / 150) * 100;
+}
 
   ngAfterViewInit() {
     this.setupIntersectionObserver();
@@ -263,6 +281,15 @@ export class WecFormComponent implements AfterViewInit, OnDestroy {
   }
 
 
+onGrowthChange(event: any) {
+  // Ensure input is within range
+  if(!this.growthPercentage) {
+    this.growthPercentage = 0;
+  }
+  if (this.growthPercentage > 100) this.growthPercentage = 100;
+  if (this.growthPercentage < -50) this.growthPercentage = -50;
+  this.calculateFill();
+}
 
   selectTab(tabId: number) {
     this.activeTab = tabId;

@@ -71,11 +71,11 @@
                  <div class="question-one">
                     <div class="one-input-option">
                       <label>No. of desks your organization have?</label>
-                      <input type="text" placeholder="e.g., 100">
+                      <input type="number" placeholder="e.g., 100">
                     </div>
                     <div class="one-input-option">
                       <label>How many employees work at your organization?</label>
-                      <input type="text" placeholder="e.g., 150">
+                      <input type="number" placeholder="e.g., 150">
                     </div>
                  </div>
                 }
@@ -127,6 +127,87 @@
                     </div>
                   </div>
                  </div>
+                }
+                @case (3) {
+                  <div class="question-three">
+                    <div class="setup-container">
+                      <img src="assets/education.svg" alt="setup">
+                      <span>Education</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/technology.svg" alt="setup">
+                      <span>Technology</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/financial_services.svg" alt="setup">
+                      <span>Financial Services</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/government.svg" alt="setup">
+                      <span>Government</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/healthcare.svg" alt="setup">
+                      <span>Healthcare</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/manufacturing.svg" alt="setup">
+                      <span>Manufacturing</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/retail.svg" alt="setup">
+                      <span>Retail</span>
+                    </div>
+                    <div class="setup-container">
+                      <img src="assets/consulting.svg" alt="setup">
+                      <span>Business Consulting</span>
+                    </div>
+                  </div>
+                }
+                @case (4) {
+                  <div class="question-four">
+                      <label>Total Number of Meeting Rooms</label>
+                      <input type="number" placeholder="e.g., 100">
+                  </div>
+                }
+                @case (5) {
+                  <div class="question-five">
+                    <div class="five-input-option">
+                      <label>Expected Growth Percentage</label>
+                      <input type="number"
+                      min="-50"
+                      max="100"
+                      [(ngModel)]="growthPercentage"
+                      (ngModelChange)="onGrowthChange($event)" />
+
+                    </div>
+                    <div class="growth-indicator">
+                      <span>Visual Growth Indicator</span>
+                      <div class="growth-indicator-bar">
+                        <input
+                          type="range"
+                          min="-50"
+                          max="100"
+                          step="1"
+                          [(ngModel)]="growthPercentage"
+                          (input)="updateSliderFill($event)"
+                          class="growth-slider"
+                          [style.--fill]="fillPercent + '%'"
+                        />
+                      
+                        <div class="growth-scale">
+                          <span>-50%</span>
+                          <span>-25%</span>
+                          <span>0%</span>
+                          <span>+25%</span>
+                          <span>+50%</span>
+                          <span>+100%</span>
+                        </div>
+                      </div>
+                      
+                      
+                    </div>
+                  </div>
                 }
               }
             </div>
