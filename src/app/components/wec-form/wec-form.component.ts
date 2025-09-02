@@ -96,31 +96,99 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       id: 7,
       question: "How do employees navigate in-office days for collaboration?",
       description: "Understanding workplace collaboration patterns",
-      required: true
+      required: true,
+      children : [
+        {
+          id: 1,
+          asset: '',
+          description: 'We prioritize flexibility for our employees'
+        },
+        {
+          id: 2,
+          asset: '',
+          description: 'We rely on fixed and dedicated spaces.'
+        },
+        {
+          id: 3,
+          asset: '',
+          description: 'Project-based / rotational schedules based on the project needs'
+        }
+      ]
     },
     {
       id: 8,
       question: "How does leadership balance mandating policies and giving teams flexibility to act locally?",
       description: "Understanding communication methods for policy updates",
-      required: true
+      required: true,
+      children : [
+        {
+          id: 1,
+          asset: '',
+          description: 'Clear mandates from the global admin team'
+        },
+        {
+          id: 2,
+          asset: '',
+          description: 'Business or department managers tailor locally'
+        },
+        {
+          id: 3,
+          asset: '',
+          description: 'Office-level admins set policies'
+        }
+      ]
     },
     {
       id: 9,
       question: "How effectively does your workplace technology support your short, mid, and long-term planning?",
       description: "Understanding how technology supports your strategic planning",
-      required: true
+      required: true,
+      children : [
+        {
+          id: 1,
+          asset: '',
+          description: 'Keeping our daily work running smoothly.'
+        },
+        {
+          id: 2,
+          asset: '',
+          description: 'Bringing insights to inform quarterly adjustments.'
+        },
+        {
+          id: 3,
+          asset: '',
+          description: 'Helping us forecasting trends to shape strategy.'
+        }
+      ]
     },
     {
       id: 10,
       question: "Which all digital platforms does your organization use to keep teams connected and manage your workspace?",
       description: "Understanding communication tools and platforms used",
-      required: true
+      required: true,
     },
     {
       id: 11,
       question: "How do you currently track workplace resource utilization? ",    
       description: "Understanding your data collection methods",
-      required: true
+      required: true,
+      children : [
+        {
+          id: 1,
+          asset: '',
+          description: 'Keeping our daily work running smoothly.'
+        },
+        {
+          id: 2,
+          asset: '',
+          description: 'Bringing insights to inform quarterly adjustments.'
+        },
+        {
+          id: 3,
+          asset: '',
+          description: 'Helping us forecasting trends to shape strategy.'
+        }
+      ]
     },
     {
       id: 12,
@@ -132,11 +200,33 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       id: 13,
       question: "How does design accommodate diverse needs?",
       description: "Understanding space optimization and cost management strategies",
-      required: true
+      required: true,
+      children : [
+        {
+          id: 1,
+          asset: '',
+          description: 'Follows basic accessibility standards'
+        },
+        {
+          id: 2,
+          asset: '',
+          description: 'Adjustments made when requested'
+        },
+        {
+          id: 3,
+          asset: '',
+          description: 'Inclusivity is built into the design from the start'
+        }
+      ]
+      
     }
   ];
   growthPercentage: number = 0;
   fillPercent: number = 0; // default (0% at middle, between -50 and 100)
+
+  // add near other properties
+  selectedDays: number = 1;          // default selected day
+  daysFill: number = 0;            // initial fill % (1->0% ... 5->100%)
   
   
   constructor(private router: Router) {
@@ -145,11 +235,30 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   
   ngOnInit(): void {
     this.calculateFill();
+    this.updateProgress();
+  }
+
+
+  // add this method to the class
+  updateProgress(event?: Event) {
+    // get numeric value (either from event or model)
+    const value = event && (event.target as HTMLInputElement).value
+      ? Number((event.target as HTMLInputElement).value)
+      : this.selectedDays;
+
+    // clamp to range just in case
+    const min = 1;
+    const max = 5;
+    const v = Math.min(max, Math.max(min, Number(value)));
+    this.selectedDays = v;
+
+    // compute fill: map 1..5 => 0..100
+    this.daysFill = ((this.selectedDays - min) / (max - min)) * 100;
   }
 
   updateSliderFill(event: Event) {
-  this.calculateFill();
-}
+    this.calculateFill();
+  }
 
   private calculateFill() {
     // Map range -50 → 100 to 0 → 100%

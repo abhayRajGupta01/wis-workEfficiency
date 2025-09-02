@@ -206,6 +206,52 @@
                     </div>
                   </div>
                 }
+                @case (6) {
+                  <div class="question-six">
+                    <span>Number of days per week for in-office collaboration</span>
+                  
+                    <div class="days-selection-bar">
+                      <!-- visual track + fill -->
+                      <div class="track">
+                        <div class="fill"
+                             [style.width.%]="daysFill"
+                             [style.borderRadius]="daysFill >= 100 ? '12px' : '12px 0 0 12px'">
+                        </div>
+                      </div>
+                  
+                      <!-- real slider on top (transparent background) -->
+                      <input
+                        type="range"
+                        min="1"
+                        max="5"
+                        step="1"
+                        [(ngModel)]="selectedDays"
+                        (input)="updateProgress($event)"
+                        class="days-slider"
+                      />
+                  
+                      <!-- labels under the slider -->
+                      <div class="days-labels">
+                        <span>1 day</span>
+                        <span>2 days</span>
+                        <span>3 days</span>
+                        <span>4 days</span>
+                        <span>5 days</span>
+                      </div>
+                    </div>
+                  </div>                  
+                  
+                }
+                @case (7) {
+                  @if(question?.children && question?.children?.length) {
+                    @for(item of question.children; track item.id) {
+                      <div class="input-container">
+                        <img src="" />
+                        <span>{{item?.description}}</span>
+                      </div>
+                    }
+                  }
+                }
               }
             </div>
           }

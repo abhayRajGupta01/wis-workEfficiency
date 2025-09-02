@@ -450,8 +450,8 @@
                   /* Thumb styling */
                   .growth-slider::-webkit-slider-thumb {
                     appearance: none;
-                    width: 18px;
-                    height: 18px;
+                    width: 22px;
+                    height: 22px;
                     border-radius: 50%;
                     background: #fff;
                     border: 4px solid #0937b2;
@@ -461,8 +461,8 @@
                   }
                 
                   .growth-slider::-moz-range-thumb {
-                    width: 18px;
-                    height: 18px;
+                    width: 22px;
+                    height: 22px;
                     border-radius: 50%;
                     background: #fff;
                     border: 4px solid #0937b2;
@@ -476,12 +476,108 @@
                     justify-content: space-between;
                     margin-top: 6px;
                     font-size: 12px;
-                    color: #444;
+                    color: #171D25;
                   }
                 }
                 
               }
             }
+            .question-six {
+              @include flexStyle(flex-start, flex-start, column);
+              margin-top: 12px;
+              gap: 6px;
+              width: 100%;
+            
+              span {
+                font-weight: 500;
+                font-size: clamp(0.63rem, calc(0.554rem + 0.357vw), 0.88rem);
+                color: #344054;
+              }
+            
+              .days-selection-bar {
+                position: relative;
+                width: 100%;
+                padding-top: 8px; /* space for thumb */
+                box-sizing: border-box;
+            
+                /* visual track behind slider */
+                .track {
+                  position: absolute;
+                  left: 0;
+                  right: 0;
+                  top: 8px; /* aligns track vertically relative to container */
+                  height: 16px; /* same height as earlier progress bar */
+                  border-radius: 12px;
+                  background: linear-gradient(to right, #e9f0ff, #eef4ff); /* soft light track */
+                  z-index: 1;
+                  overflow: hidden;
+                }
+            
+                /* blue fill that grows with the value */
+                .fill {
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  bottom: 0;
+                  height: 100%;
+                  background-color: #0937b2;
+                  /* round left side; right side handled via inline borderRadius binding */
+                  border-radius: 12px 0 0 12px;
+                  z-index: 2;
+                  // transition: width 150ms linear;
+                }
+            
+                /* actual range input sits above the track */
+                .days-slider {
+                  position: relative;
+                  z-index: 3;
+                  width: 100%;
+                  -webkit-appearance: none;
+                  appearance: none;
+                  background: transparent; /* let track + fill show through */
+                  height: 6px; /* enough vertical hit area for the thumb */
+                  margin: 0;
+                  cursor: pointer;
+                }
+            
+                /* hollow thumb (white center, blue border) */
+                .days-slider::-webkit-slider-thumb {
+                  -webkit-appearance: none;
+                  height: 22px;
+                  width: 22px;
+                  border-radius: 50%;
+                  background: #fff;
+                  border: 5px solid #0937b2;
+                  margin-top: -8px; /* vertically center thumb over track */
+                  box-shadow: none;
+                }
+            
+                .days-slider::-moz-range-thumb {
+                  height: 22px;
+                  width: 22px;
+                  border-radius: 50%;
+                  background: #fff;
+                  border: 5px solid #0937b2;
+                  box-shadow: none;
+                }
+            
+                /* hide track native fill on some browsers */
+                .days-slider::-webkit-slider-runnable-track {
+                  background: transparent;
+                  height: 12px;
+                }
+            
+                .days-labels {
+                  display: flex;
+                  justify-content: space-between;
+                  margin-top: 6px;
+                  font-size: 12px;
+                  color: #171D25;
+                }
+              }
+            }
+            
+                     
           }
         }
       }
@@ -648,13 +744,21 @@
                 width: calc(100% - 20px);
                 gap: 6px;
                 input {
-                  width: 100%;
                   padding: 6px 10px;
                 }
               }
               .question-five {
                 .five-input-option {
-
+                  @include flexStyle(flex-start, flex-start, column);
+                  width: calc(100% - 20px);
+                  gap: 6px;
+                  input {
+                    width: 100%;
+                    padding: 6px 10px;
+                  }
+                }
+                .growth-indicator{
+                  width: calc(100% - 4px);
                 }
               }
             }
