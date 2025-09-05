@@ -2,6 +2,12 @@ import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit } fr
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
+interface QuestionChild {
+  id: number;
+  description: string;
+  title?: string;
+}
+
 @Component({
   selector: 'app-wec-form',
   standalone: true,
@@ -100,17 +106,14 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
-          asset: '',
           description: 'We prioritize flexibility for our employees'
         },
         {
           id: 2,
-          asset: '',
           description: 'We rely on fixed and dedicated spaces.'
         },
         {
           id: 3,
-          asset: '',
           description: 'Project-based / rotational schedules based on the project needs'
         }
       ]
@@ -123,17 +126,14 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
-          asset: '',
           description: 'Clear mandates from the global admin team'
         },
         {
           id: 2,
-          asset: '',
           description: 'Business or department managers tailor locally'
         },
         {
           id: 3,
-          asset: '',
           description: 'Office-level admins set policies'
         }
       ]
@@ -146,26 +146,55 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
-          asset: '',
           description: 'Keeping our daily work running smoothly.'
         },
         {
           id: 2,
-          asset: '',
           description: 'Bringing insights to inform quarterly adjustments.'
         },
         {
           id: 3,
-          asset: '',
           description: 'Helping us forecasting trends to shape strategy.'
         }
       ]
     },
     {
       id: 10,
-      question: "Which all digital platforms does your organization use to keep teams connected and manage your workspace?",
+      question: "How do teams maintain remote/in-office connectivity?",
       description: "Understanding communication tools and platforms used",
       required: true,
+      children: [
+        {
+          id: 1,
+          title: 'Team Chat & Messaging',
+          description: 'Real-time text/chat channels and direct messages (Slack/Teams).'
+        },
+        {
+          id: 2,
+          title: 'Video Conferencing',
+          description: 'Scheduled or ad-hoc video/voice meetings and webinars (Zoom/Meet).'
+        },
+        {
+          id: 3,
+          title: 'Email & Calendar',
+          description: 'Corporate email, calendaring and scheduling (Outlook/Gmail).'
+        },
+        {
+          id: 4,
+          title: 'Document Collaboration & Cloud Storage',
+          description: 'Shared docs, drives and real-time editing.'
+        },
+        {
+          id: 5,
+          title: 'Project & Task Management',
+          description: 'Work boards, tasks, timelines and sprints (Asana/Monday).'
+        },
+        {
+          id: 6,
+          title: 'Workspace & Resource Booking',
+          description: 'Desk/room/parking reservations & floor plan views.'
+        }
+      ]
     },
     {
       id: 11,
@@ -175,18 +204,15 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
-          asset: '',
-          description: 'Keeping our daily work running smoothly.'
+          description: 'Through Workplace Management Software Dashboards'
         },
         {
           id: 2,
-          asset: '',
-          description: 'Bringing insights to inform quarterly adjustments.'
+          description: 'Through periodic surveys and observations'
         },
         {
           id: 3,
-          asset: '',
-          description: 'Helping us forecasting trends to shape strategy.'
+          description: 'Through Excel spreadsheets and manual logging'
         }
       ]
     },
@@ -194,7 +220,21 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       id: 12,
       question: "We know energy management can be challenging—what methods do you currently use to monitor and control consumption in your workspace?",
       description: "Understanding energy efficiency practices",
-      required: true
+      required: true,
+      children : [
+        {
+          id: 1,
+          description: 'We rely on a Building Management System (BMS) for real-time control.'
+        },
+        {
+          id: 2,
+          description: 'We review monthly utility reports and bills to guide our decisions.'
+        },
+        {
+          id: 3,
+          description: "We haven't set up a formal energy-monitoring process yet."
+        }
+      ]
     },
     {
       id: 13,
@@ -204,17 +244,14 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
-          asset: '',
           description: 'Follows basic accessibility standards'
         },
         {
           id: 2,
-          asset: '',
           description: 'Adjustments made when requested'
         },
         {
           id: 3,
-          asset: '',
           description: 'Inclusivity is built into the design from the start'
         }
       ]

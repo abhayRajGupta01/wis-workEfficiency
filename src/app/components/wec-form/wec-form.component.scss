@@ -576,6 +576,40 @@
                 }
               }
             }
+            .question-seven, .question-eight, .question-nine, .question-eleven, .question-twelve, .question-thirteen {
+              @include flexStyle(flex-start, flex-start, row);
+              gap: 12px;
+              margin-top: 12px;
+              .input-container {
+                padding: 16px;
+                box-sizing: border-box;
+                border-radius: 8px;
+                border: 2px solid var(--Neutrals-Neutrals100, #E8E8E8);
+                background: var(--Base-Base-White, #FFF);
+                cursor: pointer;
+                @include flexStyle(center, flex-start, row);
+                gap: 12px;
+                width: clamp(110px, calc(63.2px + 12vw), 236px);
+                height: clamp(83px, calc(136.486px - 3.714vw), 122px);
+
+                span {
+                  word-break: break-word;
+                  font-size: clamp(0.63rem, calc(0.532rem + 0.381vw), 0.88rem);
+                  font-weight: 400;
+                }
+
+                &:hover {
+                  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+                  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+                  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+                  border-color: #0844aa80;
+                  animation-duration: 0.3s;
+                  transition-duration: 0.3s;
+                  transition-property: all;
+                  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                }
+              }
+            }
             
                      
           }
@@ -759,6 +793,16 @@
                 }
                 .growth-indicator{
                   width: calc(100% - 4px);
+                }
+              }
+              .question-seven, .question-eight, .question-nine, .question-eleven, .question-twelve, .question-thirteen {
+                @include flexStyle(flex-start, flex-start, row);
+                gap: 8px;
+                margin-top: 12px;
+                .input-container {
+                  padding: 12px;
+                  @include flexStyle(flex-start, flex-start, column);
+                  gap: 8px;
                 }
               }
             }

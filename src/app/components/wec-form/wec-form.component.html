@@ -243,14 +243,76 @@
                   
                 }
                 @case (7) {
-                  @if(question?.children && question?.children?.length) {
-                    @for(item of question.children; track item.id) {
-                      <div class="input-container">
-                        <img src="" />
-                        <span>{{item?.description}}</span>
-                      </div>
+                  <div class="question-seven">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="input-container">
+                          <img [src]="`assets/7-${item.id}.svg`" />
+                          <span>{{item?.description}}</span>
+                        </div>
+                      }
                     }
-                  }
+                  </div>
+                }
+                @case (8) {
+                  <div class="question-eight">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="input-container">
+                          <img [src]="`assets/8-${item.id}.svg`" />
+                          <span>{{item?.description}}</span>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+                @case (9) {
+                  <div class="question-nine">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="input-container">
+                          <img [src]="`assets/9-${item.id}.svg`" />
+                          <span>{{item?.description}}</span>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+                @case (11) {
+                  <div class="question-eleven">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="input-container">
+                          <img [src]="`assets/11-${item.id}.svg`" />
+                          <span>{{item?.description}}</span>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+                @case (12) {
+                  <div class="question-twelve">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="input-container">
+                          <img [src]="`assets/12-${item.id}.svg`" />
+                          <span>{{item?.description}}</span>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+                @case (13) {
+                  <div class="question-thirteen">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="input-container">
+                          <img [src]="`assets/13-${item.id}.svg`" />
+                          <span>{{item?.description}}</span>
+                        </div>
+                      }
+                    }
+                  </div>
                 }
               }
             </div>
