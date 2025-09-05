@@ -610,6 +610,79 @@
                 }
               }
             }
+
+            .question-ten {
+              @include flexStyle(flex-start, flex-start, row);
+              flex-wrap: wrap;
+              gap: 12px;
+              margin-top: 12px;
+              .item-container {
+                padding: 16px;
+                box-sizing: border-box;
+                border-radius: 8px;
+                border: 2px solid var(--Neutrals-Neutrals100, #E8E8E8);
+                background: var(--Base-Base-White, #FFF);
+                gap: 8px;
+                width: clamp(110px, calc(63.2px + 12vw), 236px);
+                height: 142px;
+                @include flexStyle(flex-start, flex-start, column);
+                .input-container {
+                  @include flexStyle(center, flex-start, row);
+                  gap: 6px;
+                   /* Hide default checkbox */
+                  .custom-checkbox input {
+                    display: none;
+                  }
+
+                  /* The box */
+                  .custom-checkbox span {
+                    display: inline-block;
+                    width: 16px;
+                    height: 16px;
+                    border: 2px solid #2563eb; /* Blue border */
+                    border-radius: 4px;       /* Rounded corners */
+                    background-color: #f0f5ff; /* Light blue background */
+                    cursor: pointer;
+                    transition: all 0.2s ease-in-out;
+                    cursor: pointer;
+                  }
+
+                  /* When checked */
+                  .custom-checkbox input:checked + span {
+                    background-color: #2563eb; /* Blue fill */
+                    border-color: #2563eb;
+                    position: relative;
+                  }
+
+                  /* Checkmark */
+                  .custom-checkbox input:checked + span::after {
+                    content: '';
+                    position: absolute;
+                    top: 2px;
+                    left: 4px;
+                    width: 4px;
+                    height: 8px;
+                    border: solid white;
+                    border-width: 0 3px 3px 0;
+                    transform: rotate(45deg);
+                  }
+                  span {
+                    cursor: default;
+                    word-break: break-word;
+                    font-size: clamp(0.63rem, calc(0.532rem + 0.381vw), 0.88rem);
+                    font-weight: 500;
+                  }
+                }
+                .item-description {
+                  span {
+                    cursor: default;
+                    word-break: break-word;
+                    font-size: clamp(0.63rem, calc(0.532rem + 0.381vw), 0.88rem);
+                    font-weight: 300;
+                  }
+                }
+              }
+            }
             
                      
           }
@@ -803,6 +876,49 @@
                   padding: 12px;
                   @include flexStyle(flex-start, flex-start, column);
                   gap: 8px;
+                }
+              }
+              .question-ten {
+                gap: 8px;
+                margin-top: 12px;
+                .item-container {
+                  padding: 12px;
+                  @include flexStyle(flex-start, flex-start, column);
+                  gap: 6px;
+                  height: 168px;
+                  .input-container {
+                    @include flexStyle(center, flex-start, column);
+                    gap: 4px;
+                    span {
+                      text-align: center;
+                    }
+                     /* Hide default checkbox */
+                    .custom-checkbox input {
+                      display: none;
+                    }
+  
+                    /* The box */
+                    .custom-checkbox span {
+                      width: 12px;
+                      height: 12px;
+                    }
+  
+                    /* Checkmark */
+                    .custom-checkbox input:checked + span::after {
+                      content: '';
+                      position: absolute;
+                      top: 1px;
+                      left: 4px;
+                      width: 2px;
+                      height: 6px;
+                      border: solid white;
+                      border-width: 0 3px 3px 0;
+                      transform: rotate(45deg);
+                    }
+                  }
+                  .item-description {
+                      text-align: center;
+                  }
                 }
               }
             }

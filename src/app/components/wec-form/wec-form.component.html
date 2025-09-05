@@ -278,6 +278,28 @@
                     }
                   </div>
                 }
+
+                @case (10) {
+                  <div class="question-ten">
+                    @if(question?.children && question?.children?.length) {
+                      @for(item of question.children; track item.id) {
+                        <div class="item-container">
+                          <div class="input-container">
+                            <label class="custom-checkbox">
+                              <input type="checkbox" />
+                              <span></span>
+                            </label>
+                            <span>{{item?.title}}</span>
+                          </div>
+                          <div class="item-description">
+                            <span>{{item?.description}}</span>
+                          </div>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+
                 @case (11) {
                   <div class="question-eleven">
                     @if(question?.children && question?.children?.length) {

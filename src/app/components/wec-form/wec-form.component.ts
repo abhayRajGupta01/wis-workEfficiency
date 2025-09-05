@@ -106,14 +106,17 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
+          title: '',
           description: 'We prioritize flexibility for our employees'
         },
         {
           id: 2,
+          title: '',
           description: 'We rely on fixed and dedicated spaces.'
         },
         {
           id: 3,
+          title: '',
           description: 'Project-based / rotational schedules based on the project needs'
         }
       ]
@@ -126,14 +129,17 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
+          title: '',
           description: 'Clear mandates from the global admin team'
         },
         {
           id: 2,
+          title: '',
           description: 'Business or department managers tailor locally'
         },
         {
           id: 3,
+          title: '',
           description: 'Office-level admins set policies'
         }
       ]
@@ -146,14 +152,17 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
+          title: '',
           description: 'Keeping our daily work running smoothly.'
         },
         {
           id: 2,
+          title: '',
           description: 'Bringing insights to inform quarterly adjustments.'
         },
         {
           id: 3,
+          title: '',
           description: 'Helping us forecasting trends to shape strategy.'
         }
       ]
@@ -204,14 +213,17 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
+          title: '',
           description: 'Through Workplace Management Software Dashboards'
         },
         {
           id: 2,
+          title: '',
           description: 'Through periodic surveys and observations'
         },
         {
           id: 3,
+          title: '',
           description: 'Through Excel spreadsheets and manual logging'
         }
       ]
@@ -224,14 +236,17 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
+          title: '',
           description: 'We rely on a Building Management System (BMS) for real-time control.'
         },
         {
           id: 2,
+          title: '',
           description: 'We review monthly utility reports and bills to guide our decisions.'
         },
         {
           id: 3,
+          title: '',
           description: "We haven't set up a formal energy-monitoring process yet."
         }
       ]
@@ -244,14 +259,17 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       children : [
         {
           id: 1,
+          title: '',
           description: 'Follows basic accessibility standards'
         },
         {
           id: 2,
+          title: '',
           description: 'Adjustments made when requested'
         },
         {
           id: 3,
+          title: '',
           description: 'Inclusivity is built into the design from the start'
         }
       ]
