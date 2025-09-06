@@ -38,5 +38,6 @@ export class DataService {
   clearFormData(): void {
     this.formData = [];
     localStorage.removeItem('wecFormData');
+    console.log('Form data cleared from DataService and localStorage');
   }
 }
