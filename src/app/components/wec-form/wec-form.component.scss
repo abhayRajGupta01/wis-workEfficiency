@@ -1232,6 +1232,7 @@
                 gap: 6px;
                 input {
                   padding: 6px 10px;
+                  width: calc(100% - 14px);
                 }
               }
               .question-five {
@@ -1240,13 +1241,16 @@
                   width: calc(100% - 20px);
                   gap: 6px;
                   input {
-                    width: 100%;
+                    width: calc(100% - 14px);
                     padding: 6px 10px;
                   }
                 }
                 .growth-indicator{
-                  width: calc(100% - 4px);
+                  width: calc(100% - 14px);
                 }
+              }
+              .question-six {
+                width: calc(100% - 14px);
               }
               .question-seven, .question-eight, .question-nine, .question-eleven, .question-twelve, .question-thirteen {
                 @include flexStyle(flex-start, flex-start, row);
