@@ -997,6 +997,7 @@
                 width: clamp(110px, calc(63.2px + 12vw), 236px);
                 height: 142px;
                 @include flexStyle(flex-start, flex-start, column);
+                cursor: pointer;
                 .input-container {
                   @include flexStyle(center, flex-start, row);
                   gap: 6px;
@@ -1013,9 +1014,7 @@
                     border: 2px solid #2563eb; /* Blue border */
                     border-radius: 4px;       /* Rounded corners */
                     background-color: #f0f5ff; /* Light blue background */
-                    cursor: pointer;
                     transition: all 0.2s ease-in-out;
-                    cursor: pointer;
                   }
 
                   /* When checked */
@@ -1038,7 +1037,6 @@
                     transform: rotate(45deg);
                   }
                   span {
-                    cursor: default;
                     word-break: break-word;
                     font-size: clamp(0.63rem, calc(0.532rem + 0.381vw), 0.88rem);
                     font-weight: 500;
@@ -1046,7 +1044,6 @@
                 }
                 .item-description {
                   span {
-                    cursor: default;
                     word-break: break-word;
                     font-size: clamp(0.63rem, calc(0.532rem + 0.381vw), 0.88rem);
                     font-weight: 300;
@@ -1534,6 +1531,17 @@
     animation: checkmarkPop 0.3s ease;
     z-index: 10;
   }
+}
+
+// ✨ Selected Checkbox State (without checkmark icon)
+.selected-checkbox {
+  background: rgba(76, 175, 80, 0.1) !important;
+  border: 2px solid #4CAF50 !important;
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2) !important;
+  transition: all 0.3s ease;
+  
+  // No ::after pseudo-element for checkmark since checkbox provides visual feedback
 }
 
 @keyframes checkmarkPop {

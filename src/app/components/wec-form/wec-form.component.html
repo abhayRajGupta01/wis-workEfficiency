@@ -331,13 +331,16 @@
                 }
 
                 @case (10) {
-                  <div class="question-ten">
+                  <div class="question-ten" formArrayName="question10_tools">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id; let i = $index) {
-                        <div class="item-container hover-card-checkbox">
+                        <div class="item-container hover-card-checkbox"
+                             [class.selected-checkbox]="question10FormArray.at(i)?.value"
+                             (click)="onQuestion10ContainerClick(i)">
                           <div class="input-container">
                             <label class="custom-checkbox modern-checkbox">
                               <input type="checkbox" 
+                                     [formControlName]="i"
                                      (change)="onQuestion10Change(i, $any($event.target).checked)" />
                               <span class="checkmark"></span>
                             </label>

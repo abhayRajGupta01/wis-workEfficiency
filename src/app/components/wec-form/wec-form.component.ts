@@ -472,6 +472,12 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     question10Array.at(index).setValue(checked);
   }
 
+  onQuestion10ContainerClick(index: number): void {
+    const question10Array = this.question10FormArray;
+    const currentValue = question10Array.at(index).value;
+    question10Array.at(index).setValue(!currentValue);
+  }
+
   onQuestion11Select(optionId: number): void {
     const option = this.questions.find(q => q.id === 11)?.children?.find(c => c.id === optionId);
     this.wecForm.patchValue({ question11_tracking: option?.description });
