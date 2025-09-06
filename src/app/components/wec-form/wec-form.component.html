@@ -1,11 +1,11 @@
 <section class="wec-form-container">
-  <div class="banner">
+  <div class="banner animate-slide-down">
     <span>Workplace Efficiency Calculator</span>
   </div>
-  <div class="form-container">
+  <div class="form-container animate-fade-up">
     @if (!isMobile) {
-      <div class="form-router">
-        <div class="home-icon" (click)="goBack()">
+      <div class="form-router animate-fade-in">
+        <div class="home-icon hover-lift" (click)="goBack()">
           <img src="assets/home.svg" alt="home">
         </div>
         <div class="child-arrow">
@@ -16,7 +16,7 @@
         </div>
       </div>
     }
-    <div class="form-header-content">
+    <div class="form-header-content animate-fade-in-delayed">
       <div class="form-header">
         <div class="form-header-title">
           <span>Workplace Data</span>
@@ -29,34 +29,41 @@
         <div class="header-count-progress">
           <div class="header-count">
             <div class="header-count-text">
-              <span class="green-color">{{ count }}</span>
+              <span class="green-color animate-number">{{ count }}</span>
               <span class="grey-color"> of {{ totalCount }} questions completed</span>
             </div>
-            <img src="assets/check_circle.svg" alt="check-circle">
+            <img src="assets/check_circle.svg" alt="check-circle" class="pulse-icon">
           </div>
           <div class="header-progress-bar">
             @for (dot of getProgressArray(); track $index) {
-              <div class="progress-dot" [class]="$index < count ? 'active-dot' : 'inactive-dot'"></div>
+              <div class="progress-dot animate-dot" 
+                   [class]="$index < count ? 'active-dot' : 'inactive-dot'"
+                   [style.animation-delay]="($index * 100) + 'ms'"></div>
             }
           </div>
         </div> 
       }
     </div>
-    <div class="form-content">
+    <div class="form-content glass-effect">
       <div class="tab-selection" #tabContainer>
         @for (tab of tabList; track tab.id) {
-          <div class="tab-selection-item" (click)="selectTab(tab.id)" [class]="{'selectedTab': activeTab === tab.id, 'unselectedTab': activeTab !== tab.id}">
-            <img [src]="activeTab === tab.id ? tab.selectedAsset : tab.unselectedAsset" alt="tab-asset">
+          <div class="tab-selection-item hover-glow animate-tab" 
+               (click)="selectTab(tab.id)" 
+               [class]="{'selectedTab': activeTab === tab.id, 'unselectedTab': activeTab !== tab.id}"
+               [style.animation-delay]="($index * 150) + 'ms'">
+            <img [src]="activeTab === tab.id ? tab.selectedAsset : tab.unselectedAsset" 
+                 alt="tab-asset" 
+                 class="tab-icon">
             <span>{{ tab.title }}</span>
           </div>
         }
       </div>
-      <div class="form-content-body" #scrollContainer>
+      <div class="form-content-body custom-scrollbar" #scrollContainer>
         <div class="form-workplace-data">
           @for (question of questions; track question.id) {
-            <div class="form-question">
+            <div class="form-question animate-question" [style.animation-delay]="($index * 200) + 'ms'">
               <div class="form-question-title">
-                <div class="question-no">
+                <div class="question-no pulse-number">
                   <span>{{ question.id }}</span>
                 </div>
                 <div class="question-text">
@@ -69,21 +76,21 @@
               @switch (question.id) {
                 @case (1) {
                  <div class="question-one">
-                    <div class="one-input-option">
+                    <div class="one-input-option input-group">
                       <label>No. of desks your organization have?</label>
-                      <input type="number" placeholder="e.g., 100">
+                      <input type="number" placeholder="e.g., 100" class="modern-input">
                     </div>
-                    <div class="one-input-option">
+                    <div class="one-input-option input-group">
                       <label>How many employees work at your organization?</label>
-                      <input type="number" placeholder="e.g., 150">
+                      <input type="number" placeholder="e.g., 150" class="modern-input">
                     </div>
                  </div>
                 }
                 @case (2) {
                  <div class="question-two">
-                  <div class="box-container">
+                  <div class="box-container hover-card">
                     <div class="box-header">
-                      <img src="assets/fixed_desk.svg" alt="box">
+                      <img src="assets/fixed_desk.svg" alt="box" class="floating-icon">
                     </div>
                     <div class="box-text">
                       <span class="box-text-title">Fixed Desk</span>
@@ -96,9 +103,9 @@
                       </ul>
                     </div>
                   </div>
-                  <div class="box-container">
+                  <div class="box-container hover-card">
                     <div class="box-header">
-                      <img src="assets/hybrid_approach.svg" alt="box">
+                      <img src="assets/hybrid_approach.svg" alt="box" class="floating-icon">
                     </div>
                     <div class="box-text">
                       <span class="box-text-title">Hybrid Approach</span>
@@ -111,9 +118,9 @@
                       </ul>
                     </div>
                   </div>
-                  <div class="box-container">
+                  <div class="box-container hover-card">
                     <div class="box-header">
-                      <img src="assets/hot_desking.svg" alt="box">
+                      <img src="assets/hot_desking.svg" alt="box" class="floating-icon">
                     </div>
                     <div class="box-text">
                       <span class="box-text-title">Hot Desking</span>
@@ -130,36 +137,36 @@
                 }
                 @case (3) {
                   <div class="question-three">
-                    <div class="setup-container">
-                      <img src="assets/education.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/education.svg" alt="setup" class="category-icon">
                       <span>Education</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/technology.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/technology.svg" alt="setup" class="category-icon">
                       <span>Technology</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/financial_services.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/financial_services.svg" alt="setup" class="category-icon">
                       <span>Financial Services</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/government.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/government.svg" alt="setup" class="category-icon">
                       <span>Government</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/healthcare.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/healthcare.svg" alt="setup" class="category-icon">
                       <span>Healthcare</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/manufacturing.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/manufacturing.svg" alt="setup" class="category-icon">
                       <span>Manufacturing</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/retail.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/retail.svg" alt="setup" class="category-icon">
                       <span>Retail</span>
                     </div>
-                    <div class="setup-container">
-                      <img src="assets/consulting.svg" alt="setup">
+                    <div class="setup-container hover-scale">
+                      <img src="assets/consulting.svg" alt="setup" class="category-icon">
                       <span>Business Consulting</span>
                     </div>
                   </div>
@@ -167,18 +174,19 @@
                 @case (4) {
                   <div class="question-four">
                       <label>Total Number of Meeting Rooms</label>
-                      <input type="number" placeholder="e.g., 100">
+                      <input type="number" placeholder="e.g., 100" class="modern-input">
                   </div>
                 }
                 @case (5) {
                   <div class="question-five">
-                    <div class="five-input-option">
+                    <div class="five-input-option input-group">
                       <label>Expected Growth Percentage</label>
                       <input type="number"
                       min="-50"
                       max="100"
                       [(ngModel)]="growthPercentage"
-                      (ngModelChange)="onGrowthChange($event)" />
+                      (ngModelChange)="onGrowthChange($event)"
+                      class="modern-input" />
 
                     </div>
                     <div class="growth-indicator">
@@ -191,7 +199,7 @@
                           step="1"
                           [(ngModel)]="growthPercentage"
                           (input)="updateSliderFill($event)"
-                          class="growth-slider"
+                          class="growth-slider modern-slider"
                           [style.--fill]="fillPercent + '%'"
                         />
                       
@@ -213,7 +221,7 @@
                     <div class="days-selection-bar">
                       <!-- visual track + fill -->
                       <div class="track">
-                        <div class="fill"
+                        <div class="fill animated-fill"
                              [style.width.%]="daysFill"
                              [style.borderRadius]="daysFill >= 100 ? '12px' : '12px 0 0 12px'">
                         </div>
@@ -227,7 +235,7 @@
                         step="1"
                         [(ngModel)]="selectedDays"
                         (input)="updateProgress($event)"
-                        class="days-slider"
+                        class="days-slider modern-slider"
                       />
                   
                       <!-- labels under the slider -->
@@ -246,8 +254,8 @@
                   <div class="question-seven">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container">
-                          <img [src]="`assets/7-${item.id}.svg`" />
+                        <div class="input-container hover-card-small">
+                          <img [src]="`assets/7-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
                       }
@@ -258,8 +266,8 @@
                   <div class="question-eight">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container">
-                          <img [src]="`assets/8-${item.id}.svg`" />
+                        <div class="input-container hover-card-small">
+                          <img [src]="`assets/8-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
                       }
@@ -270,8 +278,8 @@
                   <div class="question-nine">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container">
-                          <img [src]="`assets/9-${item.id}.svg`" />
+                        <div class="input-container hover-card-small">
+                          <img [src]="`assets/9-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
                       }
@@ -283,11 +291,11 @@
                   <div class="question-ten">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="item-container">
+                        <div class="item-container hover-card-checkbox">
                           <div class="input-container">
-                            <label class="custom-checkbox">
+                            <label class="custom-checkbox modern-checkbox">
                               <input type="checkbox" />
-                              <span></span>
+                              <span class="checkmark"></span>
                             </label>
                             <span>{{item?.title}}</span>
                           </div>
@@ -304,8 +312,8 @@
                   <div class="question-eleven">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container">
-                          <img [src]="`assets/11-${item.id}.svg`" />
+                        <div class="input-container hover-card-small">
+                          <img [src]="`assets/11-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
                       }
@@ -316,8 +324,8 @@
                   <div class="question-twelve">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container">
-                          <img [src]="`assets/12-${item.id}.svg`" />
+                        <div class="input-container hover-card-small">
+                          <img [src]="`assets/12-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
                       }
@@ -328,8 +336,8 @@
                   <div class="question-thirteen">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container">
-                          <img [src]="`assets/13-${item.id}.svg`" />
+                        <div class="input-container hover-card-small">
+                          <img [src]="`assets/13-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
                       }
@@ -344,17 +352,19 @@
     </div>
   </div>
   @if (isMobile) {
-      <div class="mobile-count-progress">
+      <div class="mobile-count-progress animate-slide-up">
         <div class="mobile-count">
           <div class="mobile-count-text">
-              <span class="green-color">{{ count }}</span>
+              <span class="green-color animate-number">{{ count }}</span>
               <span class="grey-color"> of {{ totalCount }} questions completed</span>
           </div>
-          <img src="assets/check_circle.svg" alt="check-circle">
+          <img src="assets/check_circle.svg" alt="check-circle" class="pulse-icon">
         </div>
         <div class="mobile-progress-bar">
           @for (dot of getProgressArray(); track $index) {
-            <div class="progress-dot" [class]="$index < count ? 'active-dot' : 'inactive-dot'"></div>
+            <div class="progress-dot animate-dot" 
+                 [class]="$index < count ? 'active-dot' : 'inactive-dot'"
+                 [style.animation-delay]="($index * 100) + 'ms'"></div>
           }
         </div>
       </div> 
