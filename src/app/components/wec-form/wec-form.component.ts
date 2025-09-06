@@ -295,7 +295,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   selectedDays: number = 1;
   daysFill: number = 0;
 
-  showLoader: boolean = true;
+  showLoader: boolean = false;
   
   constructor(
     private router: Router,
@@ -512,11 +512,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       // Save to data service
       this.dataService.saveFormData(formData);
       
-      // Console log the data
-      console.log('Form Data Submitted:', formData);
-      
-      // Show success message and reset form
-      alert('Form submitted successfully!');
+      this.showLoader = true;
+      setTimeout(() => {
+        this.showLoader = false;
+      }, 12000);
       // this.resetForm();
     } else {
       alert('Please complete all required fields before submitting.');
