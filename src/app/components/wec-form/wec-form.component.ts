@@ -292,6 +292,8 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   fillPercent: number = 0;
   selectedDays: number = 1;
   daysFill: number = 0;
+
+  showLoader: boolean = false;
   
   constructor(
     private router: Router,
@@ -509,6 +511,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       this.dataService.saveFormData(formData);
       
       // Optional: Navigate to results page or show success message
+      this.showLoader = true;
+      setTimeout(() => {
+        this.showLoader = false;
+      }, 5000);
 
     } else {
 
