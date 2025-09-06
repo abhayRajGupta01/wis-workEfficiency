@@ -2,6 +2,7 @@ import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit } fr
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormArray, FormControl, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DataService } from '../../services/data.service';
+import { LoaderComponent } from '../loader/loader.component';
 
 interface QuestionChild {
   id: number;
@@ -20,7 +21,7 @@ interface FormAnswer {
 @Component({
   selector: 'app-wec-form',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule],
+  imports: [ReactiveFormsModule, FormsModule, LoaderComponent],
   templateUrl: './wec-form.component.html',
   styleUrl: './wec-form.component.scss'
 })
@@ -39,6 +40,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   // Form Group
   wecForm!: FormGroup;
+
 
   tabList = [
     {
@@ -293,7 +295,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   selectedDays: number = 1;
   daysFill: number = 0;
 
-  showLoader: boolean = false;
+  showLoader: boolean = true;
   
   constructor(
     private router: Router,
@@ -510,16 +512,37 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       // Save to data service
       this.dataService.saveFormData(formData);
       
-      // Optional: Navigate to results page or show success message
-      this.showLoader = true;
-      setTimeout(() => {
-        this.showLoader = false;
-      }, 5000);
-
+      // Console log the data
+      console.log('Form Data Submitted:', formData);
+      
+      // Show success message and reset form
+      alert('Form submitted successfully!');
+      // this.resetForm();
     } else {
-
       alert('Please complete all required fields before submitting.');
     }
+  }
+
+  resetForm(): void {
+    // Reset form to initial state
+    this.wecForm.reset();
+    
+    // Restore default values for questions 5 and 6
+    this.wecForm.patchValue({
+      question5_growth: 0,
+      question6_days: 1
+    });
+    
+    // Reset component properties to initial state
+    this.growthPercentage = 0;
+    this.selectedDays = 1;
+    this.fillPercent = 0;
+    this.daysFill = 0;
+    this.count = 2; // Back to 2 because of default values
+    
+    // Recalculate visual indicators
+    this.calculateFill();
+    this.updateProgress();
   }
 
   private prepareFormData(): FormAnswer[] {

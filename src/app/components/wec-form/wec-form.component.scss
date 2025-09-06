@@ -1068,6 +1068,12 @@
       }
     }
   }
+
+  .loader-container {
+    padding: 60px 20px 40px;
+    background-color: #ffffff;
+    height: 100%;
+  }
 }
 
 @media (max-width: 768px) {
