@@ -59,6 +59,7 @@
 @keyframes pulseGlow {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(9, 55, 178, 0.4);
+    border-radius: 50%;
   }
   50% {
     box-shadow: 0 0 0 8px rgba(9, 55, 178, 0);
@@ -1413,5 +1414,198 @@
   }
   100% {
     box-shadow: 0 0 0 0 rgba(8, 113, 18, 0);
+  }
+}
+
+// ✨ Submit Section Styles
+.submit-section {
+  margin-top: 3rem;
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.05));
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  @include flexStyle(center, center, column);
+  width: calc(100% - 70px);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  &:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &.disabled {
+    background: linear-gradient(135deg, #ccc, #bbb);
+    cursor: not-allowed;
+    box-shadow: none;
+    
+    &:hover {
+      transform: none;
+    }
+    
+    &::before {
+      display: none;
+    }
+  }
+
+  .submit-icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+    filter: brightness(0) invert(1);
+  }
+
+  &:hover:not(.disabled) .submit-icon {
+    transform: translateX(3px);
+  }
+}
+
+.submit-info {
+  margin-top: 1rem;
+  
+  span {
+    color: #999;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    
+    &.complete {
+      color: #4CAF50;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+    }
+  }
+}
+
+// ✨ Selected State Styles
+.selected {
+  background: rgba(76, 175, 80, 0.1) !important;
+  border: 2px solid #4CAF50 !important;
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2) !important;
+  
+  &::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height:18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    animation: checkmarkPop 0.3s ease;
+    z-index: 10;
+  }
+}
+
+@keyframes checkmarkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// ✨ Ensure relative positioning for selected indicator
+.box-container,
+.setup-container,
+.input-container,
+.item-container {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+// ✨ Enhanced hover effects for better UX
+.hover-card:hover:not(.selected) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.hover-card-small:hover:not(.selected) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hover-scale:hover:not(.selected) {
+  transform: scale(1.05);
+}
+
+.hover-card-checkbox:hover:not(.selected) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+// ✨ Form validation feedback
+.modern-input:invalid {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.modern-input:valid {
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+// ✨ Progress enhancement
+.progress-dot.active-dot {
+  animation: dotComplete 0.5s ease forwards;
+}
+
+@keyframes dotComplete {
+  0% {
+    transform: scale(1);
+    background-color: #087112;
+  }
+  50% {
+    transform: scale(1.2);
+    background-color: #4CAF50;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #087112;
   }
 }

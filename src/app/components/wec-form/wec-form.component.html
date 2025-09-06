@@ -2,7 +2,7 @@
   <div class="banner animate-slide-down">
     <span>Workplace Efficiency Calculator</span>
   </div>
-  <div class="form-container animate-fade-up">
+  <form [formGroup]="wecForm" (ngSubmit)="onSubmit()" class="form-container animate-fade-up">
     @if (!isMobile) {
       <div class="form-router animate-fade-in">
         <div class="home-icon hover-lift" (click)="goBack()">
@@ -78,17 +78,27 @@
                  <div class="question-one">
                     <div class="one-input-option input-group">
                       <label>No. of desks your organization have?</label>
-                      <input type="number" placeholder="e.g., 100" class="modern-input">
+                      <input type="number" 
+                             placeholder="e.g., 100" 
+                             class="modern-input"
+                             formControlName="question1_desks"
+                             (input)="onQuestion1Change()">
                     </div>
                     <div class="one-input-option input-group">
                       <label>How many employees work at your organization?</label>
-                      <input type="number" placeholder="e.g., 150" class="modern-input">
+                      <input type="number" 
+                             placeholder="e.g., 150" 
+                             class="modern-input"
+                             formControlName="question1_employees"
+                             (input)="onQuestion1Change()">
                     </div>
                  </div>
                 }
                 @case (2) {
                  <div class="question-two">
-                  <div class="box-container hover-card">
+                  <div class="box-container hover-card" 
+                       [class.selected]="wecForm.get('question2_setup')?.value === 'Fixed Desk'"
+                       (click)="onQuestion2Select('Fixed Desk')">
                     <div class="box-header">
                       <img src="assets/fixed_desk.svg" alt="box" class="floating-icon">
                     </div>
@@ -103,7 +113,9 @@
                       </ul>
                     </div>
                   </div>
-                  <div class="box-container hover-card">
+                  <div class="box-container hover-card"
+                       [class.selected]="wecForm.get('question2_setup')?.value === 'Hybrid Approach'"
+                       (click)="onQuestion2Select('Hybrid Approach')">
                     <div class="box-header">
                       <img src="assets/hybrid_approach.svg" alt="box" class="floating-icon">
                     </div>
@@ -118,7 +130,9 @@
                       </ul>
                     </div>
                   </div>
-                  <div class="box-container hover-card">
+                  <div class="box-container hover-card"
+                       [class.selected]="wecForm.get('question2_setup')?.value === 'Hot Desking'"
+                       (click)="onQuestion2Select('Hot Desking')">
                     <div class="box-header">
                       <img src="assets/hot_desking.svg" alt="box" class="floating-icon">
                     </div>
@@ -137,35 +151,51 @@
                 }
                 @case (3) {
                   <div class="question-three">
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Education'"
+                         (click)="onQuestion3Select('Education')">
                       <img src="assets/education.svg" alt="setup" class="category-icon">
                       <span>Education</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Technology'"
+                         (click)="onQuestion3Select('Technology')">
                       <img src="assets/technology.svg" alt="setup" class="category-icon">
                       <span>Technology</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Financial Services'"
+                         (click)="onQuestion3Select('Financial Services')">
                       <img src="assets/financial_services.svg" alt="setup" class="category-icon">
                       <span>Financial Services</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Government'"
+                         (click)="onQuestion3Select('Government')">
                       <img src="assets/government.svg" alt="setup" class="category-icon">
                       <span>Government</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Healthcare'"
+                         (click)="onQuestion3Select('Healthcare')">
                       <img src="assets/healthcare.svg" alt="setup" class="category-icon">
                       <span>Healthcare</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Manufacturing'"
+                         (click)="onQuestion3Select('Manufacturing')">
                       <img src="assets/manufacturing.svg" alt="setup" class="category-icon">
                       <span>Manufacturing</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Retail'"
+                         (click)="onQuestion3Select('Retail')">
                       <img src="assets/retail.svg" alt="setup" class="category-icon">
                       <span>Retail</span>
                     </div>
-                    <div class="setup-container hover-scale">
+                    <div class="setup-container hover-scale"
+                         [class.selected]="wecForm.get('question3_industry')?.value === 'Business Consulting'"
+                         (click)="onQuestion3Select('Business Consulting')">
                       <img src="assets/consulting.svg" alt="setup" class="category-icon">
                       <span>Business Consulting</span>
                     </div>
@@ -174,7 +204,11 @@
                 @case (4) {
                   <div class="question-four">
                       <label>Total Number of Meeting Rooms</label>
-                      <input type="number" placeholder="e.g., 100" class="modern-input">
+                      <input type="number" 
+                             placeholder="e.g., 100" 
+                             class="modern-input"
+                             formControlName="question4_meetingRooms"
+                             (input)="onQuestion4Change()">
                   </div>
                 }
                 @case (5) {
@@ -185,6 +219,7 @@
                       min="-50"
                       max="100"
                       [(ngModel)]="growthPercentage"
+                      [ngModelOptions]="{standalone: true}"
                       (ngModelChange)="onGrowthChange($event)"
                       class="modern-input" />
 
@@ -198,6 +233,7 @@
                           max="100"
                           step="1"
                           [(ngModel)]="growthPercentage"
+                          [ngModelOptions]="{standalone: true}"
                           (input)="updateSliderFill($event)"
                           class="growth-slider modern-slider"
                           [style.--fill]="fillPercent + '%'"
@@ -234,6 +270,7 @@
                         max="5"
                         step="1"
                         [(ngModel)]="selectedDays"
+                        [ngModelOptions]="{standalone: true}"
                         (input)="updateProgress($event)"
                         class="days-slider modern-slider"
                       />
@@ -254,7 +291,9 @@
                   <div class="question-seven">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container hover-card-small">
+                        <div class="input-container hover-card-small"
+                             [class.selected]="wecForm.get('question7_approach')?.value === item.description"
+                             (click)="onQuestion7Select(item.id)">
                           <img [src]="`assets/7-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
@@ -266,7 +305,9 @@
                   <div class="question-eight">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container hover-card-small">
+                        <div class="input-container hover-card-small"
+                             [class.selected]="wecForm.get('question8_leadership')?.value === item.description"
+                             (click)="onQuestion8Select(item.id)">
                           <img [src]="`assets/8-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
@@ -278,7 +319,9 @@
                   <div class="question-nine">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container hover-card-small">
+                        <div class="input-container hover-card-small"
+                             [class.selected]="wecForm.get('question9_technology')?.value === item.description"
+                             (click)="onQuestion9Select(item.id)">
                           <img [src]="`assets/9-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
@@ -290,11 +333,12 @@
                 @case (10) {
                   <div class="question-ten">
                     @if(question?.children && question?.children?.length) {
-                      @for(item of question.children; track item.id) {
+                      @for(item of question.children; track item.id; let i = $index) {
                         <div class="item-container hover-card-checkbox">
                           <div class="input-container">
                             <label class="custom-checkbox modern-checkbox">
-                              <input type="checkbox" />
+                              <input type="checkbox" 
+                                     (change)="onQuestion10Change(i, $any($event.target).checked)" />
                               <span class="checkmark"></span>
                             </label>
                             <span>{{item?.title}}</span>
@@ -312,7 +356,9 @@
                   <div class="question-eleven">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container hover-card-small">
+                        <div class="input-container hover-card-small"
+                             [class.selected]="wecForm.get('question11_tracking')?.value === item.description"
+                             (click)="onQuestion11Select(item.id)">
                           <img [src]="`assets/11-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
@@ -324,7 +370,9 @@
                   <div class="question-twelve">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container hover-card-small">
+                        <div class="input-container hover-card-small"
+                             [class.selected]="wecForm.get('question12_energy')?.value === item.description"
+                             (click)="onQuestion12Select(item.id)">
                           <img [src]="`assets/12-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
@@ -336,7 +384,9 @@
                   <div class="question-thirteen">
                     @if(question?.children && question?.children?.length) {
                       @for(item of question.children; track item.id) {
-                        <div class="input-container hover-card-small">
+                        <div class="input-container hover-card-small"
+                             [class.selected]="wecForm.get('question13_design')?.value === item.description"
+                             (click)="onQuestion13Select(item.id)">
                           <img [src]="`assets/13-${item.id}.svg`" class="option-icon" />
                           <span>{{item?.description}}</span>
                         </div>
@@ -347,10 +397,27 @@
               }
             </div>
           }
+          
+          <!-- Submit Button -->
+          <div class="submit-section animate-fade-in" 
+               [style.animation-delay]="(questions.length * 200) + 'ms'">
+            <button type="submit" 
+                    class="submit-btn modern-btn"
+                    [disabled]="!isFormComplete"
+                    [class.disabled]="!isFormComplete">
+              <span>Submit Assessment</span>
+              <img src="assets/arrow_forward.svg" alt="submit" class="submit-icon">
+            </button>
+            <div class="submit-info">
+              <span [class.complete]="isFormComplete">
+                {{ isFormComplete ? 'Ready to submit!' : 'Complete all questions to submit' }}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </form>
   @if (isMobile) {
       <div class="mobile-count-progress animate-slide-up">
         <div class="mobile-count">

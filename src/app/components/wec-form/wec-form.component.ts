@@ -1,6 +1,7 @@
 import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormArray, FormControl, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { DataService } from '../../services/data.service';
 
 interface QuestionChild {
   id: number;
@@ -8,10 +9,18 @@ interface QuestionChild {
   title?: string;
 }
 
+interface FormAnswer {
+  questionId: number;
+  question: string;
+  answer: any;
+  optionSelected?: string;
+  optionNumber?: number | number[];
+}
+
 @Component({
   selector: 'app-wec-form',
   standalone: true,
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule, FormsModule],
   templateUrl: './wec-form.component.html',
   styleUrl: './wec-form.component.scss'
 })
@@ -21,13 +30,15 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   @ViewChild('tabContainer') tabContainer!: ElementRef;
 
   isMobile = false;
-
   activeTab = 1;
-  count = 4;
+  count = 2; // Default 2 because Questions 5 and 6 have default values
   totalCount = 13;
   
   private isScrollingProgrammatically = false;
   private intersectionObserver!: IntersectionObserver;
+
+  // Form Group
+  wecForm!: FormGroup;
 
   tabList = [
     {
@@ -70,13 +81,13 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     },
     {
       id: 2,
-      question: "What's your total office space?",
+      question: "How does your workspace setup typically function over the course of a week?",
       description: "",
       required: true
     },
     {
       id: 3,
-      question: "How does your workspace setup typically function over the course of a week?",
+      question: "What industry does your organization belong to?",
       description: "",
       required: true
     },
@@ -276,39 +287,334 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       
     }
   ];
-  growthPercentage: number = 0;
-  fillPercent: number = 0; // default (0% at middle, between -50 and 100)
 
-  // add near other properties
-  selectedDays: number = 1;          // default selected day
-  daysFill: number = 0;            // initial fill % (1->0% ... 5->100%)
+  growthPercentage: number = 0;
+  fillPercent: number = 0;
+  selectedDays: number = 1;
+  daysFill: number = 0;
   
-  
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private fb: FormBuilder,
+    private dataService: DataService
+  ) {
     this.isMobile = window.innerWidth < 768;
+    this.initializeForm();
   }
   
   ngOnInit(): void {
     this.calculateFill();
     this.updateProgress();
+    this.updateProgressCount();
   }
 
+  private initializeForm(): void {
+    this.wecForm = this.fb.group({
+      // Question 1 - Office space details
+      question1_desks: ['', Validators.required],
+      question1_employees: ['', Validators.required],
+      
+      // Question 2 - Workspace setup
+      question2_setup: ['', Validators.required],
+      
+      // Question 3 - Industry
+      question3_industry: ['', Validators.required],
+      
+      // Question 4 - Meeting rooms
+      question4_meetingRooms: ['', Validators.required],
+      
+      // Question 5 - Growth projection
+      question5_growth: [0, Validators.required],
+      
+      // Question 6 - In-office days
+      question6_days: [1, Validators.required],
+      
+      // Question 7 - Collaboration approach
+      question7_approach: ['', Validators.required],
+      
+      // Question 8 - Leadership balance
+      question8_leadership: ['', Validators.required],
+      
+      // Question 9 - Technology effectiveness
+      question9_technology: ['', Validators.required],
+      
+      // Question 10 - Connectivity tools (multiple selection)
+      question10_tools: this.fb.array([]),
+      
+      // Question 11 - Resource tracking
+      question11_tracking: ['', Validators.required],
+      
+      // Question 12 - Energy management
+      question12_energy: ['', Validators.required],
+      
+      // Question 13 - Design accommodation
+      question13_design: ['', Validators.required]
+    });
 
-  // add this method to the class
+    // Initialize Question 10 FormArray for multiple selections
+    this.initializeQuestion10();
+
+    // Subscribe to form changes to update progress
+    this.wecForm.valueChanges.subscribe(() => {
+      this.updateProgressCount();
+    });
+  }
+
+  private initializeQuestion10(): void {
+    const question10Array = this.wecForm.get('question10_tools') as FormArray;
+    const question10Options = this.questions.find(q => q.id === 10)?.children || [];
+    
+    question10Options.forEach(() => {
+      question10Array.push(new FormControl(false));
+    });
+  }
+
+  get question10FormArray(): FormArray {
+    return this.wecForm.get('question10_tools') as FormArray;
+  }
+
+  private updateProgressCount(): void {
+    let completedCount = 0;
+
+    // Check Question 1 (both fields required - desks AND employees)
+    const desksValue = this.wecForm.get('question1_desks')?.value;
+    const employeesValue = this.wecForm.get('question1_employees')?.value;
+    if (desksValue && employeesValue && 
+        desksValue !== '' && employeesValue !== '' && 
+        desksValue > 0 && employeesValue > 0) {
+      completedCount++;
+    }
+
+    // Check Questions 2-9, 11-13 (single field each)
+    const singleFieldQuestions = [
+      'question2_setup', 'question3_industry', 'question4_meetingRooms', 
+      'question5_growth', 'question6_days', 'question7_approach', 
+      'question8_leadership', 'question9_technology', 'question11_tracking', 
+      'question12_energy', 'question13_design'
+    ];
+
+    singleFieldQuestions.forEach(fieldName => {
+      const control = this.wecForm.get(fieldName);
+      // Special handling for questions with default values
+      if (fieldName === 'question5_growth' || fieldName === 'question6_days') {
+        // These questions have default values, so they're always considered complete
+        if (control?.value !== null && control?.value !== undefined) {
+          completedCount++;
+        }
+      } else {
+        // Regular validation for other questions
+        if (control?.value !== '' && control?.value !== null && control?.value !== 0) {
+          completedCount++;
+        }
+      }
+    });
+
+    // Check Question 10 (at least one checkbox selected)
+    const question10Array = this.question10FormArray;
+    const hasSelectedTool = question10Array.controls.some(control => control.value === true);
+    if (hasSelectedTool) {
+      completedCount++;
+    }
+
+    this.count = completedCount;
+  }
+
+  // Question-specific methods
+  onQuestion1Change(): void {
+    this.updateProgressCount();
+  }
+
+  onQuestion2Select(setupType: string): void {
+    this.wecForm.patchValue({ question2_setup: setupType });
+  }
+
+  onQuestion3Select(industry: string): void {
+    this.wecForm.patchValue({ question3_industry: industry });
+  }
+
+  onQuestion4Change(): void {
+    this.updateProgressCount();
+  }
+
+  onGrowthChange(event: any): void {
+    if(!this.growthPercentage) {
+      this.growthPercentage = 0;
+    }
+    if (this.growthPercentage > 100) this.growthPercentage = 100;
+    if (this.growthPercentage < -50) this.growthPercentage = -50;
+    
+    this.wecForm.patchValue({ question5_growth: this.growthPercentage });
+    this.calculateFill();
+  }
+
+  onDaysChange(): void {
+    this.wecForm.patchValue({ question6_days: this.selectedDays });
+    this.updateProgress();
+  }
+
+  onQuestion7Select(optionId: number): void {
+    const option = this.questions.find(q => q.id === 7)?.children?.find(c => c.id === optionId);
+    this.wecForm.patchValue({ question7_approach: option?.description });
+  }
+
+  onQuestion8Select(optionId: number): void {
+    const option = this.questions.find(q => q.id === 8)?.children?.find(c => c.id === optionId);
+    this.wecForm.patchValue({ question8_leadership: option?.description });
+  }
+
+  onQuestion9Select(optionId: number): void {
+    const option = this.questions.find(q => q.id === 9)?.children?.find(c => c.id === optionId);
+    this.wecForm.patchValue({ question9_technology: option?.description });
+  }
+
+  onQuestion10Change(index: number, checked: boolean): void {
+    const question10Array = this.question10FormArray;
+    question10Array.at(index).setValue(checked);
+  }
+
+  onQuestion11Select(optionId: number): void {
+    const option = this.questions.find(q => q.id === 11)?.children?.find(c => c.id === optionId);
+    this.wecForm.patchValue({ question11_tracking: option?.description });
+  }
+
+  onQuestion12Select(optionId: number): void {
+    const option = this.questions.find(q => q.id === 12)?.children?.find(c => c.id === optionId);
+    this.wecForm.patchValue({ question12_energy: option?.description });
+  }
+
+  onQuestion13Select(optionId: number): void {
+    const option = this.questions.find(q => q.id === 13)?.children?.find(c => c.id === optionId);
+    this.wecForm.patchValue({ question13_design: option?.description });
+  }
+
+  // Form submission
+  get isFormComplete(): boolean {
+    return this.count === this.totalCount;
+  }
+
+  onSubmit(): void {
+    if (this.wecForm.valid && this.isFormComplete) {
+      const formData = this.prepareFormData();
+      
+      // Save to data service
+      this.dataService.saveFormData(formData);
+      
+      // Console log the data
+      console.log('Form Data Submitted:', formData);
+      
+      // Optional: Navigate to results page or show success message
+      alert('Form submitted successfully!');
+    } else {
+      console.log('Form is incomplete or invalid');
+      alert('Please complete all required fields before submitting.');
+    }
+  }
+
+  private prepareFormData(): FormAnswer[] {
+    const formValue = this.wecForm.value;
+    const answers: FormAnswer[] = [];
+
+    // Question 1
+    answers.push({
+      questionId: 1,
+      question: this.questions[0].question,
+      answer: {
+        desks: formValue.question1_desks,
+        employees: formValue.question1_employees
+      }
+    });
+
+    // Question 2
+    answers.push({
+      questionId: 2,
+      question: this.questions[1].question,
+      answer: formValue.question2_setup,
+      optionSelected: formValue.question2_setup
+    });
+
+    // Question 3
+    answers.push({
+      questionId: 3,
+      question: this.questions[2].question,
+      answer: formValue.question3_industry,
+      optionSelected: formValue.question3_industry
+    });
+
+    // Question 4
+    answers.push({
+      questionId: 4,
+      question: this.questions[3].question,
+      answer: formValue.question4_meetingRooms
+    });
+
+    // Question 5
+    answers.push({
+      questionId: 5,
+      question: this.questions[4].question,
+      answer: formValue.question5_growth
+    });
+
+    // Question 6
+    answers.push({
+      questionId: 6,
+      question: this.questions[5].question,
+      answer: formValue.question6_days
+    });
+
+    // Questions 7-9, 11-13 (with children options)
+    const questionsWithChildren = [7, 8, 9, 11, 12, 13];
+    const formFields = ['question7_approach', 'question8_leadership', 'question9_technology', 
+                       'question11_tracking', 'question12_energy', 'question13_design'];
+
+    questionsWithChildren.forEach((qId, index) => {
+      const question = this.questions.find(q => q.id === qId);
+      const fieldName = formFields[index];
+      const selectedOption = question?.children?.find(c => c.description === formValue[fieldName]);
+      
+      answers.push({
+        questionId: qId,
+        question: question?.question || '',
+        answer: formValue[fieldName],
+        optionSelected: selectedOption?.description,
+        optionNumber: selectedOption?.id
+      });
+    });
+
+    // Question 10 (multiple selections)
+    const question10 = this.questions.find(q => q.id === 10);
+    const selectedTools: string[] = [];
+    const selectedToolNumbers: number[] = [];
+    
+    formValue.question10_tools.forEach((selected: boolean, index: number) => {
+      if (selected && question10?.children?.[index]) {
+        selectedTools.push(question10.children[index].title || question10.children[index].description);
+        selectedToolNumbers.push(question10.children[index].id);
+      }
+    });
+
+    answers.push({
+      questionId: 10,
+      question: question10?.question || '',
+      answer: selectedTools,
+      optionSelected: selectedTools.join(', '),
+      optionNumber: selectedToolNumbers
+    });
+
+    return answers;
+  }
+
   updateProgress(event?: Event) {
-    // get numeric value (either from event or model)
     const value = event && (event.target as HTMLInputElement).value
       ? Number((event.target as HTMLInputElement).value)
       : this.selectedDays;
 
-    // clamp to range just in case
     const min = 1;
     const max = 5;
     const v = Math.min(max, Math.max(min, Number(value)));
     this.selectedDays = v;
 
-    // compute fill: map 1..5 => 0..100
     this.daysFill = ((this.selectedDays - min) / (max - min)) * 100;
+    this.onDaysChange();
   }
 
   updateSliderFill(event: Event) {
@@ -316,7 +622,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   private calculateFill() {
-    // Map range -50 → 100 to 0 → 100%
     this.fillPercent = ((this.growthPercentage + 50) / 150) * 100;
   }
 
@@ -443,17 +748,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       }
     }
   }
-
-
-onGrowthChange(event: any) {
-  // Ensure input is within range
-  if(!this.growthPercentage) {
-    this.growthPercentage = 0;
-  }
-  if (this.growthPercentage > 100) this.growthPercentage = 100;
-  if (this.growthPercentage < -50) this.growthPercentage = -50;
-  this.calculateFill();
-}
 
   selectTab(tabId: number) {
     this.activeTab = tabId;
