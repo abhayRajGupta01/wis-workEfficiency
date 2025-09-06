@@ -511,12 +511,13 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       
       // Save to data service
       this.dataService.saveFormData(formData);
+
+      this.resetForm();
       
       this.showLoader = true;
       setTimeout(() => {
         this.showLoader = false;
       }, 12000);
-      // this.resetForm();
     } else {
       alert('Please complete all required fields before submitting.');
     }
