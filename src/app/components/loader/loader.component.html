@@ -10,7 +10,7 @@
         
         <!-- Main loader content -->
         @if (currentItem) {
-            <div class="loader-item">
+            <div class="loader-item" [class]="animationClass">
                 <div class="loader-item-asset">
                     <div class="asset-container">
                         <img [src]="currentItem.assetURL" alt="loader-asset" class="loader-icon">

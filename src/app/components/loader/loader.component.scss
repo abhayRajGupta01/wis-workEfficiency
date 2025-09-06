@@ -75,7 +75,6 @@
         .loader-item {
             @include flexStyle(center, center, column);
             gap: 32px;
-            animation: fadeInUp 0.8s ease-out;
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(20px);
             border-radius: 24px;
@@ -89,6 +88,31 @@
             // Fixed dimensions for consistency
             min-width: 520px;
             min-height: 360px;
+            
+            // Transition Animation Classes
+            &.fade-in {
+                animation: fadeIn 0.6s ease-out;
+            }
+            
+            &.fade-out-slide {
+                animation: fadeOutSlide 0.4s ease-in forwards;
+            }
+            
+            &.fade-in-slide {
+                animation: fadeInSlide 0.6s ease-out;
+            }
+            
+            &.fade-in-scale {
+                animation: fadeInScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            
+            &.fade-in-rotate {
+                animation: fadeInRotate 0.6s ease-out;
+            }
+            
+            &.fade-in-bounce {
+                animation: fadeInBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            }
             
             .loader-item-asset {
                 position: relative;
@@ -140,7 +164,6 @@
                     font-weight: 600;
                     color: #181F33;
                     line-height: 1.4;
-                    animation: slideInFromLeft 0.8s ease-out 0.2s both;
                     max-width: 480px;
                     min-height: 60px;
                     @include flexStyle(center, center, row);
@@ -151,7 +174,6 @@
                     font-weight: 400;
                     color: #4B5162;
                     line-height: 1.6;
-                    animation: slideInFromLeft 0.8s ease-out 0.4s both;
                     max-width: 420px;
                     min-height: 48px;
                     @include flexStyle(center, center, row);
@@ -159,7 +181,6 @@
                 
                 .waiting-animation {
                     margin-top: 94px;
-                    animation: slideInFromLeft 0.8s ease-out 0.6s both;
                     @include flexStyle(center, center, row);
                     
                     .typing-dots {
@@ -192,7 +213,81 @@
     }
 }
 
-// Keyframe animations
+// Transition Animation Keyframes
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutSlide {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-30px) scale(0.95);
+    }
+}
+
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInRotate {
+    from {
+        opacity: 0;
+        transform: rotate(-5deg) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+@keyframes fadeInBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(-50px);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05) translateY(0);
+    }
+    70% {
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+// Existing Animation Keyframes
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -249,8 +344,6 @@
         opacity: 1;
     }
 }
-
-
 
 @keyframes float {
     0%, 100% {

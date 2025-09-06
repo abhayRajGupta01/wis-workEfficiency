@@ -11,6 +11,10 @@ export class LoaderComponent implements OnInit, OnDestroy {
   currentItem: any = null;
   private intervalId: any;
   private isDestroyed = false;
+  
+  // Animation states
+  isTransitioning = false;
+  animationClass = '';
 
   loaderItems = [
     {
@@ -53,6 +57,7 @@ export class LoaderComponent implements OnInit, OnDestroy {
   private startLoader() {
     // Set initial item
     this.currentItem = this.loaderItems[0];
+    this.animationClass = 'fade-in';
     
     // Start the interval for cycling through items
     this.intervalId = setInterval(() => {
@@ -60,8 +65,27 @@ export class LoaderComponent implements OnInit, OnDestroy {
         return;
       }
       
+      this.transitionToNextItem();
+    }, 5000); // 1.5 seconds delay
+  }
+
+  private transitionToNextItem() {
+    // Start exit animation
+    this.isTransitioning = true;
+    this.animationClass = 'fade-out-slide';
+    
+    // After exit animation completes, change item and start enter animation
+    setTimeout(() => {
+      if (this.isDestroyed) return;
+      
       this.currentItemIndex = (this.currentItemIndex + 1) % this.loaderItems.length;
       this.currentItem = this.loaderItems[this.currentItemIndex];
-    }, 3000); // 1.5 seconds delay
+      
+      // Choose different entrance animations based on item index
+      const entranceAnimations = ['fade-in-slide', 'fade-in-scale', 'fade-in-rotate', 'fade-in-bounce'];
+      this.animationClass = entranceAnimations[this.currentItemIndex % entranceAnimations.length];
+      
+      this.isTransitioning = false;
+    }, 400); // Duration of exit animation
   }
 }
