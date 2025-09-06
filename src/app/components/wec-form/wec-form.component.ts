@@ -449,7 +449,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   onDaysChange(): void {
     this.wecForm.patchValue({ question6_days: this.selectedDays });
-    this.updateProgress();
+    // Update visual progress bar
+    const min = 1;
+    const max = 5;
+    this.daysFill = ((this.selectedDays - min) / (max - min)) * 100;
   }
 
   onQuestion7Select(optionId: number): void {
@@ -505,13 +508,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       // Save to data service
       this.dataService.saveFormData(formData);
       
-      // Console log the data
-      console.log('Form Data Submitted:', formData);
-      
       // Optional: Navigate to results page or show success message
-      alert('Form submitted successfully!');
+
     } else {
-      console.log('Form is incomplete or invalid');
+
       alert('Please complete all required fields before submitting.');
     }
   }
@@ -620,7 +620,9 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     this.selectedDays = v;
 
     this.daysFill = ((this.selectedDays - min) / (max - min)) * 100;
-    this.onDaysChange();
+    
+    // Update form value directly without calling onDaysChange to avoid infinite loop
+    this.wecForm.patchValue({ question6_days: this.selectedDays });
   }
 
   updateSliderFill(event: Event) {
@@ -643,7 +645,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private setupIntersectionObserver() {
     if (this.scrollContainer) {
-      console.log('Setting up intersection observer on container:', this.scrollContainer.nativeElement);
       
       // Create intersection observer with the container as root
       this.intersectionObserver = new IntersectionObserver(
@@ -663,7 +664,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
         this.intersectionObserver.observe(question);
       });
       
-      console.log('Intersection observer set up for', questions.length, 'questions');
     } else {
       console.error('Scroll container not found!');
     }
@@ -728,7 +728,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       }
     }
     
-    console.log('Current question detected:', currentQuestionId, 'distance from top:', closestDistance);
     
     // Map question ID to tab ID based on the ranges
     let newActiveTab = 1;
@@ -742,10 +741,8 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       newActiveTab = 4; // Sustainability & Accessibility
     }
     
-    console.log('Mapping question', currentQuestionId, 'to tab', newActiveTab);
     
     if (this.activeTab !== newActiveTab) {
-      console.log('Changing active tab from', this.activeTab, 'to', newActiveTab);
       this.activeTab = newActiveTab;
       
       // Scroll tab into view on mobile
@@ -792,7 +789,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
           behavior: 'smooth'
         });
         
-        console.log('Scrolling tab', tabId, 'into view on mobile');
       }
     }
   }

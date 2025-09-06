@@ -42,7 +42,6 @@ export class WorkplaceEfficiencyComponent {
   constructor(private router: Router) {}
 
   openEfficiencyAssessment() {
-    console.log('Opening efficiency assessment');
     this.router.navigate(['/assessment']);
   }
 } 

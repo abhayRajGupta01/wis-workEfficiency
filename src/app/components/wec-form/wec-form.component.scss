@@ -598,7 +598,7 @@
           gap: 40px;
           .form-question {
             width: calc(100% - 34px);
-            margin-left: 2px;
+            margin-left: 4px;
             .form-question-title {
               @include flexStyle(center, flex-start, row);
               gap: 16px;
@@ -1166,6 +1166,7 @@
           .form-workplace-data {
             .form-question {
               width: calc(100% - 14px);
+              margin-left: 2px;
               .form-question-title {
                 .question-no {
                   border: 6px solid #D9E3FD;
@@ -1188,7 +1189,7 @@
                   width: calc(100% - 20px);
                   gap: 6px;
                   input {
-                    width: 100%;
+                    width: calc(100% - 14px);
                     padding: 6px 10px;
                   }
                 }
@@ -1196,6 +1197,7 @@
               .question-two {
                 @include flexStyle(flex-start, flex-start);
                 gap: 6px;
+                width: calc(100% - 14px);
                 .box-container{
                   padding: 8px;
                   gap: 8px;
