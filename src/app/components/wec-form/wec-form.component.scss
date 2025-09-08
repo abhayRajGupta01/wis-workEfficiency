@@ -1439,7 +1439,7 @@
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #4CAF50, #45a049);
+  background: linear-gradient(135deg, #0937b2, #2a57e8);
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -1451,7 +1451,7 @@
   align-items: center;
   gap: 0.5rem;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+  box-shadow: 0 4px 15px rgba(9, 55, 178, 0.3);
   position: relative;
   overflow: hidden;
 
@@ -1468,7 +1468,7 @@
 
   &:hover:not(.disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    box-shadow: 0 6px 20px rgba(9, 55, 178, 0.4);
     
     &::before {
       left: 100%;
@@ -1503,6 +1503,7 @@
 
 .submit-info {
   margin-top: 1rem;
+  cursor: default;
   
   span {
     color: #999;
@@ -1510,26 +1511,26 @@
     transition: all 0.3s ease;
     
     &.complete {
-      color: #4CAF50;
+      color: #0937b2;
       font-weight: 600;
-      text-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+      text-shadow: 0 0 10px rgba(9, 55, 178, 0.3);
     }
   }
 }
 
 // ✨ Selected State Styles
 .selected {
-  background: rgba(76, 175, 80, 0.1) !important;
-  border: 2px solid #4CAF50 !important;
+  background: rgba(9, 55, 178, 0.1) !important;
+  border: 2px solid #0937b2 !important;
   transform: scale(1.02);
-  box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2) !important;
+  box-shadow: 0 4px 20px rgba(9, 55, 178, 0.2) !important;
   
   &::after {
     content: '✓';
     position: absolute;
     top: 10px;
     left: 10px;
-    background: #4CAF50;
+    background: linear-gradient(135deg, #0937b2, #2a57e8);
     color: white;
     border-radius: 50%;
     width: 18px;
@@ -1541,15 +1542,16 @@
     font-weight: bold;
     animation: checkmarkPop 0.3s ease;
     z-index: 10;
+    box-shadow: 0 2px 8px rgba(9, 55, 178, 0.3);
   }
 }
 
 // ✨ Selected Checkbox State (without checkmark icon)
 .selected-checkbox {
-  background: rgba(76, 175, 80, 0.1) !important;
-  border: 2px solid #4CAF50 !important;
+  background: rgba(9, 55, 178, 0.1) !important;
+  border: 2px solid #0937b2 !important;
   transform: scale(1.02);
-  box-shadow: 0 4px 20px rgba(76, 175, 80, 0.2) !important;
+  box-shadow: 0 4px 20px rgba(9, 55, 178, 0.2) !important;
   transition: all 0.3s ease;
   
   // No ::after pseudo-element for checkmark since checkbox provides visual feedback
