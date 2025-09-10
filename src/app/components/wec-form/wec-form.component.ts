@@ -32,11 +32,13 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   isMobile = false;
   activeTab = 1;
-  count = 2; // Default 2 because Questions 5 and 6 have default values
+  count = 0; // Start with 0 since no questions have default values now
   totalCount = 13;
   
   private isScrollingProgrammatically = false;
   private intersectionObserver!: IntersectionObserver;
+  private question5DefaultSet = false;
+  private question6DefaultSet = false;
 
   // Form Group
   wecForm!: FormGroup;
@@ -307,8 +309,6 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   }
   
   ngOnInit(): void {
-    this.calculateFill();
-    this.updateProgress();
     this.updateProgressCount();
   }
 
@@ -328,10 +328,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       question4_meetingRooms: ['', Validators.required],
       
       // Question 5 - Growth projection
-      question5_growth: [10, Validators.required],
+      question5_growth: ['', Validators.required],
       
       // Question 6 - In-office days
-      question6_days: [3, Validators.required],
+      question6_days: ['', Validators.required],
       
       // Question 7 - Collaboration approach
       question7_approach: ['', Validators.required],
@@ -399,17 +399,9 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
     singleFieldQuestions.forEach(fieldName => {
       const control = this.wecForm.get(fieldName);
-      // Special handling for questions with default values
-      if (fieldName === 'question5_growth' || fieldName === 'question6_days') {
-        // These questions have default values, so they're always considered complete
-        if (control?.value !== null && control?.value !== undefined) {
-          completedCount++;
-        }
-      } else {
-        // Regular validation for other questions
-        if (control?.value !== '' && control?.value !== null && control?.value !== 0) {
-          completedCount++;
-        }
+      // Regular validation for all questions now
+      if (control?.value !== '' && control?.value !== null && control?.value !== 0) {
+        completedCount++;
       }
     });
 
@@ -527,18 +519,16 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     // Reset form to initial state
     this.wecForm.reset();
     
-    // Restore default values for questions 5 and 6
-    this.wecForm.patchValue({
-      question5_growth: 10,
-      question6_days: 3
-    });
-    
     // Reset component properties to initial state
     this.growthPercentage = 10;
     this.selectedDays = 3;
     this.fillPercent = 0;
     this.daysFill = 0;
-    this.count = 2; // Back to 2 because of default values
+    this.count = 0; // Start with 0 since no questions have default values now
+    
+    // Reset default value flags
+    this.question5DefaultSet = false;
+    this.question6DefaultSet = false;
     
     // Recalculate visual indicators
     this.calculateFill();
@@ -682,7 +672,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
         },
         {
           root: this.scrollContainer?.nativeElement,
-          rootMargin: '0px 0px -90% 0px', // Only trigger when element is in top 10% of container
+          rootMargin: '0px 0px -50% 0px', // Trigger when element is in top 50% of container
           threshold: 0.1
         }
       );
@@ -700,6 +690,32 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private handleIntersectionChanges(entries: IntersectionObserverEntry[]) {
     if (this.isScrollingProgrammatically) return;
+    
+    // Check for questions 5 and 6 coming into view to set default values
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const questionElement = entry.target;
+        const questionIndex = Array.from(questionElement.parentElement?.children || []).indexOf(questionElement);
+        const questionId = questionIndex + 1;
+        
+        // Set default values when questions 5 and 6 come into view
+        if (questionId === 5 && !this.question5DefaultSet) {
+          this.growthPercentage = 10;
+          this.wecForm.patchValue({ question5_growth: 10 });
+          this.calculateFill();
+          this.question5DefaultSet = true;
+          this.updateProgressCount();
+        }
+        
+        if (questionId === 6 && !this.question6DefaultSet) {
+          this.selectedDays = 3;
+          this.wecForm.patchValue({ question6_days: 3 });
+          this.updateProgress();
+          this.question6DefaultSet = true;
+          this.updateProgressCount();
+        }
+      }
+    });
     
     // Check all visible questions, not just the ones in entries
     this.updateActiveTabBasedOnVisibleQuestions();
