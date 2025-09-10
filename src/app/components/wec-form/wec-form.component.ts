@@ -290,9 +290,9 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     }
   ];
 
-  growthPercentage: number = 0;
+  growthPercentage: number = 10;
   fillPercent: number = 0;
-  selectedDays: number = 1;
+  selectedDays: number = 3;
   daysFill: number = 0;
 
   showLoader: boolean = false;
@@ -328,10 +328,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       question4_meetingRooms: ['', Validators.required],
       
       // Question 5 - Growth projection
-      question5_growth: [0, Validators.required],
+      question5_growth: [10, Validators.required],
       
       // Question 6 - In-office days
-      question6_days: [1, Validators.required],
+      question6_days: [3, Validators.required],
       
       // Question 7 - Collaboration approach
       question7_approach: ['', Validators.required],
@@ -529,13 +529,13 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     
     // Restore default values for questions 5 and 6
     this.wecForm.patchValue({
-      question5_growth: 0,
-      question6_days: 1
+      question5_growth: 10,
+      question6_days: 3
     });
     
     // Reset component properties to initial state
-    this.growthPercentage = 0;
-    this.selectedDays = 1;
+    this.growthPercentage = 10;
+    this.selectedDays = 3;
     this.fillPercent = 0;
     this.daysFill = 0;
     this.count = 2; // Back to 2 because of default values
@@ -681,14 +681,14 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
           this.handleIntersectionChanges(entries);
         },
         {
-          root: this.scrollContainer.nativeElement,
+          root: this.scrollContainer?.nativeElement,
           rootMargin: '0px 0px -90% 0px', // Only trigger when element is in top 10% of container
           threshold: 0.1
         }
       );
       
       // Observe all question elements
-      const questions = this.scrollContainer.nativeElement.querySelectorAll('.form-question');
+      const questions = this.scrollContainer?.nativeElement?.querySelectorAll('.form-question');
       questions.forEach((question: Element) => {
         this.intersectionObserver.observe(question);
       });
@@ -706,7 +706,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   private updateActiveTabBasedOnVisibleQuestions() {
-    const container = this.scrollContainer.nativeElement;
+    const container = this.scrollContainer?.nativeElement;
     const containerRect = container.getBoundingClientRect();
     const containerTop = containerRect.top;
     const questions = container.querySelectorAll('.form-question');
@@ -837,7 +837,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       case 4: targetQuestionId = 12; break; // Sustainability & Accessibility
     }
     
-    const container = this.scrollContainer.nativeElement;
+    const container = this.scrollContainer?.nativeElement;
     const questions = container.querySelectorAll('.form-question');
     
     if (questions.length >= targetQuestionId) {
