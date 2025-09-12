@@ -8,11 +8,23 @@ interface FormAnswer {
   optionNumber?: number | number[];
 }
 
+interface UserData {
+  name: string;
+  companyName: string;
+  email: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class DataService {
   private formData: FormAnswer[] = [];
+
+  private _userData: UserData = {
+    name: '',
+    companyName: '',
+    email: ''
+  }
 
   constructor() { }
 
@@ -39,5 +51,21 @@ export class DataService {
     this.formData = [];
     localStorage.removeItem('wecFormData');
     console.log('Form data cleared from DataService and localStorage');
+  }
+
+  clearUserData(): void {
+    this._userData = {
+      name: '',
+      companyName: '',
+      email: ''
+    }
+  }
+
+  setUserData(data: UserData): void {
+    this._userData = data;
+  }
+
+  getUserData(): UserData {
+    return this._userData;
   }
 }

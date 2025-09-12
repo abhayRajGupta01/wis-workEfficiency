@@ -1,0 +1,79 @@
+<div class="email-container" [class.success]="submitSuccess">
+    <div class="info-body" [class.submitting]="isSubmitting" [class.success]="submitSuccess">
+        <div class="info-header" *ngIf="!submitSuccess">
+            <div class="info-header-icon-wrapper">
+                <span class="info-header-icon">🎉</span>
+            </div>
+            <span class="info-header-text">Your Workplace Efficiency Score is Ready!</span>
+            <span class="info-header-desc">Enter your details to get the personalized report.</span>
+        </div>
+        
+        <form [formGroup]="emailForm" (ngSubmit)="onSubmit()" class="info-footer" *ngIf="!submitSuccess">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    placeholder="Enter your Name" 
+                    formControlName="name"
+                    [class.error]="nameControl?.invalid && nameControl?.touched"
+                    [class.valid]="nameControl?.valid && nameControl?.touched"
+                />
+                <div class="error-message" *ngIf="getFieldError('name')">
+                    {{ getFieldError('name') }}
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    placeholder="Enter your Company Name" 
+                    formControlName="company"
+                    [class.error]="companyControl?.invalid && companyControl?.touched"
+                    [class.valid]="companyControl?.valid && companyControl?.touched"
+                />
+                <div class="error-message" *ngIf="getFieldError('company')">
+                    {{ getFieldError('company') }}
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <input 
+                    type="email" 
+                    placeholder="Enter your Email" 
+                    formControlName="email"
+                    [class.error]="emailControl?.invalid && emailControl?.touched"
+                    [class.valid]="emailControl?.valid && emailControl?.touched"
+                />
+                <div class="error-message" *ngIf="getFieldError('email')">
+                    {{ getFieldError('email') }}
+                </div>
+            </div>
+            
+            <button 
+                type="submit" 
+                class="report-btn"
+                [disabled]="isSubmitting"
+                [class.loading]="isSubmitting"
+            >
+                <span class="btn-content" *ngIf="!isSubmitting">
+                    <span>Get My Report</span>
+                    <img src="assets/arrow_forward.svg" alt="arrow-forward" />
+                </span>
+                <div class="loading-spinner" *ngIf="isSubmitting">
+                    <div class="spinner"></div>
+                    <span>Processing...</span>
+                </div>
+            </button>
+        </form>
+        
+        <div class="redirect-message" *ngIf="submitSuccess">
+            <div class="redirect-content">
+                <p>Redirecting to your personalized report...</p>
+                <div class="redirect-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

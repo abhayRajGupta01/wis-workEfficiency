@@ -310,6 +310,8 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   
   ngOnInit(): void {
     this.updateProgressCount();
+    this.dataService.clearFormData();
+    this.dataService.clearUserData();
   }
 
   private initializeForm(): void {
@@ -509,6 +511,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
       this.showLoader = true;
       setTimeout(() => {
         this.showLoader = false;
+        this.router.navigate(['/user-report']);
       }, 12000);
     } else {
       alert('Please complete all required fields before submitting.');
