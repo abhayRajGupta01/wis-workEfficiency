@@ -22,11 +22,11 @@
                 </div>
               }
               <div class="reports-container">
-                <div class="reports-header">
+                <div class="reports-header animate-fade-in stagger-1">
                     <div class="reports-header-title">
-                        <span>Your</span>
+                        <span>Your </span>
                         <span class="title-name">Workplace Efficiency</span>
-                        <span>Score</span>
+                        <span> Score</span>
                     </div>
                     <div class="reports-header-subtitle">
                         <span>Based on your response, here's how your workplace is performing</span>
@@ -34,30 +34,30 @@
                 </div>
                 <div class="reports-content">
                     <div class="main-score">
-                        <div class="wes-score">
-                            <span class="wes-score-number">{{wesScore}}%</span>
-                            <span class="wes-score-label">{{getWesScoreLabel}}</span>
+                        <div class="wes-score animate-scale-in stagger-2">
+                            <span class="wes-score-number animate-count-up stagger-3">{{wesScore}}%</span>
+                            <span class="wes-score-label animate-fade-in stagger-4">{{getWesScoreLabel}}</span>
                         </div>
                         <div class="sub-score">
-                            @for(subScore of Object.values(wesSubScores); track subScore.id) {
-                                <div class="sub-score-item">
+                            @for(subScore of Object.values(wesSubScores); track subScore.id; let i = $index) {
+                                <div class="sub-score-item animate-slide-in-right hover-lift" [class]="'stagger-' + (i + 2)">
                                     <div class="sub-score-header">
                                         <img [src]="subScore.icon" alt="sub-score-icon">
                                         <span class="sub-score-title">{{subScore.title}}</span>
                                     </div>
-                                    <span class="sub-score-score">{{subScore.score}}%</span>
+                                    <span class="sub-score-score animate-count-up" [class]="'stagger-' + (i + 4)">{{subScore.score}}%</span>
                                 </div>
                             }
                         </div>
                     </div>
 
-                    <div class="recommendation-score">
+                    <div class="recommendation-score animate-fade-in stagger-3 hover-lift">
                         <div class="recommendation-score-title">
                             <span>Personalized Recommendations</span>
                         </div>
                         <div class="recommendation-score-content">
-                            @for(recommendation of Object.values(personalizedRecommendations); track recommendation.id) {
-                                <div class="recommendation-score-item">
+                            @for(recommendation of Object.values(personalizedRecommendations); track recommendation.id; let i = $index) {
+                                <div class="recommendation-score-item animate-slide-in-left hover-lift" [class]="'stagger-' + (i + 4)">
                                     <div class="recommendation-score-item-details">
                                         <img [src]="recommendation.icon" alt="recommendation-icon">
                                         <div class="recommendation-score-item-header">
@@ -65,7 +65,7 @@
                                             <span class="recommendation-score-description">{{recommendation.description}}</span>
                                         </div>
                                     </div>
-                                    <div class="recommendation-score-item-score-label" [class.high-priority]="getPersonalizedLabel(recommendation.score) === 'High Priority'" [class.medium-priority]="getPersonalizedLabel(recommendation.score) === 'Medium Priority'" [class.low-priority]="getPersonalizedLabel(recommendation.score) === 'Low Priority'">
+                                    <div class="recommendation-score-item-score-label hover-lift" [class.high-priority]="getPersonalizedLabel(recommendation.score) === 'High Priority'" [class.medium-priority]="getPersonalizedLabel(recommendation.score) === 'Medium Priority'" [class.low-priority]="getPersonalizedLabel(recommendation.score) === 'Low Priority'">
                                         <span>{{getPersonalizedLabel(recommendation.score)}}</span>
                                     </div>
                                 </div>
@@ -73,22 +73,22 @@
                         </div>
                     </div>
 
-                    <div class="future-projections">
+                    <div class="future-projections animate-scale-in stagger-4 hover-lift">
                         <div class="future-projections-title">
                             <span class="future-projections-title-text">Future Projections</span>
                             <span class="future-projections-title-subtitle">Based on your <strong>{{growthProjection}}%</strong> growth projection, by next year you will need:</span>
                         </div>
                         <div class="future-projections-content">
-                            <div class="future-projections-content-item">
-                                <span class="future-projections-content-item-value">+{{additionalDeskNeeded}}</span>
+                            <div class="future-projections-content-item animate-slide-in-left hover-lift stagger-5">
+                                <span class="future-projections-content-item-value animate-count-up stagger-5">+{{additionalDeskNeeded}}</span>
                                 <span class="future-projections-content-item-title">Additional Desk Needed</span>
                             </div>
-                            <div class="future-projections-content-item">
-                                <span class="future-projections-content-item-value">{{deskToEmployeeRatio}}</span>
+                            <div class="future-projections-content-item animate-fade-in hover-lift stagger-5">
+                                <span class="future-projections-content-item-value animate-count-up stagger-5">{{deskToEmployeeRatio}}</span>
                                 <span class="future-projections-content-item-title">Future Desk:Employee Ratio</span>
                             </div>
-                            <div class="future-projections-content-item">
-                                <span class="future-projections-content-item-value">+{{additionalMeetingRoomsNeeded}}</span>
+                            <div class="future-projections-content-item animate-slide-in-right hover-lift stagger-5">
+                                <span class="future-projections-content-item-value animate-count-up stagger-5">+{{additionalMeetingRoomsNeeded}}</span>
                                 <span class="future-projections-content-item-title">Additional Meeting Rooms</span>
                             </div>
                         </div>

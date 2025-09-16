@@ -14,41 +14,37 @@ export class UserReportComponent implements OnInit {
   Object = Object; // Make Object available in template
   showEmailPopUp: boolean = true;
   isMobile: boolean = false;
-  wesScore: number = 0;
+  wesScore: number = 60;
 
-  smartAnaysisScore: number = 0;
-  spaceLayoutScore: number = 0;
-  bookingSystemScore: number = 0;
-
-  additionalDeskNeeded: number = 0;
-  deskToEmployeeRatio: number = 0;
-  additionalMeetingRoomsNeeded: number = 0;
-  growthProjection: number = 0;
+  additionalDeskNeeded: number = 40;
+  deskToEmployeeRatio: number = 50;
+  additionalMeetingRoomsNeeded: number = 10;
+  growthProjection: number = 20;
 
   wesSubScores = {
     1: {
       id: 1,
       icon: 'assets/wes-sub-score-1.svg',
       title: 'Space Utilization',
-      score: 0
+      score: 10
     },
     2: {
       id: 2,
       icon: 'assets/wes-sub-score-2.svg',
       title: 'Technology',
-      score: 0
+      score: 30
     },
     3: {
       id: 3,
       icon: 'assets/wes-sub-score-3.svg',
       title: 'Policy',
-      score: 0
+      score: 20
     },
     4: {
       id: 4,
       icon: 'assets/wes-sub-score-4.svg',
       title: 'Sustainability',
-      score: 0
+      score: 20
     }
   }
 
