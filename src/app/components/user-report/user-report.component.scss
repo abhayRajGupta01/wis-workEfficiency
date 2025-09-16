@@ -281,6 +281,56 @@
               }
             }
           }
+
+          .future-projections {
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+            background: #D9E3FD;
+            padding: 20px;
+            box-sizing: border-box;
+            width: 100%;
+            @include flexStyle(flex-start, flex-start, column);
+            gap: 16px;
+            .future-projections-title {
+              @include flexStyle(flex-start, flex-start, column);
+              gap: 8px;
+              .future-projections-title-text {
+                font-size: 20px;
+                font-weight: 600;
+              }
+              .future-projections-title-subtitle {
+                font-size: 16px;
+                font-weight: 400;
+              }
+            }
+            .future-projections-content {
+              @include flexStyle(flex-start, space-between, row);
+              gap: 16px;
+              width: 100%;
+              .future-projections-content-item {
+                width: 100%;
+                border-radius: var(--radius-xl, 12px);
+                border: 2px solid var(--Colors-Border-border-secondary, #EAECF0);
+                background: var(--Base-Base-White, #FFF);
+                box-shadow: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+                box-sizing: border-box;
+                padding: 12px;
+                gap: 4px;
+                @include flexStyle(center, center, column);
+
+                .future-projections-content-item-title {
+                  font-size: 16px;
+                  font-weight: 400;
+                  color: #000000;
+                }
+                .future-projections-content-item-value {
+                  font-size: 26px;
+                  font-weight: 600;
+                  color: #000000;
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -327,6 +377,12 @@
 
           .recommendation-score {
             .recommendation-score-content {
+              flex-direction: column;
+            }
+          }
+
+          .future-projections {
+            .future-projections-content {
               flex-direction: column;
             }
           }
