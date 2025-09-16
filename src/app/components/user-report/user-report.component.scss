@@ -12,10 +12,27 @@
   }
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 // ✨ Animation Classes
 .animate-slide-down {
     animation: slideDown 0.6s ease-out;
 }
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+// Classes
 
 .user-report-container {
     width: 100%;
@@ -43,6 +60,158 @@
         width: 100%;
         background: url('../../../assets/user-report-bg.svg') no-repeat center center;
     }
+
+    .user-reports-section {
+      @include flexStyle(center, center, column);
+      padding: 60px 20px 40px;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      .reports-router {
+        width: 100%;
+        @include flexStyle(center, flex-start, row);
+        gap: 16px;
+        .home-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          
+          img {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+          }
+      
+          &:hover {
+            background: rgba(9, 55, 178, 0.1);
+            box-shadow: 0 4px 10px rgba(9, 55, 178, 0.2);
+            transform: translateY(-2px);
+      
+            img {
+              transform: scale(1.1) rotate(-5deg);
+            }
+          }
+      
+          &:active {
+            transform: scale(0.9);
+            background: rgba(9, 55, 178, 0.15);
+          }
+        }
+  
+        .child-arrow {
+          cursor: default;
+        }
+  
+        .from-title {
+          cursor: default;
+          @include flexStyle();
+          padding: 4px 8px;
+          color: #344054;
+          font-size: 14px;
+          font-weight: 500;
+          border-radius: var(--spacing-sm, 6px);
+          background: var(--Component-colors-Components-Breadcrumbs-breadcrumb-bg_hover, #F9FAFB);
+        }
+      }
+
+      .reports-container {
+        @include flexStyle(center, center, column);
+        gap: 24px;
+        padding-top: 24px;
+        .reports-header {
+          @include flexStyle(center, center, column);
+          gap: 8px;
+          .reports-header-title {
+            text-align: center;
+            word-break: break-word;
+            font-size: clamp(1.75rem, calc(1.568rem + 0.909vw), 2.25rem);
+            font-weight: 700;
+            line-height: 120%;
+            .title-name {
+              color: #0937B2;
+            }
+          }
+          .reports-header-subtitle {
+            font-size: clamp(1.00rem, calc(0.955rem + 0.227vw), 1.13rem);
+            font-weight: 400;
+            line-height: 140%;
+            color: #2A2A2A;
+            text-align: center;
+            word-break: break-word;
+            opacity: 0.8;
+          }
+        }
+        .reports-content {
+          @include flexStyle(center, center, column);
+          gap: 24px;
+          width: 100%;
+          .main-score {
+            @include flexStyle(center, flex-start, row);
+            gap: 24px;
+            width: 100%;
+            .wes-score {
+              @include flexStyle(center, center, column);
+              gap: 12px;
+              min-width: clamp(320px, calc(268px + 13.333vw), 460px);
+              height: -webkit-fill-available;
+              border-radius: 12px;
+              background: #0937B2;
+              border: 2px solid #8CAAF9;
+              color: #fff;
+              padding: 16px;
+              box-sizing: border-box;
+              .wes-score-number {
+                font-size: clamp(2.75rem, calc(1.932rem + 4.091vw), 5.00rem);
+                font-weight: 700;
+              }
+              .wes-score-label {
+                font-weight: 500;
+                font-size: clamp(0.88rem, calc(0.830rem + 0.227vw), 1.00rem);
+              }
+            }
+            .sub-score {
+              @include flexStyle(center, center, row);
+              gap: 8px;
+              flex-wrap: wrap;
+              width: 100%;
+              .sub-score-item {
+                @include flexStyle(center, flex-start, column);
+                gap: 8px;
+                padding: 16px;
+                width: clamp(168px, calc(113.029px + 14.095vw), 316px);
+                height: clamp(98px, calc(91.314px + 1.714vw), 116px);
+                border-radius:12px;
+                border: 1px solid #EAECF0;
+                background: #FFF;
+                .sub-score-header {
+                  @include flexStyle(center, flex-start, row);
+                  width: 100%;
+                  gap: 12px;
+                  .sub-score-title {
+                    font-size: clamp(0.75rem, calc(0.659rem + 0.455vw), 1.00rem);
+                    font-weight: 600;
+                    color: #101828;
+                  }
+                }
+                .sub-score-score {
+                  width: 100%;
+                  text-align: center;
+                  @include flexStyle();
+                  font-size: clamp(1.75rem, calc(1.432rem + 1.591vw), 2.63rem);
+                  font-weight: 600;
+                  color: #041B56;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
 }
 
 @media (max-width: 768px) {
@@ -51,6 +220,40 @@
         margin-top: 36px;
         background: url('../../../assets/user-mobile-report-bg.svg') no-repeat center center;
         // padding: 60px 15px 120px;
+    }
+    
+    .user-reports-section {
+      .reports-container {
+        padding-top: 32px;
+        gap: 32px;
+        
+        .reports-content {
+          .main-score {
+            @include flexStyle(center, center, column);
+            gap: 16px;
+            .wes-score {
+              min-width: 100%;
+            }
+            .sub-score {
+              @include flexStyle(center, space-between, row);
+              gap: 8px;
+              flex-wrap: wrap;
+              width: 100%;
+              .sub-score-item {
+                @include flexStyle(center, flex-start, column);
+                gap: 8px;
+                padding: 12px;
+                box-sizing: border-box;
+                .sub-score-header {
+                  @include flexStyle(center, flex-start, row);
+                  width: 100%;
+                  gap: 12px;
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

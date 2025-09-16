@@ -2,9 +2,64 @@
     <div class="banner animate-slide-down">
         <span>Workplace Efficiency Calculator</span>
     </div>
-    @if(showEmailPopUp) {
+    @if(!showEmailPopUp) {
         <div class="user-info-section">
             <app-email></app-email>
+        </div>
+    } @else {
+        <div class="user-reports-section">
+            @if (!isMobile) {
+                <div class="reports-router animate-fade-in">
+                  <div class="home-icon hover-lift" (click)="goBack()">
+                    <img src="assets/home.svg" alt="home">
+                  </div>
+                  <div class="child-arrow">
+                    <img src="assets/chevron-right.svg" alt="right-arrow">
+                  </div>
+                  <div class="from-title">
+                    <span>Result</span>
+                  </div>
+                </div>
+              }
+              <div class="reports-container">
+                <div class="reports-header">
+                    <div class="reports-header-title">
+                        <span>Your</span>
+                        <span class="title-name">Workplace Efficiency</span>
+                        <span>Score</span>
+                    </div>
+                    <div class="reports-header-subtitle">
+                        <span>Based on your response, here's how your workplace is performing</span>
+                    </div>
+                </div>
+                <div class="reports-content">
+                    <div class="main-score">
+                        <div class="wes-score">
+                            <span class="wes-score-number">{{wesScore}}%</span>
+                            <span class="wes-score-label">{{getWesScoreLabel}}</span>
+                        </div>
+                        <div class="sub-score">
+                            @for(subScore of Object.values(wesSubScores); track subScore.id) {
+                                <div class="sub-score-item">
+                                    <div class="sub-score-header">
+                                        <img [src]="subScore.icon" alt="sub-score-icon">
+                                        <span class="sub-score-title">{{subScore.title}}</span>
+                                    </div>
+                                    <span class="sub-score-score">{{subScore.score}}%</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="recommendation-score">
+                        <div class="recommendation-score-title">
+                            <span>Personalized Recommendations</span>
+                        </div>
+                        <div class="recommendation-score-content">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     }
 </div>

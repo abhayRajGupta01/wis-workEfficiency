@@ -76,7 +76,7 @@ export class EmailComponent {
         
         // Navigate to user report after success animation
         setTimeout(() => {
-          this.router.navigate(['/user-report']);
+          this.dataService.disableEmailPopUp.next(true);
         }, 1500);
       }, 1000);
     } else {

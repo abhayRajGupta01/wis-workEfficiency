@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormArray, For
 import { Router } from '@angular/router';
 import { DataService } from '../../services/data.service';
 import { LoaderComponent } from '../loader/loader.component';
+import { ReportsService } from '../../services/reports.service';
 
 interface QuestionChild {
   id: number;
@@ -302,7 +303,8 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   constructor(
     private router: Router,
     private fb: FormBuilder,
-    private dataService: DataService
+    private dataService: DataService,
+    private reportsService: ReportsService,
   ) {
     this.isMobile = window.innerWidth < 768;
     this.initializeForm();
@@ -419,6 +421,18 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   // Question-specific methods
   onQuestion1Change(): void {
+    // Prevent negative values for question 1 inputs
+    const desksControl = this.wecForm.get('question1_desks');
+    const employeesControl = this.wecForm.get('question1_employees');
+    
+    if (desksControl && desksControl.value < 0) {
+      desksControl.setValue(0);
+    }
+    
+    if (employeesControl && employeesControl.value < 0) {
+      employeesControl.setValue(0);
+    }
+    
     this.updateProgressCount();
   }
 
@@ -431,6 +445,13 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   onQuestion4Change(): void {
+    // Prevent negative values for question 4 input
+    const meetingRoomsControl = this.wecForm.get('question4_meetingRooms');
+    
+    if (meetingRoomsControl && meetingRoomsControl.value < 0) {
+      meetingRoomsControl.setValue(0);
+    }
+    
     this.updateProgressCount();
   }
 
@@ -503,8 +524,13 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     if (this.wecForm.valid && this.isFormComplete) {
       const formData = this.prepareFormData();
       
+      // Sort formData array by questionId
+      const sortedFormData = formData.sort((a, b) => a.questionId - b.questionId);
+      
       // Save to data service
-      this.dataService.saveFormData(formData);
+      this.dataService.saveFormData(sortedFormData);
+      const reportsData = this.reportsService.calculationOfWorkPlaceTotalScore(sortedFormData);
+      console.log(reportsData);
 
       this.resetForm();
       
@@ -726,23 +752,23 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
 
   private updateActiveTabBasedOnVisibleQuestions() {
     const container = this.scrollContainer?.nativeElement;
-    const containerRect = container.getBoundingClientRect();
-    const containerTop = containerRect.top;
-    const questions = container.querySelectorAll('.form-question');
+    const containerRect = container?.getBoundingClientRect();
+    const containerTop = containerRect?.top;
+    const questions = container?.querySelectorAll('.form-question');
     
     let closestQuestion = null;
     let closestDistance = Infinity;
     let currentQuestionId = 1;
     
     // Check all questions to find which one is closest to the top
-    for (let i = 0; i < questions.length; i++) {
+    for (let i = 0; i < questions?.length; i++) {
       const question = questions[i];
-      const questionRect = question.getBoundingClientRect();
+      const questionRect = question?.getBoundingClientRect();
       const questionTop = questionRect.top;
-      const questionBottom = questionRect.bottom;
+      const questionBottom = questionRect?.bottom;
       
       // Check if question is visible in the container
-      const isVisible = questionBottom > containerTop && questionTop < containerRect.bottom;
+      const isVisible = questionBottom > containerTop && questionTop < containerRect?.bottom;
       
       if (isVisible) {
         const distanceFromTop = Math.abs(questionTop - containerTop);
@@ -764,10 +790,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     
     // If still no question found (edge case), find the last question above the container
     if (!closestQuestion) {
-      for (let i = questions.length - 1; i >= 0; i--) {
+      for (let i = questions?.length - 1; i >= 0; i--) {
         const question = questions[i];
-        const questionRect = question.getBoundingClientRect();
-        const questionBottom = questionRect.bottom;
+        const questionRect = question?.getBoundingClientRect();
+        const questionBottom = questionRect?.bottom;
         
         if (questionBottom <= containerTop + 100) {
           currentQuestionId = i + 1;
@@ -816,23 +842,23 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     const tabContainer = this.tabContainer.nativeElement;
     const tabItems = tabContainer.querySelectorAll('.tab-selection-item');
     
-    if (tabItems.length >= tabId) {
+    if (tabItems?.length >= tabId) {
       const targetTab = tabItems[tabId - 1] as HTMLElement;
       if (targetTab) {
         // Calculate the position to scroll to
-        const containerRect = tabContainer.getBoundingClientRect();
+        const containerRect = tabContainer?.getBoundingClientRect();
         const targetRect = targetTab.getBoundingClientRect();
-        const scrollLeft = tabContainer.scrollLeft;
+        const scrollLeft = tabContainer?.scrollLeft;
         
         // Calculate the position of the target tab relative to container
-        const targetPosition = targetRect.left - containerRect.left + scrollLeft;
-        const containerWidth = containerRect.width;
-        const targetWidth = targetRect.width;
+        const targetPosition = targetRect?.left - containerRect?.left + scrollLeft;
+        const containerWidth = containerRect?.width;
+        const targetWidth = targetRect?.width;
         
         // Center the tab in the container
         const scrollToPosition = targetPosition - (containerWidth / 2) + (targetWidth / 2);
         
-        tabContainer.scrollTo({
+        tabContainer?.scrollTo({
           left: scrollToPosition,
           behavior: 'smooth'
         });
@@ -857,9 +883,9 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     }
     
     const container = this.scrollContainer?.nativeElement;
-    const questions = container.querySelectorAll('.form-question');
+    const questions = container?.querySelectorAll('.form-question');
     
-    if (questions.length >= targetQuestionId) {
+    if (questions?.length >= targetQuestionId) {
       const targetQuestion = questions[targetQuestionId - 1];
       if (targetQuestion) {
         targetQuestion.scrollIntoView({ 

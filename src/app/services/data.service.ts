@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Subject } from 'rxjs';
 
 interface FormAnswer {
   questionId: number;
@@ -25,6 +26,8 @@ export class DataService {
     companyName: '',
     email: ''
   }
+
+  disableEmailPopUp: Subject<boolean> = new Subject<boolean>();
 
   constructor() { }
 
