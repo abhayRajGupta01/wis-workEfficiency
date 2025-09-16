@@ -1,8 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { Router } from '@angular/router';
+
+interface ConfettiParticle {
+  left: number;
+  delay: number;
+  color: string;
+}
 
 @Component({
   selector: 'app-email',
@@ -10,7 +16,7 @@ import { Router } from '@angular/router';
   templateUrl: './email.component.html',
   styleUrl: './email.component.scss'
 })
-export class EmailComponent {
+export class EmailComponent implements OnInit {
   private fb = inject(FormBuilder);
   private dataService = inject(DataService);
   private router = inject(Router);
@@ -18,6 +24,7 @@ export class EmailComponent {
   emailForm: FormGroup;
   isSubmitting = false;
   submitSuccess = false;
+  confettiParticles: ConfettiParticle[] = [];
 
   constructor() {
     this.emailForm = this.fb.group({
@@ -25,6 +32,24 @@ export class EmailComponent {
       company: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]]
     });
+  }
+
+  ngOnInit() {
+    this.generateConfetti();
+  }
+
+  private generateConfetti() {
+    const colors = [
+      '#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57',
+      '#ff9ff3', '#54a0ff', '#5f27cd', '#00d2d3', '#ff9f43',
+      '#10ac84', '#ee5a24', '#0984e3', '#6c5ce7', '#a29bfe'
+    ];
+    
+    this.confettiParticles = Array.from({ length: 50 }, () => ({
+      left: Math.random() * 100,
+      delay: Math.random() * 3,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
   }
 
   get nameControl() {

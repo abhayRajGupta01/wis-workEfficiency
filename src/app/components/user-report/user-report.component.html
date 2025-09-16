@@ -50,12 +50,47 @@
                             }
                         </div>
                     </div>
+
                     <div class="recommendation-score">
                         <div class="recommendation-score-title">
                             <span>Personalized Recommendations</span>
                         </div>
                         <div class="recommendation-score-content">
-                            
+                            @for(recommendation of Object.values(personalizedRecommendations); track recommendation.id) {
+                                <div class="recommendation-score-item">
+                                    <div class="recommendation-score-item-details">
+                                        <img [src]="recommendation.icon" alt="recommendation-icon">
+                                        <div class="recommendation-score-item-header">
+                                            <span class="recommendation-score-title">{{recommendation.title}}</span>
+                                            <span class="recommendation-score-description">{{recommendation.description}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="recommendation-score-item-score-label" [class.high-priority]="getPersonalizedLabel(recommendation.score) === 'High Priority'" [class.medium-priority]="getPersonalizedLabel(recommendation.score) === 'Medium Priority'" [class.low-priority]="getPersonalizedLabel(recommendation.score) === 'Low Priority'">
+                                        <span>{{getPersonalizedLabel(recommendation.score)}}</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="future-projections">
+                        <div class="future-projections-title">
+                            <span class="future-projections-title-text">Future Projections</span>
+                            <span class="future-projections-title-subtitle">Based on your <strong>{{growthProjection}}%</strong> growth projection, by next year you will need:</span>
+                        </div>
+                        <div class="future-projections-content">
+                            <div class="future-projections-content-item">
+                                <span class="future-projections-content-item-title">Additional Desk Needed</span>
+                                <span class="future-projections-content-item-value">+{{additionalDeskNeeded}}</span>
+                            </div>
+                            <div class="future-projections-content-item">
+                                <span class="future-projections-content-item-title">Future Desk:Employee Ratio</span>
+                                <span class="future-projections-content-item-value">{{deskToEmployeeRatio}}</span>
+                            </div>
+                            <div class="future-projections-content-item">
+                                <span class="future-projections-content-item-title">Additional Meeting Rooms</span>
+                                <span class="future-projections-content-item-value">+{{additionalMeetingRoomsNeeded}}</span>
+                            </div>
                         </div>
                     </div>
                 </div>

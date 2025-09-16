@@ -209,6 +209,78 @@
               }
             }
           }
+
+          .recommendation-score {
+            width: 100%;
+            @include flexStyle(flex-start, center, column);
+            gap: 16px;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+            background: #FFF;
+            padding: 16px;
+            box-sizing: border-box;
+            .recommendation-score-title {
+              font-size: clamp(1.00rem, calc(0.909rem + 0.455vw), 1.25rem);
+              font-weight: 600;
+              color: #181F33;
+            }
+            .recommendation-score-content {
+              @include flexStyle(center, space-between, row);
+              gap: 16px;
+              width: 100%;
+              .recommendation-score-item {
+                @include flexStyle(flex-start, space-between, column);
+                gap: 12px;
+                width: 100%;
+                min-height: 100px;
+                .recommendation-score-item-details {
+                  @include flexStyle(flex-start, flex-start, row);
+                  gap: 10px;
+                  width: 100%;
+                  .recommendation-score-item-header {
+                    @include flexStyle(flex-start, flex-start, column);
+                    gap: 12px;
+                    width: 100%;
+                    color: #181F33;
+                    .recommendation-score-title {
+                      font-weight: 500;
+                      font-size: clamp(0.88rem, calc(0.830rem + 0.227vw), 1.00rem);
+                    }
+                    .recommendation-score-description {
+                      font-weight: 400;
+                      font-size: clamp(0.75rem, calc(0.705rem + 0.227vw), 0.88rem);
+                    }
+                  }
+                }
+                .recommendation-score-item-score-label {
+                  width: 100%;
+                  text-align: center;
+                  padding: 4px 12px;
+                  font-weight: 400;
+                  font-size: 14px;
+                  height: 24px;
+                  border-radius: 6px;
+                  transition: all 0.3s ease;
+                  cursor: default;
+                  user-select: none;
+                  box-sizing: border-box;
+                  @include flexStyle(center, center, row);
+                }
+                .high-priority {
+                  background: rgba(204, 0, 0, 0.20);
+                  color: #F10000
+                }
+                .medium-priority {
+                  background: rgba(255, 141, 40, 0.20);  
+                  color: #FF7800;          
+                }
+                .low-priority {
+                  background: rgba(34, 187, 51, 0.20);
+                  color: #188424;    
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -250,6 +322,12 @@
                   gap: 12px;
                 }
               }
+            }
+          }
+
+          .recommendation-score {
+            .recommendation-score-content {
+              flex-direction: column;
             }
           }
         }

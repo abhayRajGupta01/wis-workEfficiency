@@ -23,6 +23,7 @@ export class UserReportComponent implements OnInit {
   additionalDeskNeeded: number = 0;
   deskToEmployeeRatio: number = 0;
   additionalMeetingRoomsNeeded: number = 0;
+  growthProjection: number = 0;
 
   wesSubScores = {
     1: {
@@ -51,15 +52,30 @@ export class UserReportComponent implements OnInit {
     }
   }
 
-  personalizedRecommendations = [
-    {
+  personalizedRecommendations = {
+    1: {
       id: 1,
-      title: 'Additional Desk',
-      description: 'You need an additional desk for your team.',
-      icon: 'assets/recommendation-1.svg'
+      title: 'Implement Smart Analysis',
+      description: 'Get real-time insights into space utilization and employee behavior',
+      icon: 'assets/recommendation-1.svg',
+      score: 100
+    },
+    2: {
+      id: 2,
+      title: 'Optimize Space Layout',
+      description: 'Redesign your workplace based on actual usage patterns',
+      icon: 'assets/recommendation-2.svg',
+      score: 50
+    },
+    3: {
+      id: 3,
+      title: 'Automate Booking Systems',
+      description: 'Streamline desk and meeting room reservations',
+      icon: 'assets/recommendation-1.svg',
+      score: 0
     },
     
-  ]
+  }
 
   constructor(private _dataService: DataService, private _router: Router) {
     this.isMobile = window.innerWidth < 768;

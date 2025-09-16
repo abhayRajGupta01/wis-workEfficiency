@@ -1,10 +1,36 @@
 <div class="email-container" [class.success]="submitSuccess">
+    <!-- Celebratory Confetti Particles -->
+    <div class="confetti-container">
+        <div class="confetti-particle" *ngFor="let particle of confettiParticles" 
+             [style.left.%]="particle.left" 
+             [style.animation-delay.s]="particle.delay"
+             [style.background]="particle.color">
+        </div>
+    </div>
+    
+    <!-- Floating celebration icons -->
+    <div class="celebration-icons">
+        <div class="floating-icon" style="--delay: 0s; --x: 10%;">🎉</div>
+        <div class="floating-icon" style="--delay: 0.5s; --x: 20%;">✨</div>
+        <div class="floating-icon" style="--delay: 1s; --x: 80%;">🎊</div>
+        <div class="floating-icon" style="--delay: 1.5s; --x: 90%;">⭐</div>
+        <div class="floating-icon" style="--delay: 2s; --x: 30%;">🌟</div>
+        <div class="floating-icon" style="--delay: 2.5s; --x: 70%;">💫</div>
+    </div>
+    
     <div class="info-body" [class.submitting]="isSubmitting" [class.success]="submitSuccess">
         <div class="info-header" *ngIf="!submitSuccess">
             <div class="info-header-icon-wrapper">
-                <span class="info-header-icon">🎉</span>
+                <span class="info-header-icon celebration-bounce">🎉</span>
+                <!-- Sparkle effects around the icon -->
+                <div class="sparkles">
+                    <div class="sparkle" style="--delay: 0s; --x: -20px; --y: -20px;">✨</div>
+                    <div class="sparkle" style="--delay: 0.3s; --x: 20px; --y: -15px;">⭐</div>
+                    <div class="sparkle" style="--delay: 0.6s; --x: -15px; --y: 20px;">💫</div>
+                    <div class="sparkle" style="--delay: 0.9s; --x: 25px; --y: 25px;">🌟</div>
+                </div>
             </div>
-            <span class="info-header-text">Your Workplace Efficiency Score is Ready!</span>
+            <span class="info-header-text celebration-text">Your Workplace Efficiency Score is Ready!</span>
             <span class="info-header-desc">Enter your details to get the personalized report.</span>
         </div>
         
@@ -12,7 +38,7 @@
             <div class="input-group">
                 <input 
                     type="text" 
-                    placeholder="Enter your Name" 
+                    placeholder="Name..." 
                     formControlName="name"
                     [class.error]="nameControl?.invalid && nameControl?.touched"
                     [class.valid]="nameControl?.valid && nameControl?.touched"
@@ -25,7 +51,7 @@
             <div class="input-group">
                 <input 
                     type="text" 
-                    placeholder="Enter your Company Name" 
+                    placeholder="Company Name..." 
                     formControlName="company"
                     [class.error]="companyControl?.invalid && companyControl?.touched"
                     [class.valid]="companyControl?.valid && companyControl?.touched"
@@ -38,7 +64,7 @@
             <div class="input-group">
                 <input 
                     type="email" 
-                    placeholder="Enter your Email" 
+                    placeholder="Work Email..." 
                     formControlName="email"
                     [class.error]="emailControl?.invalid && emailControl?.touched"
                     [class.valid]="emailControl?.valid && emailControl?.touched"
@@ -66,7 +92,18 @@
         </form>
         
         <div class="redirect-message" *ngIf="submitSuccess">
+            <!-- Success confetti burst -->
+            <div class="success-confetti">
+                <div class="success-particle" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12]" 
+                     [style.--delay]="i * 0.1 + 's'">
+                </div>
+            </div>
+            
             <div class="redirect-content">
+                <div class="success-celebration">
+                    <span class="success-icon">🎉</span>
+                    <span class="success-text">Success!</span>
+                </div>
                 <p>Redirecting to your personalized report...</p>
                 <div class="redirect-dots">
                     <span></span>

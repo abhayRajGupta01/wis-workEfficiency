@@ -5,9 +5,68 @@
     height: 100%;
     @include flexStyle();
     backdrop-filter: blur(12px);
-    animation: fadeIn 0.6s ease-out;
+    animation: celebratoryFadeIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     padding: 16px;
     box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    
+    // Celebratory Confetti Particles
+    .confetti-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        
+        .confetti-particle {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            animation: confettiFall 4s linear infinite;
+            opacity: 0.8;
+            transform: rotate(45deg);
+            
+            &:nth-child(even) {
+                width: 6px;
+                height: 12px;
+                border-radius: 3px;
+                animation: confettiSpin 3s linear infinite;
+            }
+            
+            &:nth-child(3n) {
+                border-radius: 50%;
+                animation: confettiFloat 5s ease-in-out infinite;
+            }
+        }
+    }
+    
+    // Floating celebration icons
+    .celebration-icons {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 2;
+        
+        .floating-icon {
+            position: absolute;
+            top: 100%;
+            left: var(--x);
+            font-size: 20px;
+            animation: floatUp 6s ease-out infinite;
+            animation-delay: var(--delay);
+            opacity: 0;
+            transform: translateX(-50%);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+    }
     
     &.success {
         .info-body {
@@ -17,6 +76,7 @@
                 rgba(34, 197, 94, 0.25) 0px 15px 35px -15px,
                 rgba(34, 197, 94, 0.35) 0px -2px 6px 0px inset,
                 0 0 0 1px rgba(34, 197, 94, 0.1);
+            animation: successCelebration 1s ease-out;
         }
     }
 
@@ -37,6 +97,7 @@
         position: relative;
         overflow: hidden;
         transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 3;
         
         &::before {
             content: '';
@@ -68,11 +129,11 @@
             }
         }
         
-                 &.success {
-             animation: successPulse 0.6s ease-out;
-             min-height: 200px;
-             padding: 24px;
-         }
+        &.success {
+            animation: successPulse 0.6s ease-out;
+            min-height: 200px;
+            padding: 24px;
+        }
         
         .info-header {
             @include flexStyle(center, center, column);
@@ -86,14 +147,37 @@
                 .info-header-icon {
                     font-size: 44px;
                     display: inline-block;
-                    animation: bounce 2.5s infinite;
                     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+                    
+                    &.celebration-bounce {
+                        animation: celebrationBounce 2s ease-in-out infinite;
+                    }
                     
                     &.success-icon {
                         animation: successBounce 0.8s ease-out;
                         color: #22c55e;
                         font-size: 52px;
                         filter: drop-shadow(0 4px 12px rgba(34, 197, 94, 0.3));
+                    }
+                }
+                
+                // Sparkle effects around the icon
+                .sparkles {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+                    
+                    .sparkle {
+                        position: absolute;
+                        font-size: 12px;
+                        animation: sparkleAnimation 2s ease-in-out infinite;
+                        animation-delay: var(--delay);
+                        left: var(--x);
+                        top: var(--y);
+                        opacity: 0;
+                        transform: scale(0.5);
                     }
                 }
             }
@@ -108,6 +192,10 @@
                 -webkit-text-fill-color: transparent;
                 line-height: 1.2;
                 text-shadow: 0 2px 4px rgba(9, 55, 178, 0.1);
+                
+                &.celebration-text {
+                    animation: celebrationTextGlow 3s ease-in-out infinite;
+                }
             }
             
             .info-header-desc {
@@ -117,6 +205,7 @@
                 transition: color 0.3s ease;
                 line-height: 1.5;
                 max-width: 300px;
+                animation: fadeInDelay 0.8s ease-out 0.3s both;
             }
         }
         
@@ -319,59 +408,313 @@
             }
         }
         
-                 .redirect-message {
-             text-align: center;
-             padding: 20px 0;
-             animation: fadeInUp 0.6s ease-out;
-             min-height: 120px;
-             @include flexStyle(center, center, column);
-             
-             .redirect-content {
-                 @include flexStyle(center, center, column);
-                 gap: 20px;
-                 
-                 p {
-                     margin: 0;
-                     color: #0937B2;
-                     font-weight: 700;
-                     font-size: clamp(18px, 4vw, 22px);
-                     line-height: 1.4;
-                     text-shadow: 0 2px 8px rgba(9, 55, 178, 0.15);
-                     background: linear-gradient(135deg, #0937B2, #1e40af, #3b82f6);
-                     background-clip: text;
-                     -webkit-background-clip: text;
-                     -webkit-text-fill-color: transparent;
-                     animation: textPulse 2s ease-in-out infinite;
-                     max-width: 280px;
-                 }
-                 
-                 .redirect-dots {
-                     @include flexStyle();
-                     gap: 8px;
-                     
-                     span {
-                         width: 8px;
-                         height: 8px;
-                         background: linear-gradient(135deg, #0937B2, #3b82f6);
-                         border-radius: 50%;
-                         animation: dotPulse 1.4s ease-in-out infinite both;
-                         box-shadow: 0 2px 8px rgba(9, 55, 178, 0.3);
-                         
-                         &:nth-child(1) {
-                             animation-delay: -0.32s;
-                         }
-                         
-                         &:nth-child(2) {
-                             animation-delay: -0.16s;
-                         }
-                         
-                         &:nth-child(3) {
-                             animation-delay: 0s;
-                         }
-                     }
-                 }
-             }
-         }
+        .redirect-message {
+            text-align: center;
+            padding: 20px 0;
+            animation: fadeInUp 0.6s ease-out;
+            min-height: 120px;
+            @include flexStyle(center, center, column);
+            position: relative;
+            
+            // Success confetti burst
+            .success-confetti {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 200px;
+                height: 200px;
+                pointer-events: none;
+                
+                .success-particle {
+                    position: absolute;
+                    width: 8px;
+                    height: 8px;
+                    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+                    border-radius: 50%;
+                    animation: successBurst 1.5s ease-out;
+                    animation-delay: var(--delay);
+                    opacity: 0;
+                    
+                    &:nth-child(1) { transform: rotate(0deg) translate(60px) rotate(0deg); }
+                    &:nth-child(2) { transform: rotate(30deg) translate(60px) rotate(-30deg); }
+                    &:nth-child(3) { transform: rotate(60deg) translate(60px) rotate(-60deg); }
+                    &:nth-child(4) { transform: rotate(90deg) translate(60px) rotate(-90deg); }
+                    &:nth-child(5) { transform: rotate(120deg) translate(60px) rotate(-120deg); }
+                    &:nth-child(6) { transform: rotate(150deg) translate(60px) rotate(-150deg); }
+                    &:nth-child(7) { transform: rotate(180deg) translate(60px) rotate(-180deg); }
+                    &:nth-child(8) { transform: rotate(210deg) translate(60px) rotate(-210deg); }
+                    &:nth-child(9) { transform: rotate(240deg) translate(60px) rotate(-240deg); }
+                    &:nth-child(10) { transform: rotate(270deg) translate(60px) rotate(-270deg); }
+                    &:nth-child(11) { transform: rotate(300deg) translate(60px) rotate(-300deg); }
+                    &:nth-child(12) { transform: rotate(330deg) translate(60px) rotate(-330deg); }
+                }
+            }
+            
+            .redirect-content {
+                @include flexStyle(center, center, column);
+                gap: 20px;
+                z-index: 2;
+                
+                .success-celebration {
+                    @include flexStyle(center, center);
+                    gap: 12px;
+                    animation: successZoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                    
+                    .success-icon {
+                        font-size: 32px;
+                        animation: successSpin 1s ease-out;
+                    }
+                    
+                    .success-text {
+                        font-size: 24px;
+                        font-weight: 800;
+                        color: #22c55e;
+                        text-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+                    }
+                }
+                
+                p {
+                    margin: 0;
+                    color: #0937B2;
+                    font-weight: 700;
+                    font-size: clamp(18px, 4vw, 22px);
+                    line-height: 1.4;
+                    text-shadow: 0 2px 8px rgba(9, 55, 178, 0.15);
+                    background: linear-gradient(135deg, #0937B2, #1e40af, #3b82f6);
+                    background-clip: text;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    animation: textPulse 2s ease-in-out infinite;
+                    max-width: 280px;
+                }
+                
+                .redirect-dots {
+                    @include flexStyle();
+                    gap: 8px;
+                    
+                    span {
+                        width: 8px;
+                        height: 8px;
+                        background: linear-gradient(135deg, #0937B2, #3b82f6);
+                        border-radius: 50%;
+                        animation: dotPulse 1.4s ease-in-out infinite both;
+                        box-shadow: 0 2px 8px rgba(9, 55, 178, 0.3);
+                        
+                        &:nth-child(1) {
+                            animation-delay: -0.32s;
+                        }
+                        
+                        &:nth-child(2) {
+                            animation-delay: -0.16s;
+                        }
+                        
+                        &:nth-child(3) {
+                            animation-delay: 0s;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Enhanced Celebratory Animations
+@keyframes celebratoryFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.8) rotate(-5deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateY(-10px) scale(1.05) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes confettiSpin {
+    0% {
+        transform: translateY(-100vh) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(50vh) rotate(180deg) scale(1.2);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg) scale(0.8);
+        opacity: 0;
+    }
+}
+
+@keyframes confettiFloat {
+    0% {
+        transform: translateY(-100vh) translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    25% {
+        transform: translateY(25vh) translateX(20px) rotate(90deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(50vh) translateX(-20px) rotate(180deg);
+        opacity: 1;
+    }
+    75% {
+        transform: translateY(75vh) translateX(20px) rotate(270deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(100vh) translateX(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) translateX(-50%) scale(0.5) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-20vh) translateX(-50%) scale(1) rotate(90deg);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(-80vh) translateX(-50%) scale(1.2) rotate(270deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100vh) translateX(-50%) scale(0.8) rotate(360deg);
+    }
+}
+
+@keyframes celebrationBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    10% {
+        transform: translateY(-8px) scale(1.1) rotate(-5deg);
+    }
+    40% {
+        transform: translateY(-15px) scale(1.2) rotate(5deg);
+    }
+    60% {
+        transform: translateY(-8px) scale(1.1) rotate(-3deg);
+    }
+}
+
+@keyframes sparkleAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) rotate(360deg);
+    }
+}
+
+@keyframes celebrationTextGlow {
+    0%, 100% {
+        text-shadow: 0 2px 4px rgba(9, 55, 178, 0.1);
+        transform: scale(1);
+    }
+    50% {
+        text-shadow: 
+            0 2px 4px rgba(9, 55, 178, 0.2),
+            0 0 20px rgba(9, 55, 178, 0.1),
+            0 0 30px rgba(59, 130, 246, 0.05);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes successCelebration {
+    0% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.05) rotate(1deg);
+    }
+    50% {
+        transform: scale(1.08) rotate(-1deg);
+    }
+    75% {
+        transform: scale(1.05) rotate(0.5deg);
+    }
+    100% {
+        transform: scale(1.02) rotate(0deg);
+    }
+}
+
+@keyframes successBurst {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+@keyframes successZoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes successSpin {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.3);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes fadeInDelay {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
