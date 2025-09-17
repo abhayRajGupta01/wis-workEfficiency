@@ -618,7 +618,9 @@
         padding: 0px 90px;
       }
     }
-
+    @media (max-width: 768px) {
+      padding: 40px 0px;
+    }
   }
 }
 
