@@ -2,7 +2,7 @@
     <div class="banner animate-slide-down">
         <span>Workplace Efficiency Calculator</span>
     </div>
-    @if(!showEmailPopUp) {
+    @if(showEmailPopUp) {
         <div class="user-info-section">
             <app-email></app-email>
         </div>
@@ -40,7 +40,7 @@
                         </div>
                         <div class="sub-score">
                             @for(subScore of Object.values(wesSubScores); track subScore.id; let i = $index) {
-                                <div class="sub-score-item animate-slide-in-right hover-lift" [class]="'stagger-' + (i + 2)">
+                                <div class="sub-score-item animate-slide-in-right hover-lift" [class]="'stagger-' + (i + 2)" [style.--stagger]="i">
                                     <div class="sub-score-header">
                                         <img [src]="subScore.icon" alt="sub-score-icon">
                                         <span class="sub-score-title">{{subScore.title}}</span>

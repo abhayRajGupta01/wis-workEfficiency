@@ -85,6 +85,58 @@
   }
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(9, 55, 178, 0.3), 0 0 10px rgba(9, 55, 178, 0.2), 0 0 15px rgba(9, 55, 178, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 10px rgba(9, 55, 178, 0.4), 0 0 20px rgba(9, 55, 178, 0.3), 0 0 30px rgba(9, 55, 178, 0.2);
+  }
+}
+
+@keyframes backgroundMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
 // ✨ Enhanced Animation Classes
 .animate-slide-down {
     animation: slideDown 0.8s cubic-bezier(0.4, 0, 0.2, 1);
@@ -107,7 +159,7 @@
 }
 
 .animate-count-up {
-  animation: countUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: countUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 // Staggered animations
@@ -121,8 +173,47 @@
 
 .user-report-container {
     width: 100%;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    background-size: 400% 400%;
+    animation: backgroundMove 20s ease infinite;
     min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    
+    // Animated background particles
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(9, 55, 178, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    // Floating sparkles
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 1px, transparent 1px),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+        radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+      background-size: 100px 100px, 150px 150px, 200px 200px;
+      animation: sparkle 4s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
     
     .banner {
         position: fixed;
@@ -157,6 +248,8 @@
       max-width: 1200px;
       margin: 0 auto;
       cursor: default;
+      position: relative;
+      z-index: 2;
       
       .reports-router {
         width: 100%;
@@ -238,6 +331,9 @@
               -webkit-background-clip: text;
               -webkit-text-fill-color: transparent;
               font-weight: 900;
+              filter: drop-shadow(2px 4px 8px rgba(9, 55, 178, 0.3)) 
+                      drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
+              text-shadow: none; /* Fallback for browsers that don't support filter */
             }
           }
           
@@ -269,15 +365,21 @@
               min-width: clamp(320px, calc(268px + 13.333vw), 480px);
               height: -webkit-fill-available;
               border-radius: 16px;
-              background: linear-gradient(135deg, #0937B2 0%, #2563eb 100%);
-              border: 1px solid rgba(140, 170, 249, 0.2);
+              background: linear-gradient(135deg, #0937B2 0%, #2563eb 50%, #3b82f6 100%);
+              background-size: 200% 200%;
+              border: 1px solid rgba(140, 170, 249, 0.3);
               color: #fff;
               padding: 32px 24px;
               box-sizing: border-box;
               position: relative;
               overflow: hidden;
               box-shadow: 0 10px 25px rgba(9, 55, 178, 0.15);
-              transition: all 0.3s ease;
+              transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                         box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                         border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                         background-position 0.4s ease;
+              animation: float 8s ease-in-out infinite;
+              backdrop-filter: blur(10px);
               
               &::after {
                 content: '';
@@ -291,9 +393,26 @@
               }
               
               &:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 15px 35px rgba(9, 55, 178, 0.25);
-                border-color: rgba(140, 170, 249, 0.4);
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 20px 40px rgba(9, 55, 178, 0.3), 
+                           0 0 20px rgba(9, 55, 178, 0.2);
+                border-color: rgba(140, 170, 249, 0.6);
+                background-position: 100% 100%;
+                animation-play-state: paused;
+              }
+              
+              // Ripple effect on click
+              &:active::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                animation: ripple 0.6s linear;
               }
               
               .wes-score-number {
@@ -307,6 +426,15 @@
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+                
+                // Ensure animation runs only once and doesn't reset on hover
+                &.animate-count-up {
+                  animation-fill-mode: forwards;
+                  animation-play-state: running;
+                }
+                
+                // Prevent any transform inheritance from parent hover
+                transform: translateY(0) !important;
               }
               
               .wes-score-label {
@@ -333,12 +461,14 @@
                 height: clamp(110px, calc(91.314px + 1.714vw), 130px);
                 border-radius: 16px;
                 border: 1px solid rgba(234, 236, 240, 0.8);
-                background: rgba(255, 255, 255, 0.9);
-                backdrop-filter: blur(10px);
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(15px);
                 box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
                 position: relative;
                 overflow: hidden;
+                animation: float 6s ease-in-out infinite;
+                animation-delay: calc(var(--stagger) * 0.5s);
                 
                 &::before {
                   content: '';
@@ -351,10 +481,31 @@
                 }
                 
                 &:hover {
-                  transform: translateY(-8px) scale(1.03);
-                  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-                  border-color: rgba(9, 55, 178, 0.2);
+                  transform: translateY(-12px) scale(1.05);
+                  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 
+                             0 0 15px rgba(9, 55, 178, 0.1);
+                  border-color: rgba(9, 55, 178, 0.3);
                   background: rgba(255, 255, 255, 1);
+                  animation-play-state: paused;
+                }
+                
+                // Glassmorphism shine effect
+                &::after {
+                  content: '';
+                  position: absolute;
+                  top: -50%;
+                  left: -50%;
+                  width: 200%;
+                  height: 200%;
+                  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+                  transform: rotate(45deg);
+                  transition: transform 0.6s ease;
+                  opacity: 0;
+                }
+                
+                &:hover::after {
+                  transform: rotate(45deg) translate(50%, 50%);
+                  opacity: 1;
                 }
                 
                 .sub-score-header {
@@ -399,16 +550,41 @@
             gap: 24px;
             border-radius: 20px;
             border: 1px solid rgba(224, 224, 224, 0.6);
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
             padding: 32px 28px;
             box-sizing: border-box;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: float 10s ease-in-out infinite;
+            
+            // Animated gradient border
+            &::before {
+              content: '';
+              position: absolute;
+              inset: 0;
+              padding: 1px;
+              // background: linear-gradient(45deg, #0937B2, #2563eb, #3b82f6, #60a5fa);
+              background-size: 300% 300%;
+              border-radius: inherit;
+              // mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+              // mask-composite: xor;
+              animation: backgroundMove 8s ease infinite;
+              // opacity: 0;
+              // transition: opacity 0.3s ease;
+            }
             
             &:hover {
-              transform: translateY(-3px);
-              box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+              transform: translateY(-6px) scale(1.01);
+              box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15),
+                         0 0 20px rgba(9, 55, 178, 0.1);
+              animation-play-state: paused;
+              
+              &::before {
+                opacity: 1;
+              }
             }
             
             .recommendation-score-title {
@@ -442,15 +618,14 @@
                 min-height: 120px;
                 padding: 20px;
                 border-radius: 16px;
-                background: rgba(248, 250, 252, 0.8);
-                border: 1px solid rgba(226, 232, 240, 0.6);
+                // border: 1px solid rgba(226, 232, 240, 0.6);
                 transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                 
                 &:hover {
                   transform: translateY(-5px);
                   background: rgba(255, 255, 255, 1);
                   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-                  border-color: rgba(9, 55, 178, 0.2);
+                  // border-color: rgba(9, 55, 178, 0.2);
                 }
                 
                 .recommendation-score-item-details {
@@ -532,16 +707,18 @@
             border-radius: 20px;
             border: 1px solid rgba(224, 224, 224, 0.6);
             background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #f0f9ff 100%);
+            background-size: 200% 200%;
             padding: 32px;
             box-sizing: border-box;
             width: 100%;
             @include flexStyle(flex-start, flex-start, column);
             gap: 24px;
             box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
-            backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            animation: float 12s ease-in-out infinite, backgroundMove 15s ease infinite;
             
             &::before {
               content: '';
@@ -554,8 +731,10 @@
             }
             
             &:hover {
-              transform: translateY(-3px);
-              box-shadow: 0 20px 40px rgba(59, 130, 246, 0.25);
+              transform: translateY(-8px) scale(1.01);
+              box-shadow: 0 25px 50px rgba(59, 130, 246, 0.3),
+                         0 0 25px rgba(59, 130, 246, 0.2);
+              animation-play-state: paused;
             }
             
             .future-projections-title {
@@ -645,12 +824,37 @@
     }
 }
 
-// Utility classes for enhanced interactions
+// ✨ Enhanced Utility classes for interactions
 .hover-lift {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   
   &:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    // filter: brightness(1.05);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.glow-effect {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.shimmer-effect {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 2s infinite;
   }
 }
 
