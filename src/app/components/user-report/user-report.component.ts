@@ -78,6 +78,12 @@ export class UserReportComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // Detect low-end devices and disable animations for better performance
+    if (this.isLowEndDevice()) {
+      document.documentElement.style.setProperty('--animation-duration', '0ms');
+      document.documentElement.classList.add('reduced-motion');
+    }
+
     const userData = this._dataService.getUserData();
     if (userData.email) {
       this.showEmailPopUp = false;
@@ -86,6 +92,22 @@ export class UserReportComponent implements OnInit {
     this._dataService.disableEmailPopUp.subscribe((disable: boolean) => {
       this.showEmailPopUp = !disable;
     });
+  }
+
+  private isLowEndDevice(): boolean {
+    // Simple heuristic to detect low-end devices
+    const connection = (navigator as any).connection;
+    const hardwareConcurrency = navigator.hardwareConcurrency || 4;
+    const deviceMemory = (navigator as any).deviceMemory || 4;
+    
+    return (
+      hardwareConcurrency < 4 ||
+      deviceMemory < 4 ||
+      (connection && connection.effectiveType === 'slow-2g') ||
+      (connection && connection.effectiveType === '2g') ||
+      // Additional mobile-specific checks
+      /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    );
   }
 
   get getWesScoreLabel() {
