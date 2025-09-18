@@ -1,4 +1,51 @@
- <div class="main-container">
+<!-- 3D Background Elements - Web Only -->
+<div class="background-3d-elements">
+  <!-- Floating Geometric Shapes -->
+  <div class="floating-shapes">
+    <div class="shape-cube shape-1"></div>
+    <div class="shape-sphere shape-2"></div>
+    <div class="shape-pyramid shape-3"></div>
+    <div class="shape-torus shape-4"></div>
+    <div class="shape-octahedron shape-5"></div>
+    <div class="shape-cylinder shape-6"></div>
+  </div>
+  
+  <!-- Particle System -->
+  <div class="particle-system">
+    @for (particle of particles; track particle.id) {
+      <div class="particle" 
+           [style.left.%]="particle.x" 
+           [style.top.%]="particle.y"
+           [style.animation-delay.s]="particle.delay"
+           [style.animation-duration.s]="particle.duration">
+      </div>
+    }
+  </div>
+  
+  <!-- Animated Grid Lines -->
+  <div class="grid-lines">
+    <div class="grid-horizontal"></div>
+    <div class="grid-vertical"></div>
+  </div>
+  
+  <!-- Floating Data Visualization -->
+  <div class="data-viz-bg">
+    <div class="chart-lines">
+      <div class="chart-line line-1"></div>
+      <div class="chart-line line-2"></div>
+      <div class="chart-line line-3"></div>
+    </div>
+    <div class="data-points">
+      <div class="data-point point-1"></div>
+      <div class="data-point point-2"></div>
+      <div class="data-point point-3"></div>
+      <div class="data-point point-4"></div>
+      <div class="data-point point-5"></div>
+    </div>
+  </div>
+</div>
+
+<div class="main-container">
     <div class="header-container">
         <div class="header-details" appScrollAnimate>
             <div class="assesment-btn" (click)="openEfficiencyAssessment()">
@@ -82,4 +129,4 @@
             </div>
         </div>
     </div>
- </div>
+</div>
