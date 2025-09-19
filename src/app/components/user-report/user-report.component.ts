@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { DataService } from '../../services/data.service';
 import { EmailComponent } from '../email/email.component';
 import { Router } from '@angular/router';
+import { ReportsService } from '../../services/reports.service';
 
 @Component({
   selector: 'app-user-report',
@@ -14,37 +15,38 @@ export class UserReportComponent implements OnInit {
   Object = Object; // Make Object available in template
   showEmailPopUp: boolean = true;
   isMobile: boolean = false;
-  wesScore: number = 60;
+  wesScore: number = 0;
 
-  additionalDeskNeeded: number = 40;
-  deskToEmployeeRatio: number = 50;
-  additionalMeetingRoomsNeeded: number = 10;
-  growthProjection: number = 20;
+  additionalDeskNeeded: number = 0;
+  deskToEmployeeRatio: string = '1:10';
+  additionalMeetingRoomsNeeded: number = 0;
+  growthProjection: number = 0;
+  scoreData: any;
 
   wesSubScores = {
     1: {
       id: 1,
       icon: 'assets/wes-sub-score-1.svg',
       title: 'Space Utilization',
-      score: 10
+      score: 0
     },
     2: {
       id: 2,
       icon: 'assets/wes-sub-score-2.svg',
       title: 'Technology',
-      score: 30
+      score: 0
     },
     3: {
       id: 3,
       icon: 'assets/wes-sub-score-3.svg',
       title: 'Policy',
-      score: 20
+      score: 0
     },
     4: {
       id: 4,
       icon: 'assets/wes-sub-score-4.svg',
       title: 'Sustainability',
-      score: 20
+      score: 0
     }
   }
 
@@ -54,26 +56,26 @@ export class UserReportComponent implements OnInit {
       title: 'Implement Smart Analysis',
       description: 'Get real-time insights into space utilization and employee behavior',
       icon: 'assets/recommendation-1.svg',
-      score: 100
+      priority: 'High Priority'
     },
     2: {
       id: 2,
       title: 'Optimize Space Layout',
       description: 'Redesign your workplace based on actual usage patterns',
       icon: 'assets/recommendation-2.svg',
-      score: 50
+      priority: 'High Priority'
     },
     3: {
       id: 3,
       title: 'Automate Booking Systems',
       description: 'Streamline desk and meeting room reservations',
       icon: 'assets/recommendation-1.svg',
-      score: 0
+      priority: 'High Priority'
     },
     
   }
 
-  constructor(private _dataService: DataService, private _router: Router) {
+  constructor(private _dataService: DataService, private _router: Router, private _reportsService: ReportsService) {
     this.isMobile = window.innerWidth < 768;
   }
 
@@ -92,6 +94,30 @@ export class UserReportComponent implements OnInit {
     this._dataService.disableEmailPopUp.subscribe((disable: boolean) => {
       this.showEmailPopUp = !disable;
     });
+    this.scoreData = this._reportsService.getScoreData();
+    console.log(this.scoreData);
+
+    const totalQuestionScore = this.scoreData.question2 + this.scoreData.question3 + this.scoreData.question4 + this.scoreData.question6 + this.scoreData.question8 + this.scoreData.question9 + this.scoreData.question10 + this.scoreData.question11 + this.scoreData.question12 + this.scoreData.question13;
+    const totalCategoryScore = this._reportsService.workPlaceTotalDataEfficiencyScore + this._reportsService.workPlaceTotalPolicyScore + this._reportsService.workPlaceTotalTechnologyScore + this._reportsService.workPlaceTotalSustainabilityScore;
+    this.wesScore = Math.round((totalQuestionScore / totalCategoryScore) * 100);
+    this.additionalDeskNeeded = this.scoreData.question5Desk;
+    this.additionalMeetingRoomsNeeded = this.scoreData.question5MeetingRoom;
+    this.growthProjection = this.scoreData.question5;
+
+    this.wesSubScores[1].score = Math.round(((this.scoreData.question2 + this.scoreData.question3 + this.scoreData.question4)/this._reportsService.workPlaceTotalDataEfficiencyScore)*100);
+    this.wesSubScores[2].score = Math.round(((this.scoreData.question6 + this.scoreData.question8)/this._reportsService.workPlaceTotalTechnologyScore)*100);
+    this.wesSubScores[3].score = Math.round(((this.scoreData.question9 + this.scoreData.question10 + this.scoreData.question11)/this._reportsService.workPlaceTotalPolicyScore)*100);
+    this.wesSubScores[4].score = Math.round(((this.scoreData.question12 + this.scoreData.question13)/this._reportsService.workPlaceTotalSustainabilityScore)*100);
+
+    this.personalizedRecommendations[1].priority = this.getSmartAnalysisPriority(this.scoreData.question9);
+    this.personalizedRecommendations[2].priority = this.getSpaceLayoutPriority(this.scoreData.question3);
+    if(this.scoreData.question10Option.includes('Workspace & Resource Booking')) {
+      this.personalizedRecommendations[3].priority = 'On Track';
+    } else {
+      this.personalizedRecommendations[3].priority = 'High Priority';
+    }
+    const empGrowth = this.scoreData.question5Employee;
+    this.deskToEmployeeRatio = `1:${(empGrowth/this.scoreData.question1Desk).toFixed(2)}`;
   }
 
   private isLowEndDevice(): boolean {
@@ -125,17 +151,52 @@ export class UserReportComponent implements OnInit {
     }
   }
 
-  getPersonalizedLabel(score: number) {
-    if(score >= 70) {
+  getSmartAnalysisPriority(score: number) {
+    if(score === 20) {
       return 'High Priority';
     }
-    else if(score >= 40) {
-      return 'Medium Priority';
+    else if(score === 30) {
+      return 'Needs Attention';
+    }
+    else if(score === 50) {
+      return 'On Track';
     }
     else {
-      return 'Low Priority';
+      return 'High Priority';
     }
   }
+
+  getSpaceLayoutPriority(score: number) {
+    if(score < 50) {
+      return 'High Priority';
+    }
+    else if(score >= 50 && score <= 85) {
+      return 'Needs Attention';
+    }
+    else if(score > 85 && score <= 100) {
+      return 'On Track';
+    }
+    else {
+      return 'High Priority';
+    }
+  }
+
+  decimalToFraction(decimal: number) {
+    let tolerance = 1.0E-6;
+    let h1 = 1, h2 = 0;
+    let k1 = 0, k2 = 1;
+    let b = decimal;
+    
+    do {
+      let a = Math.floor(b);
+      let aux = h1; h1 = a*h1 + h2; h2 = aux;
+      aux = k1; k1 = a*k1 + k2; k2 = aux;
+      b = 1/(b - a);
+    } while (Math.abs(decimal - h1/k1) > decimal * tolerance);
+  
+    return `${h1}:${k1}`;
+  }
+  
 
   goBack() {
     this._router.navigate(['/']);

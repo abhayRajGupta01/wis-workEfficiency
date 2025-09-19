@@ -10,6 +10,16 @@ export class ReportsService {
   workPlaceTotalTechnologyScore: number = 200;
   workPlaceTotalSustainabilityScore: number = 100;
 
+  scoreData: any;
+
+  setScoreData(data: any) {
+    this.scoreData = data;
+  }
+
+  getScoreData() {
+    return this.scoreData;
+  }
+
   constructor() { }
 
   calculationOfWorkPlaceTotalScore(data: any) {
@@ -17,6 +27,8 @@ export class ReportsService {
     let noOfDesks = 0;
     let noOfMeetingRooms = 0;
     let question1 = 0;
+    let question1Desk = 0;
+    let question1Employee = 0;
     let question2 = 0;
     let question2Option  = '';
     let question3 = 0;
@@ -25,20 +37,23 @@ export class ReportsService {
     let question5Desk = 0;
     let question5MeetingRoom = 0;
     let question5Employee = 0;
+    let question5 = 0;
     let question6 = 0;
     let question7 = 0;
     let question8 = 0;
     let question9 = 0;
     let question10 = 0;
+    let question10Option = [];
     let question11 = 0;
     let question12 = 0;
     let question13 = 0;
     for(let i = 0; i < data.length; i++) {
       if(data[i].questionId === 1) {
         noOfEmployees = data[i].answer.employees;
+        question1Employee = data[i].answer.employees;
+        question1Desk = data[i].answer.desks;
         question1 = data[i].answer.desks/data[i].answer.employees;
         noOfDesks = data[i].answer.desks;
-        noOfMeetingRooms = data[i].answer.meetingRooms;
       }
       else if(data[i].questionId === 2) {
         question2Option = data[i].answer;
@@ -137,21 +152,42 @@ export class ReportsService {
           question3 = 100;
         }
       }
-      else if(data[i].questionId === 4) {       // will come to question 4 later
-        let noOfMeetingRooms = data[i].answer.meetingRooms;
+      else if(data[i].questionId === 4) {
+        noOfMeetingRooms = data[i].answer;
         let metToEmpRatio = noOfMeetingRooms / noOfEmployees;
         switch(question2Option) {
           case 'Fixed Desk':
+            if(metToEmpRatio > 0.1) {
+              question4 = 50;
+            } else {
+              question4 = 100;
+            }
             break;
           case 'Hybrid Approach':
+            if(metToEmpRatio < 0.053) {
+              question4 = 50;
+            } else if(metToEmpRatio >= 0.053 && metToEmpRatio <= 0.06) {
+              question4 = 60;
+            } else {
+              question4 = 100;
+            }
             break;
           case 'Hot Desking':
+            if(metToEmpRatio < 0.03) {
+              question4 = 50;
+            } else if(metToEmpRatio >= 0.03 && metToEmpRatio <= 0.06) {
+              question4 = 60;
+            } else {
+              question4 = 100;
+            }
             break;
           default:
+            question4 = 0;
             break;
         }
       }
       else if(data[i].questionId === 5) {
+        question5 = data[i].answer;
         const projectedEmployees = noOfEmployees * (1 + data[i].answer / 100);
         question5Employee = projectedEmployees;
         const requiredDesks = projectedEmployees * question1;
@@ -191,28 +227,126 @@ export class ReportsService {
         }
         question6 = 150*(1-question6Variance);
       }
-      else if(data[i].questionId === 7) {
+      else if(data[i].questionId === 7) { //wait
         question7 = data[i].answer;
       }
-    }
-
-    return {
-      question1: question1,
-      question2: question2,
-      question3: question3,
-      question4: question4,
-      question5Desk: question5Desk,
-      question5MeetingRoom: question5MeetingRoom,
-      question5Employee: question5Employee,
-      question6: question6,
-      question7: question7,
-      question8: question8,
-      question9: question9,
-      question10: question10,
-      question11: question11,
-      question12: question12,
-      question13: question13
-    }
+      else if(data[i].questionId === 8) {
+        if(data[i].optionNumber === 1) {
+          question8 = 50;
+        }
+        else if(data[i].optionNumber === 2) {
+          question8 = 20;
+        }
+        else if(data[i].optionNumber === 3) {
+          question8 = 30;
+        }
+        else {
+          question8 = 0;
+        }
+      }
+      else if(data[i].questionId === 9) {
+        if(data[i].optionNumber === 1) {
+          question9 = 20;
+        }
+        else if(data[i].optionNumber === 2) {
+          question9 = 30;
+        }
+        else if(data[i].optionNumber === 3) {
+          question9 = 50;
+        }
+        else {
+          question9 = 0;
+        }
+      }
+      else if(data[i].questionId === 10) {
+        question10 = 0;
+        question10Option = data[i].answer;
+        if(data[i].answer.includes('Team Chat & Messaging')) {
+          question10 += 20;
+        }
+        if(data[i].answer.includes('Video Conferencing')) {
+          question10 += 10;
+        }
+        if(data[i].answer.includes('Email & Calendar')) {
+          question10 += 10;
+        }
+        if(data[i].answer.includes('Document Collaboration & Cloud Storage')) {
+          question10 += 10;
+        }
+        if(data[i].answer.includes('Project & Task Management')) {
+          question10 += 20;
+        }
+        if(data[i].answer.includes('Workspace & Resource Booking')) {
+          question10 += 30;
+        }
+      }
+      else if(data[i].questionId === 11) {
+        if(data[i].optionNumber === 1) {
+          question11 = 50;
+        }
+        else if(data[i].optionNumber === 2) {
+          question11 = 25;
+        }
+        else if(data[i].optionNumber === 3) {
+          question11 = 10;
+        }
+        else {
+          question11 = 0;
+        }
+      }
+      else if(data[i].questionId === 12) {
+        if(data[i].optionNumber === 1) {
+          question12 = 50;
+        }
+        else if(data[i].optionNumber === 2) {
+          question12 = 30;
+        }
+        else if(data[i].optionNumber === 3) {
+          question12 = 20;
+        }
+        else {
+          question12 = 0;
+        }
+      }
+      else if(data[i].questionId === 13) {
+        if(data[i].optionNumber === 1) {
+          question13 = 25;
+        }
+        else if(data[i].optionNumber === 2) {
+          question13 = 10;
+        }
+        else if(data[i].optionNumber === 3) {
+          question13 = 50;
+        }
+        else {
+          question13 = 0;
+        }
+      }
+      }
+    
+      const scoreData = {
+        question1: question1,
+        question1Desk: question1Desk,
+        question1Employee: question1Employee,
+        question2: question2,
+        question3: question3,
+        question4: question4,
+        question5: question5,
+        question5Desk: question5Desk,
+        question5MeetingRoom: question5MeetingRoom,
+        question5Employee: question5Employee,
+        question6: question6,
+        question7: question7,
+        question8: question8,
+        question9: question9,
+        question10: question10,
+        question10Option: question10Option,
+        question11: question11,
+        question12: question12,
+        question13: question13
+      }
+    this.setScoreData(scoreData);
+    return scoreData;
   }
   
 }

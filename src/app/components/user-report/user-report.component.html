@@ -2,7 +2,7 @@
     <div class="banner animate-slide-down">
         <span>Workplace Efficiency Calculator</span>
     </div>
-    @if(showEmailPopUp) {
+    @if(!showEmailPopUp) {
         <div class="user-info-section">
             <app-email></app-email>
         </div>
@@ -35,7 +35,7 @@
                 <div class="reports-content">
                     <div class="main-score">
                         <div class="wes-score animate-scale-in stagger-2">
-                            <span class="wes-score-number animate-count-up stagger-3">{{wesScore}}%</span>
+                            <span class="wes-score-number animate-count-up stagger-3" [attr.data-text]="wesScore + '%'">{{wesScore}}%</span>
                             <span class="wes-score-label animate-fade-in stagger-4">{{getWesScoreLabel}}</span>
                         </div>
                         <div class="sub-score">
@@ -65,8 +65,8 @@
                                             <span class="recommendation-score-description">{{recommendation.description}}</span>
                                         </div>
                                     </div>
-                                    <div class="recommendation-score-item-score-label hover-lift" [class.high-priority]="getPersonalizedLabel(recommendation.score) === 'High Priority'" [class.medium-priority]="getPersonalizedLabel(recommendation.score) === 'Medium Priority'" [class.low-priority]="getPersonalizedLabel(recommendation.score) === 'Low Priority'">
-                                        <span>{{getPersonalizedLabel(recommendation.score)}}</span>
+                                    <div class="recommendation-score-item-score-label hover-lift" [class.high-priority]="recommendation.priority === 'High Priority'" [class.medium-priority]="recommendation.priority === 'Needs Attention'" [class.low-priority]="recommendation.priority === 'On Track'">
+                                        <span>{{recommendation.priority}}</span>
                                     </div>
                                 </div>
                             }

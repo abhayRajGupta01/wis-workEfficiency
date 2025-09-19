@@ -116,7 +116,7 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     },
     {
       id: 7,
-      question: "How do employees navigate in-office days for collaboration?",
+      question: "How aligned is your workspace strategy with your industry's needs?",
       description: "Understanding workplace collaboration patterns",
       required: true,
       children : [
