@@ -46,7 +46,8 @@ export class EmailComponent implements OnInit {
         Validators.required,
         Validators.maxLength(254),
         Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/),
-        this.noScriptValidator.bind(this)
+        this.noScriptValidator.bind(this),
+        this.companyEmailValidator.bind(this)
       ]]
     });
   }
@@ -133,6 +134,82 @@ export class EmailComponent implements OnInit {
     return null;
   }
 
+  // Company Email Validator - blocks personal email providers
+  companyEmailValidator(control: AbstractControl): ValidationErrors | null {
+    if (!control.value) {
+      return null;
+    }
+
+    const email = control.value.toString().toLowerCase();
+    const domain = email.split('@')[1];
+    
+    if (!domain) {
+      return null; // Let other validators handle invalid format
+    }
+
+    // List of blocked personal email providers
+    const blockedDomains = [
+      // Gmail variants
+      'gmail.com', 'googlemail.com',
+      
+      // Yahoo variants
+      'yahoo.com', 'yahoo.co.uk', 'yahoo.ca', 'yahoo.com.au', 'yahoo.de', 
+      'yahoo.fr', 'yahoo.it', 'yahoo.es', 'yahoo.co.in', 'yahoo.com.br',
+      'ymail.com', 'rocketmail.com',
+      
+      // Outlook/Hotmail variants
+      'outlook.com', 'outlook.co.uk', 'outlook.fr', 'outlook.de', 'outlook.it',
+      'outlook.es', 'outlook.com.au', 'outlook.co.in', 'outlook.com.br',
+      'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'hotmail.de', 'hotmail.it',
+      'hotmail.es', 'hotmail.com.au', 'hotmail.co.in', 'hotmail.com.br',
+      'live.com', 'live.co.uk', 'live.fr', 'live.de', 'live.it', 'live.es',
+      'live.com.au', 'live.co.in', 'live.com.br', 'msn.com',
+      
+      // Other common personal email providers
+      'aol.com', 'aol.co.uk', 'aol.de', 'aol.fr',
+      'icloud.com', 'me.com', 'mac.com',
+      'protonmail.com', 'proton.me',
+      'mail.com', 'email.com',
+      'tutanota.com', 'tutamail.com',
+      'fastmail.com', 'fastmail.fm',
+      'gmx.com', 'gmx.de', 'gmx.net',
+      'web.de', 't-online.de',
+      'yandex.com', 'yandex.ru',
+      'mail.ru', 'list.ru',
+      'qq.com', '163.com', '126.com',
+      'naver.com', 'daum.net',
+      'rediffmail.com', 'rediff.com',
+      'inbox.com', 'hey.com',
+      'tempmail.org', '10minutemail.com', 'guerrillamail.com', // Temporary email services
+      'mailinator.com', 'maildrop.cc', 'temp-mail.org'
+    ];
+
+    // Check if the domain is in the blocked list
+    if (blockedDomains.includes(domain)) {
+      return { personalEmail: true };
+    }
+
+    // Additional check for common patterns of personal email services
+    const personalEmailPatterns = [
+      /^.*gmail\..*$/,
+      /^.*yahoo\..*$/,
+      /^.*outlook\..*$/,
+      /^.*hotmail\..*$/,
+      /^.*live\..*$/,
+      /^.*temp.*mail.*$/,
+      /^.*disposable.*$/,
+      /^.*throwaway.*$/
+    ];
+
+    for (const pattern of personalEmailPatterns) {
+      if (pattern.test(domain)) {
+        return { personalEmail: true };
+      }
+    }
+
+    return null;
+  }
+
   // Sanitize input to remove potentially harmful characters
   private sanitizeInput(input: string): string {
     if (!input) return input;
@@ -185,6 +262,9 @@ export class EmailComponent implements OnInit {
       }
       if (control.errors['encodedInput']) {
         return 'Encoded content is not allowed. Please enter plain text only.';
+      }
+      if (control.errors['personalEmail']) {
+        return 'Please use your work email address. Personal emails (Gmail, Yahoo, Outlook, etc.) are not allowed.';
       }
       
       // Standard validation errors
