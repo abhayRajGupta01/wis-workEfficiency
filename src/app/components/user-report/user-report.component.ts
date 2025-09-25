@@ -33,19 +33,19 @@ export class UserReportComponent implements OnInit {
     2: {
       id: 2,
       icon: 'assets/wes-sub-score-2.svg',
-      title: 'Technology',
+      title: 'Workplace Technology',
       score: 0
     },
     3: {
       id: 3,
       icon: 'assets/wes-sub-score-3.svg',
-      title: 'Policy',
+      title: 'Workplace Policy',
       score: 0
     },
     4: {
       id: 4,
       icon: 'assets/wes-sub-score-4.svg',
-      title: 'Sustainability',
+      title: 'Workplace Sustainability',
       score: 0
     }
   }
@@ -77,9 +77,14 @@ export class UserReportComponent implements OnInit {
 
   constructor(private _dataService: DataService, private _router: Router, private _reportsService: ReportsService) {
     this.isMobile = window.innerWidth < 768;
+    this.scoreData = this._reportsService.getScoreData();
   }
 
   ngOnInit(): void {
+    if(!(this.scoreData && this.Object.keys(this.scoreData).length !== 0)) {
+      this._router.navigate(['/']);
+    }
+
     // Detect low-end devices and disable animations for better performance
     if (this.isLowEndDevice()) {
       document.documentElement.style.setProperty('--animation-duration', '0ms');
@@ -94,8 +99,6 @@ export class UserReportComponent implements OnInit {
     this._dataService.disableEmailPopUp.subscribe((disable: boolean) => {
       this.showEmailPopUp = !disable;
     });
-    this.scoreData = this._reportsService.getScoreData();
-    console.log(this.scoreData);
 
     const totalQuestionScore = this.scoreData.question2 + this.scoreData.question3 + this.scoreData.question4 + this.scoreData.question6 + this.scoreData.question8 + this.scoreData.question9 + this.scoreData.question10 + this.scoreData.question11 + this.scoreData.question12 + this.scoreData.question13;
     const totalCategoryScore = this._reportsService.workPlaceTotalDataEfficiencyScore + this._reportsService.workPlaceTotalPolicyScore + this._reportsService.workPlaceTotalTechnologyScore + this._reportsService.workPlaceTotalSustainabilityScore;
