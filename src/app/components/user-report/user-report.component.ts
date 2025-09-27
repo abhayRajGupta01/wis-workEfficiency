@@ -81,9 +81,9 @@ export class UserReportComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // if(!(this.scoreData && this.Object.keys(this.scoreData).length !== 0)) {
-    //   this._router.navigate(['/']);
-    // }
+    if(!(this.scoreData && this.Object.keys(this.scoreData).length !== 0)) {
+      this._router.navigate(['/']);
+    }
 
     // Detect low-end devices and disable animations for better performance
     if (this.isLowEndDevice()) {
