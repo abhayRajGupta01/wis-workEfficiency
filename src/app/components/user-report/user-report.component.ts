@@ -112,8 +112,8 @@ export class UserReportComponent implements OnInit {
     this.wesSubScores[3].score = Math.round(((this.scoreData.question9 + this.scoreData.question10 + this.scoreData.question11)/this._reportsService.workPlaceTotalPolicyScore)*100);
     this.wesSubScores[4].score = Math.round(((this.scoreData.question12 + this.scoreData.question13)/this._reportsService.workPlaceTotalSustainabilityScore)*100);
 
-    this.personalizedRecommendations[1].priority = this.getSmartAnalysisPriority(this.scoreData.question9);
-    this.personalizedRecommendations[2].priority = this.getSpaceLayoutPriority(this.scoreData.question3);
+    this.personalizedRecommendations[1].priority = this._dataService.getSmartAnalysisPriority(this.scoreData.question9);
+    this.personalizedRecommendations[2].priority = this._dataService.getSmartAnalysisPriority(this.scoreData.question3);
     if(this.scoreData.question10Option.includes('Workspace & Resource Booking')) {
       this.personalizedRecommendations[3].priority = 'On Track';
     } else {
@@ -151,21 +151,6 @@ export class UserReportComponent implements OnInit {
     }
     else {
       return 'Needs Improvement';
-    }
-  }
-
-  getSmartAnalysisPriority(score: number) {
-    if(score === 20) {
-      return 'High Priority';
-    }
-    else if(score === 30) {
-      return 'Needs Attention';
-    }
-    else if(score === 50) {
-      return 'On Track';
-    }
-    else {
-      return 'High Priority';
     }
   }
 

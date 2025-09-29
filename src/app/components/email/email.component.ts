@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractContro
 import { CommonModule } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { Router } from '@angular/router';
+import { ReportsService } from '../../services/reports.service';
 
 interface ConfettiParticle {
   left: number;
@@ -26,7 +27,7 @@ export class EmailComponent implements OnInit {
   submitSuccess = false;
   confettiParticles: ConfettiParticle[] = [];
 
-  constructor() {
+  constructor(private _reportsService: ReportsService) {
     this.emailForm = this.fb.group({
       name: ['', [
         Validators.required, 
@@ -306,13 +307,75 @@ export class EmailComponent implements OnInit {
         };
         
         this.dataService.setUserData(userData);
+        const formData = this.dataService.getFormData();
+        
+        // Create formatted question-response object
+        const formattedData: { [key: string]: string } = {};
+        
+        formData.forEach((item, index) => {
+          const questionNumber = index + 1;
+          formattedData[`question${questionNumber}`] = item.question;
+          
+          // Format the response based on the answer type
+          let response = '';
+          if (typeof item.answer === 'object' && item.answer !== null) {
+            if (Array.isArray(item.answer)) {
+              // For question 10 (multiple selections)
+              response = item.answer.join(', ');
+            } else if (item.questionId === 1) {
+              // For question 1 (desks and employees)
+              response = `Desks: ${item.answer.desks}, Employees: ${item.answer.employees}`;
+            } else {
+              response = JSON.stringify(item.answer);
+            }
+          } else {
+            response = item.optionSelected || item.answer?.toString() || '';
+          }
+          
+          formattedData[`response${questionNumber}`] = response;
+        });
+        
+        console.log('Formatted Form Data:', formattedData);
+        
+        const reportsData = this._reportsService.calculationOfWorkPlaceTotalScore(formData);
+
+        const totalQuestionScore = reportsData.question2 + reportsData.question3 + reportsData.question4 + reportsData.question6 + reportsData.question8 + reportsData.question9 + reportsData.question10 + reportsData.question11 + reportsData.question12 + reportsData.question13;
+        const totalCategoryScore = this._reportsService.workPlaceTotalDataEfficiencyScore + this._reportsService.workPlaceTotalPolicyScore + this._reportsService.workPlaceTotalTechnologyScore + this._reportsService.workPlaceTotalSustainabilityScore;
+        const wesScore = Math.round((totalQuestionScore / totalCategoryScore) * 100);
+        
+        formattedData['wesScore'] = wesScore.toString() + '%';
+        formattedData['recommendation1'] = this.dataService.getSmartAnalysisPriority(reportsData.question9);
+        formattedData['recommendation2'] = this.dataService.getSmartAnalysisPriority(reportsData.question3);
+        if(reportsData.question10Option.includes('Workspace & Resource Booking')) {
+          formattedData['recommendation3'] = 'On Track';
+        } else {
+          formattedData['recommendation3'] = 'High Priority';
+        }
+
+        formattedData['futureDesk'] = reportsData.question5Desk.toString();
+        formattedData['futureRatio'] = `1:${(reportsData.question5Employee/reportsData.question1Desk).toFixed(2)}`
+        formattedData['futureMeetingRoom'] = reportsData.question5MeetingRoom.toString();
+
+        const responseData = {
+          ...formattedData,
+          ...userData
+        }
+
+        
         this.submitSuccess = true;
         this.isSubmitting = false;
-        
-        // Navigate to user report after success animation
-        setTimeout(() => {
-          this.dataService.disableEmailPopUp.next(true);
-        }, 1500);
+
+        this.dataService.saveDataInSheet(responseData).subscribe({
+          next: (res: any) => {
+            if(res.status === 'success') {
+              this.dataService.disableEmailPopUp.next(true);
+            } else {
+              console.error('Error: ' + res.message);
+            }
+          },
+          error: (error: any) => {
+            console.error('Error: ' + error);
+        }});
       }, 1000);
     } else {
       // Mark all fields as touched to show validation errors
