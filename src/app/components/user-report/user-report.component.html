@@ -34,7 +34,7 @@
                 </div>
                 <div class="reports-content">
                     <div class="main-score">
-                        <div class="wes-score animate-scale-in stagger-2">
+                        <div class="wes-score animate-scale-in stagger-2" [ngClass]="getWesScoreThemeClass">
                             <span class="wes-score-number animate-count-up stagger-3" [attr.data-text]="wesScore + '%'">{{wesScore}}%</span>
                             <span class="wes-score-label animate-fade-in stagger-4">{{getWesScoreLabel}}</span>
                         </div>

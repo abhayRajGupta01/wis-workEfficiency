@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { EmailComponent } from '../email/email.component';
 import { Router } from '@angular/router';
@@ -6,7 +7,7 @@ import { ReportsService } from '../../services/reports.service';
 
 @Component({
   selector: 'app-user-report',
-  imports: [EmailComponent],
+  imports: [CommonModule, EmailComponent],
   templateUrl: './user-report.component.html',
   styleUrl: './user-report.component.scss'
 })
@@ -151,6 +152,22 @@ export class UserReportComponent implements OnInit {
     }
     else {
       return 'Needs Improvement';
+    }
+  }
+
+  get getWesScoreThemeClass() {
+    const label = this.getWesScoreLabel;
+    switch(label) {
+      case 'Excellent':
+        return 'theme-excellent';
+      case 'Good':
+        return 'theme-good';
+      case 'Medium':
+        return 'theme-medium';
+      case 'Needs Improvement':
+        return 'theme-needs-improvement';
+      default:
+        return 'theme-medium';
     }
   }
 

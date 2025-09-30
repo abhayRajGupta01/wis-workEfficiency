@@ -913,6 +913,105 @@
   will-change: transform, opacity;
 }
 
+// WES Score Theme Classes - Higher specificity to override existing styles
+.main-score .wes-score {
+  // Excellent Theme - Blue
+  &.theme-excellent {
+    background: 
+      radial-gradient(ellipse at top left, rgba(96, 165, 250, 0.8) 0%, transparent 50%),
+      radial-gradient(ellipse at top right, rgba(59, 130, 246, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(37, 99, 235, 0.7) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(30, 64, 175, 0.8) 0%, transparent 50%),
+      linear-gradient(145deg, #0937B2 0%, #1e40af 25%, #2563eb 50%, #3b82f6 75%, #60a5fa 100%) !important;
+    
+    box-shadow: 
+      0 25px 50px rgba(9, 55, 178, 0.4),
+      0 15px 30px rgba(59, 130, 246, 0.3),
+      0 5px 15px rgba(96, 165, 250, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+    
+    &:hover {
+      box-shadow: 
+        0 40px 80px rgba(9, 55, 178, 0.5),
+        0 20px 40px rgba(59, 130, 246, 0.4),
+        0 10px 25px rgba(96, 165, 250, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.3) inset !important;
+    }
+  }
+  
+  // Good Theme - Green
+  &.theme-good {
+    background: 
+      radial-gradient(ellipse at top left, rgba(34, 197, 94, 0.8) 0%, transparent 50%),
+      radial-gradient(ellipse at top right, rgba(22, 163, 74, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(21, 128, 61, 0.7) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(20, 83, 45, 0.8) 0%, transparent 50%),
+      linear-gradient(145deg, #059669 0%, #047857 25%, #065f46 50%, #064e3b 75%, #22c55e 100%) !important;
+    
+    box-shadow: 
+      0 25px 50px rgba(5, 150, 105, 0.4),
+      0 15px 30px rgba(34, 197, 94, 0.3),
+      0 5px 15px rgba(74, 222, 128, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+    
+    &:hover {
+      box-shadow: 
+        0 40px 80px rgba(5, 150, 105, 0.5),
+        0 20px 40px rgba(34, 197, 94, 0.4),
+        0 10px 25px rgba(74, 222, 128, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.3) inset !important;
+    }
+  }
+  
+  // Medium Theme - Yellow/Orange
+  &.theme-medium {
+    background: 
+      radial-gradient(ellipse at top left, rgba(251, 146, 60, 0.8) 0%, transparent 50%),
+      radial-gradient(ellipse at top right, rgba(249, 115, 22, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(234, 88, 12, 0.7) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(194, 65, 12, 0.8) 0%, transparent 50%),
+      linear-gradient(145deg, #ea580c 0%, #dc2626 25%, #f59e0b 50%, #fbbf24 75%, #fcd34d 100%) !important;
+    
+    box-shadow: 
+      0 25px 50px rgba(234, 88, 12, 0.4),
+      0 15px 30px rgba(251, 146, 60, 0.3),
+      0 5px 15px rgba(252, 211, 77, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+    
+    &:hover {
+      box-shadow: 
+        0 40px 80px rgba(234, 88, 12, 0.5),
+        0 20px 40px rgba(251, 146, 60, 0.4),
+        0 10px 25px rgba(252, 211, 77, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.3) inset !important;
+    }
+  }
+  
+  // Needs Improvement Theme - Red
+  &.theme-needs-improvement {
+    background: 
+      radial-gradient(ellipse at top left, rgba(239, 68, 68, 0.8) 0%, transparent 50%),
+      radial-gradient(ellipse at top right, rgba(220, 38, 38, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(185, 28, 28, 0.7) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(153, 27, 27, 0.8) 0%, transparent 50%),
+      linear-gradient(145deg, #dc2626 0%, #b91c1c 25%, #991b1b 50%, #7f1d1d 75%, #ef4444 100%) !important;
+    
+    box-shadow: 
+      0 25px 50px rgba(220, 38, 38, 0.4),
+      0 15px 30px rgba(239, 68, 68, 0.3),
+      0 5px 15px rgba(248, 113, 113, 0.2),
+      0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+    
+    &:hover {
+      box-shadow: 
+        0 40px 80px rgba(220, 38, 38, 0.5),
+        0 20px 40px rgba(239, 68, 68, 0.4),
+        0 10px 25px rgba(248, 113, 113, 0.3),
+        0 0 0 2px rgba(255, 255, 255, 0.3) inset !important;
+    }
+  }
+}
+
 // Disable animations on low-end devices or when user prefers reduced motion
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -1050,6 +1149,27 @@
               
               // Single simple background - no complex gradients
               background: linear-gradient(135deg, #0937B2 0%, #2563eb 60%, #3b82f6 100%);
+              
+              // Mobile theme overrides - simplified gradients for better performance
+              &.theme-excellent {
+                background: linear-gradient(135deg, #0937B2 0%, #2563eb 60%, #3b82f6 100%) !important;
+                box-shadow: 0 20px 40px rgba(9, 55, 178, 0.3) !important;
+              }
+              
+              &.theme-good {
+                background: linear-gradient(135deg, #059669 0%, #22c55e 60%, #34d399 100%) !important;
+                box-shadow: 0 20px 40px rgba(5, 150, 105, 0.3) !important;
+              }
+              
+              &.theme-medium {
+                background: linear-gradient(135deg, #ea580c 0%, #f59e0b 60%, #fbbf24 100%) !important;
+                box-shadow: 0 20px 40px rgba(234, 88, 12, 0.3) !important;
+              }
+              
+              &.theme-needs-improvement {
+                background: linear-gradient(135deg, #dc2626 0%, #ef4444 60%, #f87171 100%) !important;
+                box-shadow: 0 20px 40px rgba(220, 38, 38, 0.3) !important;
+              }
               
               // Remove complex animations on mobile
               animation: none;
