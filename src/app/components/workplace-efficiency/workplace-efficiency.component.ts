@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, HostListener, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { ScrollAnimateDirective } from '../../directive/directives/scroll-animate.directive';
 
@@ -48,27 +48,30 @@ export class WorkplaceEfficiencyComponent implements OnInit, OnDestroy {
     }
   ]
 
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
     this.generateParticles();
   }
 
   ngOnInit() {
-    // Initialize scroll-based 3D effects only on desktop
-    if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+    // Initialize scroll-based 3D effects only on desktop (browser only)
+    if (isPlatformBrowser(this.platformId) && window.innerWidth >= 768) {
       this.initScrollEffects();
     }
   }
 
   ngOnDestroy() {
-    // Clean up scroll listeners
-    if (typeof window !== 'undefined') {
+    // Clean up scroll listeners (browser only)
+    if (isPlatformBrowser(this.platformId)) {
       window.removeEventListener('scroll', this.handleScroll.bind(this));
     }
   }
 
   @HostListener('window:scroll', ['$event'])
   onWindowScroll() {
-    if (typeof window !== 'undefined' && window.innerWidth >= 768) {
+    if (isPlatformBrowser(this.platformId) && window.innerWidth >= 768) {
       this.handleScroll();
     }
   }
@@ -78,7 +81,7 @@ export class WorkplaceEfficiencyComponent implements OnInit, OnDestroy {
   }
 
   private handleScroll() {
-    if (typeof window === 'undefined') return;
+    if (!isPlatformBrowser(this.platformId)) return;
     
     this.scrollY = window.pageYOffset;
     const scrollPercent = Math.min(this.scrollY / (document.body.scrollHeight - window.innerHeight), 1);
@@ -88,6 +91,8 @@ export class WorkplaceEfficiencyComponent implements OnInit, OnDestroy {
   }
 
   private apply3DParallaxEffects(scrollPercent: number) {
+    if (!isPlatformBrowser(this.platformId)) return;
+    
     const backgroundElements = document.querySelector('.background-3d-elements') as HTMLElement;
     if (!backgroundElements) return;
 

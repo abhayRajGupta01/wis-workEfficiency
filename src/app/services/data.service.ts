@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Subject, Observable, from } from 'rxjs';
 
 interface FormAnswer {
@@ -31,22 +32,26 @@ export class DataService {
 
   disableEmailPopUp: Subject<boolean> = new Subject<boolean>();
 
-  constructor() { }
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
 
   saveFormData(data: FormAnswer[]): void {
     this.formData = data;
     
-    // Also save to localStorage for persistence
-    localStorage.setItem('wecFormData', JSON.stringify(data));
+    // Also save to localStorage for persistence (only in browser)
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem('wecFormData', JSON.stringify(data));
+    }
     
     console.log('Form data saved to DataService:', data);
   }
 
   getFormData(): FormAnswer[] {
-    // Try to get from localStorage first
-    const savedData = localStorage.getItem('wecFormData');
-    if (savedData) {
-      this.formData = JSON.parse(savedData);
+    // Try to get from localStorage first (only in browser)
+    if (isPlatformBrowser(this.platformId)) {
+      const savedData = localStorage.getItem('wecFormData');
+      if (savedData) {
+        this.formData = JSON.parse(savedData);
+      }
     }
     
     return this.formData;
@@ -54,7 +59,9 @@ export class DataService {
 
   clearFormData(): void {
     this.formData = [];
-    localStorage.removeItem('wecFormData');
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('wecFormData');
+    }
     console.log('Form data cleared from DataService and localStorage');
   }
 

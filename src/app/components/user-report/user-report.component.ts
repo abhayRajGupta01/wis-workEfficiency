@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { EmailComponent } from '../email/email.component';
 import { Router } from '@angular/router';
@@ -76,18 +76,24 @@ export class UserReportComponent implements OnInit {
     
   }
 
-  constructor(private _dataService: DataService, private _router: Router, private _reportsService: ReportsService) {
-    this.isMobile = window.innerWidth < 768;
+  constructor(
+    private _dataService: DataService, 
+    private _router: Router, 
+    private _reportsService: ReportsService,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {
+    this.isMobile = isPlatformBrowser(this.platformId) ? window.innerWidth < 768 : false;
     this.scoreData = this._reportsService.getScoreData();
   }
 
   ngOnInit(): void {
     if(!(this.scoreData && this.Object.keys(this.scoreData).length !== 0)) {
       this._router.navigate(['/']);
+      return; // Early return to prevent further execution during SSR
     }
 
-    // Detect low-end devices and disable animations for better performance
-    if (this.isLowEndDevice()) {
+    // Detect low-end devices and disable animations for better performance (only in browser)
+    if (isPlatformBrowser(this.platformId) && this.isLowEndDevice()) {
       document.documentElement.style.setProperty('--animation-duration', '0ms');
       document.documentElement.classList.add('reduced-motion');
     }
@@ -125,6 +131,11 @@ export class UserReportComponent implements OnInit {
   }
 
   private isLowEndDevice(): boolean {
+    // Only run in browser environment
+    if (!isPlatformBrowser(this.platformId)) {
+      return false;
+    }
+    
     // Simple heuristic to detect low-end devices
     const connection = (navigator as any).connection;
     const hardwareConcurrency = navigator.hardwareConcurrency || 4;

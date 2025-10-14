@@ -1,4 +1,5 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormArray, FormControl, FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { DataService } from '../../services/data.service';
@@ -305,8 +306,9 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
     private fb: FormBuilder,
     private dataService: DataService,
     private reportsService: ReportsService,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {
-    this.isMobile = window.innerWidth < 768;
+    this.isMobile = isPlatformBrowser(this.platformId) ? window.innerWidth < 768 : false;
     this.initializeForm();
   }
   
@@ -682,7 +684,10 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   ngAfterViewInit() {
-    this.setupIntersectionObserver();
+    // Only setup intersection observer in browser environment
+    if (isPlatformBrowser(this.platformId)) {
+      this.setupIntersectionObserver();
+    }
   }
 
   ngOnDestroy() {
@@ -692,6 +697,11 @@ export class WecFormComponent implements AfterViewInit, OnDestroy, OnInit {
   }
 
   private setupIntersectionObserver() {
+    // Only run in browser environment
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    
     if (this.scrollContainer) {
       
       // Create intersection observer with the container as root
