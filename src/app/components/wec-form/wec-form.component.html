@@ -339,7 +339,7 @@
                       @if(question?.children && question?.children?.length) {
                         @for(item of question.children; track item.id; let i = $index) {
                           <div class="item-container hover-card-checkbox"
-                               [class.selected-checkbox]="question10FormArray.at(i)?.value"
+                               [class.selected-checkbox]="question10FormArray.at(i).value"
                                (click)="onQuestion10ContainerClick(i)">
                             <div class="input-container">
                               <label class="custom-checkbox modern-checkbox">
