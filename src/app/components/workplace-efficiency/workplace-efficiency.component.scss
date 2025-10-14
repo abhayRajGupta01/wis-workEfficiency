@@ -700,86 +700,132 @@
         filter: drop-shadow(0 0 0.75rem #4DC7E5);
         animation: float 5s ease-in-out infinite;
         .assesment-img-btn {
-          @include flexStyle(center, center, row);
-          width: clamp(120px, 20vw, 280px);
-          height: clamp(18px, 5vw, 56px);
-          border-radius: 50px;
-          font-size: clamp(8px, 1.6vw, 20px);
-          cursor: pointer;
-          font-weight: 600;
-          border: 4px solid #C3D1FF;
-          background-color: #fff;
-          color: #0937B2;
+          border: 12px solid rgba(255, 255, 255, 0.20);
+          border-radius: 98px;
+          display: inline-block;
+          transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+          position: relative;
           margin: 15px 20px;
-          transition: all 0.3s ease;
-          position: relative; // for shine effect
-          overflow: hidden; // ✅ keeps shine inside the button
-      
-          /* 🎯 Alive animations */
-          animation: pulseEffect 2s infinite ease-in-out,
-                     tiltEffect 4s infinite ease-in-out;
-      
-          // Hover effect
-          &:hover {
-            background-color: #f5f8ff;
-            box-shadow: 0 6px 14px rgba(9, 55, 178, 0.15);
-            transform: translateY(-2px);
-          }
-      
-          // Active (pressed)
-          &:active {
-            transform: scale(0.97);
-            box-shadow: 0 3px 8px rgba(9, 55, 178, 0.1);
-          }
-      
-          // Gradient border shimmer on hover
-          &:before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 50px;
-            padding: 2px;
-            background: linear-gradient(135deg, #C3D1FF, #93b3ff);
-            -webkit-mask: 
-              linear-gradient(#fff 0 0) content-box, 
-              linear-gradient(#fff 0 0);
-            -webkit-mask-composite: destination-out;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-          }
-      
-          &:hover:before {
-            opacity: 1;
-          }
-      
-          /* Shine sweep effect */
-          &::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -150%;
-            width: 40%;  // ✅ narrower streak
-            height: 100%;
-            background: linear-gradient(
-              120deg,
-              transparent,
-              rgba(255, 255, 255, 0.4),
-              transparent
-            );
-            transform: skewX(-25deg); // ✅ sharper angle
-            animation: shineSweep 3s infinite;
-            animation-delay: 1s;
-          }
-      
+          
+          /* 3D Transform Setup - Web Only */
           @media (min-width: 768px) {
-            border-width: 6px;
-            margin: 25px 35px;
+            transform-style: preserve-3d;
           }
-      
+          
           @media (min-width: 1024px) {
-            border-width: 8px;
-            margin: 40px 50px;
+            .assesment-img-btn-large-ripple{
+              position: absolute;
+              margin: -62px;
+              z-index: 0;
+              border-radius: 100%;
+              width: 184px;
+              height: 184px;
+              background-color: rgba(255, 255, 255, 0.20);
+              transition: transform 0.4s ease;
+            }
+            .assesment-img-btn-ripple{
+              position: absolute;
+              margin: -38px;
+              z-index: 1;
+              border-radius: 100%;
+              width: 136px;
+              height: 136px;
+              background-color: rgba(255, 255, 255, 0.20);
+              transition: transform 0.4s ease;
+            }
+          }
+          
+          &:hover {
+            box-shadow: 
+              0 0 30px rgba(9, 55, 178, 0.4),
+              0 0 60px rgba(37, 99, 235, 0.2);
+            
+            /* 3D Hover Effect - Web Only */
+            @media (min-width: 768px) {
+              transform: translateZ(30px) scale(1.05);
+            }
+            
+            @media (min-width: 1024px) {
+              .assesment-img-btn-large-ripple {
+                transform: scale(1.1) translateZ(-10px);
+              }
+              .assesment-img-btn-ripple {
+                transform: scale(1.15) translateZ(-5px);
+              }
+            }
+          }
+          
+          .assesment-img-btn-context {
+            z-index: 2;
+            @include flexStyle(center, center, row);
+            cursor: pointer;
+            background: linear-gradient(145deg, #ffffff, #f8faff);
+            border-radius: 48px;
+            padding: 12px 18px;
+            font-size: clamp(8px, 1.6vw, 14px);
+            font-weight: 600;
+            color: #0937B2;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+              0 4px 8px rgba(9, 55, 178, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        
+            // Enhanced Ripple effect
+            &::after {
+              content: "";
+              position: absolute;
+              border-radius: 50%;
+              width: 20px;
+              height: 20px;
+              background: radial-gradient(circle, rgba(9, 55, 178, 0.3), transparent);
+              transform: scale(0);
+              opacity: 0;
+              pointer-events: none;
+              transition: transform 0.6s ease, opacity 0.6s ease;
+            }
+        
+            &:active::after {
+              transform: scale(15);
+              opacity: 1;
+            }
+        
+            &:hover {
+              background: linear-gradient(145deg, #f8faff, #ffffff);
+              box-shadow: 
+                0 8px 16px rgba(9, 55, 178, 0.2),
+                0 16px 32px rgba(37, 99, 235, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+              
+              /* 3D Hover Effect - Web Only */
+              @media (min-width: 768px) {
+                transform: translateY(-4px) translateZ(20px) rotateX(-5deg);
+              }
+              
+              @media (max-width: 767px) {
+                transform: translateY(-3px);
+              }
+            }
+        
+            &:active {
+              transform: scale(0.97);
+              box-shadow: 0 3px 8px rgba(9, 55, 178, 0.1);
+            }
+          }
+        
+          @media (min-width: 768px) {
+            border-width: 16px;
+            margin: 25px 35px;
+            
+            .assesment-img-btn-context {
+              font-size: clamp(14px, 1.6vw, 20px);
+              padding: 14px 24px;
+            }
+          }
+        
+          @media (min-width: 1024px) {
+            margin: 60px 50px;
           }
         }
         
@@ -1395,6 +1441,16 @@
 }
 
 .footer-btn-ripple {
+  animation-delay: 1.5s;
+}
+
+/* Assessment button ripples animation */
+.assesment-img-btn-large-ripple,
+.assesment-img-btn-ripple {
+  animation: pulseRipple 3s infinite;
+}
+
+.assesment-img-btn-ripple {
   animation-delay: 1.5s;
 }
 
